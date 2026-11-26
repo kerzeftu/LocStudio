@@ -128,17 +128,10 @@ jobs:
           - 两个方案二选一安装；绝大多数设备选择 `arm64-v8a`，32 位设备选择 `armeabi-v7a`
           - 各系统的适配进度见 [ADAPTATION_PROGRESS.md](${{ github.server_url }}/${{ github.repository }}/blob/main/ADAPTATION_PROGRESS.md)
 
-          ## 自有仓库签名与首次迁移
-          本仓库使用独立且持续保存的发布签名。若已安装原作者版本或此前的 Debug 包，且签名与本次安装包不同，**不能直接覆盖安装**。请先在旧版导出收藏位置、路线、采集数据等备份，在 LSPosed 中停用旧模块，卸载旧包后安装本仓库对应方案的 APK，再启用模块、设置作用域、重启设备并导入备份。完成首次迁移后，本仓库后续版本将继续使用同一发布签名。
+          ## LocStudio 包名与迁移
+          安装包名为 `com.kerzeftu.locstudio`，不能覆盖旧包 `com.vincenthzr.locationspoofer`、`com.suseoaa.locationspoofer`，应用私有数据和授权也不会自动迁移。请在旧版停止运行、停用旧模块，并用旧版内置功能导出可备份数据。安装 LocStudio 后重新授予所需权限、配置模块，再导入支持的备份。真实 GPS 录制轨迹不在当前导出范围，请保留旧应用以便查看。
 
-          ## 从 2.x 版本升级
-          3.0 起包名改为 `com.vincenthzr.locationspoofer`，签名也已更换，**不能覆盖安装旧版**（旧包名 `com.suseoaa.locationspoofer`）——直接安装会多出一个独立的新应用，旧版的数据也不会带过来。请按以下步骤迁移：
-          1. 在旧版的「导入与导出数据」中导出备份（收藏位置、路线、采集数据等）；
-          2. 在 LSPosed 中停用旧版模块，然后卸载旧版；
-          3. 按上面的说明选择方案安装新版，在 LSPosed 中启用新模块、勾选作用域，并重启设备；
-          4. 在新版的「导入与导出数据」中导入第 1 步的备份。
-
-          新旧两个模块同时启用会同时改写定位服务、互相干扰，请务必先停用旧模块。
+          同包名后续更新还需要匹配签名；发布版与使用不同签名的 Debug 包不能相互覆盖。
           NOTES
 
           cat changelog.txt

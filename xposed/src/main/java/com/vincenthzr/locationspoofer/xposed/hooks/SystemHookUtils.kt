@@ -30,7 +30,7 @@ object SystemHookUtils {
      * 的专属豁免又会回到"全堆在一起"的老路。
      */
     private val BASE_EXEMPT_PACKAGES = setOf(
-        "com.vincenthzr.locationspoofer",
+        "com.kerzeftu.locstudio",
         "android",
         "system_server",
         "system",
@@ -225,7 +225,7 @@ object SystemHookUtils {
         val cleanPkg = explicitPackage?.substringBefore(":")?.trim()
 
         // 1. 严格排除自身，绝不模拟自身
-        if (cleanPkg == "com.vincenthzr.locationspoofer" || explicitPackage == "com.vincenthzr.locationspoofer") {
+        if (cleanPkg == "com.kerzeftu.locstudio" || explicitPackage == "com.kerzeftu.locstudio") {
             return false
         }
 
@@ -240,7 +240,7 @@ object SystemHookUtils {
         }
 
         val callingPackages = resolveCallingPackages(serviceInstance, uid)
-        if (callingPackages.any { it.substringBefore(":") == "com.vincenthzr.locationspoofer" }) {
+        if (callingPackages.any { it.substringBefore(":") == "com.kerzeftu.locstudio" }) {
             return false
         }
         if (callingPackages.any { EXEMPT_PACKAGES.contains(it.substringBefore(":")) }) {

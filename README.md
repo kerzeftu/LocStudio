@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>LocationSpoofer</h1>
+<h1>LocStudio</h1>
 
 <p>基于 KernelSU + LSPosed 的 Android 系统级虚拟定位与无线环境伪装框架</p>
 <p>Android system-level location spoofing and wireless environment simulation framework based on KernelSU + LSPosed</p>
@@ -26,6 +26,8 @@
 ---
 
 ## 项目简介
+
+LocStudio 基于上游 LocationSpoofer 开发，新增地图工作台和独立的前台 GPS 录制。
 
 在现代 Android 系统的风控与反作弊环境中，传统的“模拟位置（Mock Location）”开发者选项已被商业 SDK（如高德风控、腾讯安全、百度定位、网易易盾、各类考勤及打卡风控系统）列为高风险特征。这类检测机制不仅验证 `isFromMockProvider` / `isMock` 标志位，还会主动采集并交叉比对设备所处的周围物理环境：
 
@@ -214,20 +216,26 @@
 ### 1. 编译与安装
 
 ```bash
-# 1. 克隆代码仓库
-git clone https://github.com/your-username/LocationSpoofer.git
-
-# 2. 编译 Debug APK 并直接安装到设备
-./gradlew installDebug
+git clone https://github.com/kerzeftu/LocStudio.git
+cd LocStudio
+./gradlew :app:assembleScopedDebug :app:assembleGlobalDebug
 ```
 
+APK 输出到 `app/build/outputs/apk/scoped/debug/` 和 `app/build/outputs/apk/global/debug/`，每档各有 `arm64-v8a` 和 `armeabi-v7a`。任选一种方案及符合设备架构的 APK 安装；两档使用同一个安装包名，不可并存。构建环境见[贡献指南](CONTRIBUTING.md)。
+
+**从旧版迁移：** LocStudio 的安装包名是 `com.kerzeftu.locstudio`，不能覆盖 `com.vincenthzr.locationspoofer` 或 `com.suseoaa.locationspoofer`。先停止旧版运行、停用旧模块，再用旧版内置功能导出可备份的数据。安装新版后重新授权、配置模块，并导入支持的备份。私有数据不会自动迁移；当前导出不包含真实 GPS 录制轨迹，需查看旧轨迹时请保留旧应用。同包名的后续更新仍须使用匹配的签名。
+
 ### 2. 权限与激活
-1. 打开 **KernelSU / APatch / Magisk** 管理器，授予 LocationSpoofer **Root 权限**。
-2. 打开 **LSPosed** 管理器，在模块列表中找到 **LocationSpoofer** 并启用。
+1. 如需启用虚拟定位，在 **KernelSU / APatch / Magisk** 中为新安装的应用重新授予 Root 权限。
+2. 在 **LSPosed** 中按包名 `com.kerzeftu.locstudio` 确认并启用新模块。
 3. 在模块的作用域（Scope）中，**勾选需要进行定位伪装的目标应用**（如微信、企业微信、钉钉、超星学习通、百度地图、高德地图等）。
 4. **强行停止**勾选的目标 App（或重启手机）以使其加载 Hook 逻辑。
 
-### 3. 常见场景
+### 3. 录制真实 GPS 路线
+
+在地图工作台或路线页打开 **GPS 录制**，先停止虚拟定位，然后授予前台精确位置权限并开启设备定位。录制仅在页面处于前台时采集；切到后台会暂停。保存后可在录制页查看或删除轨迹。轨迹保存在本机，不会自动加入模拟路线或环境采集路线。
+
+### 4. 常见场景
 
 #### 定点模拟与环境锁定
 1. 启动 LocationSpoofer，在主页地图上拖动准星或搜索栏搜索目标位置。

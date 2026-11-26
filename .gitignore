@@ -50,3 +50,5 @@ app/scoped/
 .android-sdk/
 .android/
 .signing/
+structure.md
+subagent.md

@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>LocationSpoofer</h1>
+<h1>LocStudio</h1>
 
 <p>Android system-level location spoofing and wireless environment simulation framework based on KernelSU + LSPosed</p>
 
@@ -25,6 +25,8 @@
 ---
 
 ## Introduction
+
+LocStudio is a fork of LocationSpoofer with a redesigned map workspace and a separate foreground GPS recorder.
 
 In modern Android risk control and anti-cheating environments, standard developer options ("Mock Location") have long been classified as a critical risk factor by commercial positioning and fraud detection SDKs (such as AMap Security, Tencent Positioning, Baidu Maps SDK, NetEase EasyShield, and enterprise attendance verification systems). These detection frameworks do not merely check the `isFromMockProvider` / `isMock` API flags; they actively collect and cross-verify ambient physical signals:
 
@@ -209,20 +211,26 @@ The global scheme hooks system services directly, and their internals differ bet
 ### 1. Build & Install
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/your-username/LocationSpoofer.git
-
-# 2. Build and install Debug APK
-./gradlew installDebug
+git clone https://github.com/kerzeftu/LocStudio.git
+cd LocStudio
+./gradlew :app:assembleScopedDebug :app:assembleGlobalDebug
 ```
 
+The APKs are under `app/build/outputs/apk/scoped/debug/` and `app/build/outputs/apk/global/debug/`. Each variant has builds for `arm64-v8a` and `armeabi-v7a`. Install one variant for your device ABI; the variants share one application ID and cannot coexist. See the [contribution guide](CONTRIBUTING_EN.md) for toolchain setup.
+
+**Migrating from an older installation:** The new application ID is `com.kerzeftu.locstudio`. It cannot replace `com.vincenthzr.locationspoofer` or `com.suseoaa.locationspoofer` in place. Stop the old app's active session, disable its module, and export data supported by its backup tools. After installing LocStudio, grant permissions again, configure the new module, and import the supported backups. Private data does not migrate automatically. The current export does not include real GPS recordings, so keep the old app if you need to view them. Future updates to the same ID still require matching signing keys.
+
 ### 2. Activation
-1. Open **KernelSU / APatch / Magisk** and grant Root permissions to LocationSpoofer.
-2. Open **LSPosed Manager**, find **LocationSpoofer**, and **enable it**.
+1. To use virtual positioning, grant root access to the new installation in **KernelSU / APatch / Magisk**.
+2. In **LSPosed Manager**, identify the new module by `com.kerzeftu.locstudio` and enable it.
 3. Under the module's scope, **check the target apps** you wish to spoof (e.g. WeChat, DingTalk, XuexiTong, Baidu Maps).
 4. **Force stop** target apps or reboot your phone to apply the hooks.
 
-### 3. Usage Scenarios
+### 3. Record a Real GPS Route
+
+Open **GPS Recording** from the map workspace or Routes. Stop virtual positioning, allow precise foreground location, and turn on device location. Recording pauses when the screen goes into the background. Save the route to view or delete it from the recording screen. Recordings stay on the device and are separate from simulated routes and environment surveys.
+
+### 4. Usage Scenarios
 
 #### Fixed-Point Simulation & Environment Locking
 1. Launch LocationSpoofer, pick a target location on the map.

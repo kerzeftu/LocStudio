@@ -18,7 +18,7 @@ class RootManager {
             hasRoot
         }
 
-    suspend fun applyRootBackgroundExemptions(packageName: String = "com.vincenthzr.locationspoofer"): Boolean =
+    suspend fun applyRootBackgroundExemptions(packageName: String = "com.kerzeftu.locstudio"): Boolean =
         withContext(Dispatchers.IO) {
             val cmds = """
                 dumpsys deviceidle whitelist +$packageName 2>/dev/null || true
@@ -70,13 +70,13 @@ class RootManager {
 
     suspend fun grantMockLocation(): Boolean = withContext(Dispatchers.IO) {
         val result =
-            executeCommand("appops set com.vincenthzr.locationspoofer android:mock_location allow")
+            executeCommand("appops set com.kerzeftu.locstudio android:mock_location allow")
         result != "ERROR"
     }
 
     suspend fun revokeMockLocation(): Boolean = withContext(Dispatchers.IO) {
         val result =
-            executeCommand("appops set com.vincenthzr.locationspoofer android:mock_location default")
+            executeCommand("appops set com.kerzeftu.locstudio android:mock_location default")
         result != "ERROR"
     }
 

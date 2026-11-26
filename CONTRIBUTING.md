@@ -2,11 +2,9 @@
 
 ---
 
-# LocationSpoofer 贡献指南
+# LocStudio 贡献指南
 
-感谢你关注并愿意为 LocationSpoofer 做出贡献！🎉
-
-来自开源社区的每一份贡献都能帮助 LocationSpoofer 变得更加稳定、高效与可靠。
+感谢你为 LocStudio 做出贡献。
 
 ---
 
@@ -35,7 +33,7 @@
 ### 反馈缺陷 (Bug)
 
 在提交 Issue 前，请确认：
-* 检索 [已有的 Issues](https://github.com/your-username/LocationSpoofer/issues) 确保问题未被重复汇报。
+* 检索 [已有的 Issues](https://github.com/kerzeftu/LocStudio/issues) 确保问题未被重复汇报。
 * 确保运行在支持的基础环境中（**Android 8.0+**、**KernelSU / APatch / Magisk**、**LSPosed API 101+**）。
 
 通过 **缺陷报告模板** 提交问题时，请尽可能提供详细信息：
@@ -79,11 +77,8 @@
 
 ### 编译构建
 ```bash
-# 克隆仓库
-git clone https://github.com/your-username/LocationSpoofer.git
-
-# 进入目录
-cd LocationSpoofer
+git clone https://github.com/kerzeftu/LocStudio.git
+cd LocStudio
 
 # 分次编译两种方案的 Debug APK
 ./gradlew :app:assembleScopedDebug
@@ -95,6 +90,12 @@ cd LocationSpoofer
 ```
 
 Windows PowerShell 请使用 `./tools/gradle.ps1` 替代 `./gradlew`，入口会设置本次构建所需的 Java、SDK 和本地缓存路径。Debug 构建无需配置发布签名密钥。
+
+### 安装标识维护
+
+* `applicationId` 为 `com.kerzeftu.locstudio`；Kotlin/Java 命名空间及组件类名仍为 `com.vincenthzr.locationspoofer`，仪器测试 APK ID 为 `com.kerzeftu.locstudio.test`。
+* 外部集成若按包寻址，目标包更新为 `com.kerzeftu.locstudio`；旧 START/STOP 广播 action 字符串作为协议保留，不随安装 ID 改名。
+* 地图密钥若限制应用包名和签名证书，请按新 ID 和所用构建的实际签名更新授权。Debug 构建成功不代表地图服务已授权或通过真机验证。
 
 ---
 

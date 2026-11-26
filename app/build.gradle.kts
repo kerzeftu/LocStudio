@@ -29,7 +29,7 @@ android {
         System.getenv("GOOGLE_MAPS_API_KEY") ?: getLocalConfig("GOOGLE_MAPS_API_KEY") ?: ""
 
     defaultConfig {
-        applicationId = "com.vincenthzr.locationspoofer"
+        applicationId = "com.kerzeftu.locstudio"
         testInstrumentationRunner = "com.vincenthzr.locationspoofer.SystemFilesInstrumentation"
         minSdk = 26
         targetSdk = 37

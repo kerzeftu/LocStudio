@@ -15,6 +15,8 @@ import org.koin.core.component.inject
  * 供 Tasker/MacroDroid 等自动化 App 通过发送广播开启/关闭模拟定位：
  * - com.vincenthzr.locationspoofer.START（附带 int extra "favorite"：收藏列表里的索引，从 0 开始）
  * - com.vincenthzr.locationspoofer.STOP
+ * action 名属于对 Tasker/MacroDroid 的既有公开协议，沿用历史包名副前缀保持不变；
+ * 它只是广播协议标识，与应用当前安装 ID（applicationId）无关。
  * 只能从用户自己已保存的收藏点里选一个启动，不接受外部传入的任意坐标。
  */
 class SpoofingControlReceiver : BroadcastReceiver(), KoinComponent {

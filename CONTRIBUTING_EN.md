@@ -2,11 +2,9 @@
 
 ---
 
-# Contributing to LocationSpoofer
+# Contributing to LocStudio
 
-First off, thank you for considering contributing to LocationSpoofer! 🎉
-
-Contributions from the community help make LocationSpoofer more stable, reliable, and effective.
+Thank you for contributing to LocStudio.
 
 ---
 
@@ -35,7 +33,7 @@ This project and everyone participating in it is governed by the [LocationSpoofe
 ### Reporting Bugs
 
 Before creating a bug report, please:
-* Check the [existing Issues](https://github.com/your-username/LocationSpoofer/issues) to ensure the problem hasn't already been reported.
+* Check the [existing Issues](https://github.com/kerzeftu/LocStudio/issues) to ensure the problem hasn't already been reported.
 * Ensure you are running a supported environment (**Android 8.0+**, **KernelSU / APatch / Magisk**, **LSPosed API 101+**).
 
 When filing a bug report via the **Bug Report Template**, please provide:
@@ -60,7 +58,7 @@ Feature requests are welcome! When opening an issue via the **Feature Request Te
 2. **Make your changes** following our code style and architecture.
 3. **Verify the build**:
    ```bash
-   ./gradlew assembleDebug
+   ./gradlew :app:assembleScopedDebug :app:assembleGlobalDebug
    ```
 4. **Commit your changes** using clear commit messages (see [Commit Message Conventions](#commit-message-conventions)).
 5. **Push to your fork** and submit a Pull Request targeting the `main` branch.
@@ -72,24 +70,28 @@ Feature requests are welcome! When opening an issue via the **Feature Request Te
 
 ### Prerequisites
 * **Android Studio**: Android Studio Hedgehog / Iguana / Jellyfish or newer.
-* **JDK**: OpenJDK 17 or OpenJDK 21.
+* **JDK**: OpenJDK 21 for the Gradle daemon and a JDK 17 toolchain for `core-geo`. See [Windows development](docs/development-windows.md) for toolchain setup.
 * **Android SDK**: compileSdk `37` (minSdk `26`); Build Tools version is resolved automatically by AGP, no need to pin it manually.
 * **Testing Device**: A rooted device with **KernelSU / APatch / Magisk** and **LSPosed (API 101+)** installed.
 
 ### Building
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/LocationSpoofer.git
+git clone https://github.com/kerzeftu/LocStudio.git
+cd LocStudio
+./gradlew :app:assembleScopedDebug :app:assembleGlobalDebug
 
-# Open directory
-cd LocationSpoofer
-
-# Build debug APK
-./gradlew assembleDebug
-
-# Install directly to connected device
-./gradlew installDebug
+# On a connected device, install one variant:
+./gradlew :app:installScopedDebug
+# or ./gradlew :app:installGlobalDebug
 ```
+
+On Windows PowerShell, use `./tools/gradle.ps1` in place of `./gradlew`. Debug builds do not require release signing keys.
+
+### Maintaining the Application ID
+
+* The APK application ID is `com.kerzeftu.locstudio`; the Kotlin/Java namespace and component class names remain under `com.vincenthzr.locationspoofer`. The instrumentation APK uses `com.kerzeftu.locstudio.test`.
+* Integrations that address the app by package must target `com.kerzeftu.locstudio`. The legacy START/STOP broadcast action strings remain unchanged for protocol compatibility.
+* If a map API key is restricted by package and signing certificate, update that registration for the new ID and the certificate used by the build. A successful debug build does not verify map authorization or on-device behavior.
 
 ---
 
