@@ -25,10 +25,6 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.HookStatusReport
 import com.vincenthzr.locationspoofer.data.model.HookStatusReport.State
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -65,7 +61,7 @@ fun HookStatusScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -84,7 +80,7 @@ fun HookStatusScreen(
                 onBack = onClose
             ) {
                 if (loading) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = AccentBlue)
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.primary)
                 } else {
                     IconButton(onClick = onRefresh) {
                         Icon(
@@ -129,7 +125,7 @@ fun HookStatusScreen(
                         Switch(
                             checked = debugDump,
                             onCheckedChange = onDebugDumpChange,
-                            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = AccentBlue)
+                            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = MaterialTheme.colorScheme.primary)
                         )
                     }
                 }
@@ -196,8 +192,8 @@ private fun ProcessCard(process: String, report: HookStatusReport?, bootTime: Lo
 @Composable
 private fun ComponentRow(component: HookStatusReport.Component) {
     val (color, label) = when (component.state) {
-        State.HOOKED -> AccentGreen to R.string.hook_state_hooked
-        State.NO_METHODS -> AccentOrange to R.string.hook_state_no_methods
+        State.HOOKED -> MaterialTheme.colorScheme.secondary to R.string.hook_state_hooked
+        State.NO_METHODS -> MaterialTheme.colorScheme.tertiary to R.string.hook_state_no_methods
         State.NOT_FOUND -> StateRed to R.string.hook_state_not_found
         State.PENDING -> StateGray to R.string.hook_state_pending
     }
@@ -250,7 +246,7 @@ private fun ComponentRow(component: HookStatusReport.Component) {
                     Text(
                         stringResource(R.string.hook_status_absent_methods, absent.joinToString(", ") { it.key }),
                         fontSize = 11.sp,
-                        color = if (hooked.isEmpty()) AccentOrange else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                        color = if (hooked.isEmpty()) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                     )
                 }
             }

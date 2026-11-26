@@ -108,7 +108,7 @@ fun DataCollectionAssistScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -121,7 +121,7 @@ fun DataCollectionAssistScreen(
             // 说明卡：视觉呼应 BlockingScreen，同时说明依然能帮忙采集数据
             MiuixCard(
                 modifier = Modifier.fillMaxWidth(),
-                cornerRadius = 18.dp,
+                cornerRadius = 16.dp,
                 insideMargin = PaddingValues(16.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +150,7 @@ fun DataCollectionAssistScreen(
                         Text(
                             text = stringResource(R.string.root_message),
                             fontSize = 11.5.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -167,7 +167,7 @@ fun DataCollectionAssistScreen(
             if (missingPermissions.isNotEmpty()) {
                 MiuixCard(
                     modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 18.dp,
+                    cornerRadius = 16.dp,
                     insideMargin = PaddingValues(16.dp)
                 ) {
                     Text(
@@ -199,7 +199,7 @@ fun DataCollectionAssistScreen(
                         },
                         modifier = Modifier.fillMaxWidth().height(44.dp),
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentOrange)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
                     ) {
                         Text(stringResource(R.string.go_to_settings), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     }
@@ -209,7 +209,7 @@ fun DataCollectionAssistScreen(
             // 采集状态与操作卡
             MiuixCard(
                 modifier = Modifier.fillMaxWidth(),
-                cornerRadius = 18.dp,
+                cornerRadius = 16.dp,
                 insideMargin = PaddingValues(16.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -218,7 +218,7 @@ fun DataCollectionAssistScreen(
                             .size(9.dp)
                             .clip(CircleShape)
                             .background(
-                                if (uiState.isContinuousScanning) AccentGreen
+                                if (uiState.isContinuousScanning) MaterialTheme.colorScheme.secondary
                                 else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
                             )
                     )
@@ -243,19 +243,19 @@ fun DataCollectionAssistScreen(
                 ) {
                     ScanCountBadge(
                         icon = Icons.Rounded.Wifi,
-                        tint = AccentBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         text = stringResource(R.string.scanned_wifi_count, uiState.scannedWifiCount),
                         modifier = Modifier.weight(1f)
                     )
                     ScanCountBadge(
                         icon = Icons.Rounded.CellTower,
-                        tint = AccentGreen,
+                        tint = MaterialTheme.colorScheme.secondary,
                         text = stringResource(R.string.scanned_cell_count, uiState.scannedCellCount),
                         modifier = Modifier.weight(1f)
                     )
                     ScanCountBadge(
                         icon = Icons.Rounded.Bluetooth,
-                        tint = AccentOrange,
+                        tint = MaterialTheme.colorScheme.tertiary,
                         text = stringResource(R.string.scanned_bt_count, uiState.scannedBluetoothCount),
                         modifier = Modifier.weight(1f)
                     )
@@ -267,7 +267,7 @@ fun DataCollectionAssistScreen(
                     text = stringResource(R.string.data_collection_assist_hint),
                     fontSize = 11.5.sp,
                     lineHeight = 17.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(Modifier.height(14.dp))
@@ -278,7 +278,7 @@ fun DataCollectionAssistScreen(
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                     shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (uiState.isContinuousScanning) MaterialTheme.colorScheme.error else AccentGreen
+                        containerColor = if (uiState.isContinuousScanning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary
                     )
                 ) {
                     Icon(Icons.Rounded.Radar, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -300,7 +300,7 @@ fun DataCollectionAssistScreen(
             // 导出卡
             MiuixCard(
                 modifier = Modifier.fillMaxWidth(),
-                cornerRadius = 18.dp,
+                cornerRadius = 16.dp,
                 insideMargin = PaddingValues(16.dp)
             ) {
                 if (uiState.environmentRecordCount > 0) {
@@ -312,7 +312,7 @@ fun DataCollectionAssistScreen(
                         },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
                         Text(stringResource(R.string.export_data), fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
@@ -320,7 +320,7 @@ fun DataCollectionAssistScreen(
                     Text(
                         text = stringResource(R.string.no_data_collected),
                         fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

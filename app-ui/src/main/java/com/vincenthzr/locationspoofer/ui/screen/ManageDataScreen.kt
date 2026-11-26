@@ -33,9 +33,8 @@ import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.AppMapView
 import com.vincenthzr.locationspoofer.ui.screen.managedata.ModernEditDataDialog
 import com.vincenthzr.locationspoofer.ui.screen.managedata.SwipeableDataListItem
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasEmptyState
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasSecondaryHeader
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.ui.components.MapCoverageHelper
 import com.vincenthzr.locationspoofer.viewmodel.FavoriteToggleResult
@@ -107,139 +106,70 @@ fun ManageDataScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            // 顶部导航栏（现代化独立圆形返回按键与标题，无右侧杂乱按钮）
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // 独立立体圆形返回按键
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                        .clip(CircleShape)
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
-                        .border(
-                            width = 1.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(
-                                0xFFE5E8EC
+            // 顶部导航栏
+            AtlasSecondaryHeader(
+                title = stringResource(R.string.title_manage_data),
+                subtitle = stringResource(
+                    R.string.total_collected_data_count,
+                    dataList.size + collectionRoutes.size
+                ),
+                onBack = onClose,
+                actions = {
+                    // 手动刷新按钮：兜底给用户一个明确的"我要看最新数据"入口（issue #60）
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .noRippleClickable(
+                                onClick = { manageDataViewModel.loadManageData() }
                             ),
-                            shape = CircleShape
-                        )
-                        .noRippleClickable(onClick = onClose),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-
-                Spacer(Modifier.width(14.dp))
-
-                Column {
-                    Text(
-                        text = stringResource(R.string.title_manage_data),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.total_collected_data_count, (dataList.size + collectionRoutes.size)),
-                        fontSize = 12.5.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f)
-                    )
-                }
-
-                Spacer(Modifier.weight(1f))
-
-                // 手动刷新按钮：兜底给用户一个明确的"我要看最新数据"入口（issue #60）
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .noRippleClickable(
-                            onClick = { manageDataViewModel.loadManageData() }
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (manageDataUiState.isLoading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
-                            color = AccentBlue
-                        )
-                    } else {
-                        Icon(
-                            Icons.Rounded.Refresh,
-                            contentDescription = stringResource(R.string.refresh_data),
-                            tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                            modifier = Modifier.size(22.dp)
-                        )
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (manageDataUiState.isLoading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        } else {
+                            Icon(
+                                Icons.Rounded.Refresh,
+                                contentDescription = stringResource(R.string.refresh_data),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
                     }
                 }
-            }
+            )
 
             if (manageDataUiState.isLoading) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(color = AccentBlue)
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
             } else if ((dataList.isEmpty() && collectionRoutes.isEmpty())) {
-                // 空数据状态质感呈现
+                // 空数据状态
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(32.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(72.dp)
-                                .clip(RoundedCornerShape(22.dp))
-                                .background(
-                                    if (isDark) Color.White.copy(alpha = 0.05f) else Color.Black.copy(
-                                        alpha = 0.03f
-                                    )
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                Icons.Rounded.Storage,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
-                                modifier = Modifier.size(36.dp)
-                            )
-                        }
-                        Text(
-                            text = stringResource(R.string.no_data_collected),
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        Text(
-                            text = stringResource(R.string.manage_data_empty_desc),
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                        )
-                    }
+                    AtlasEmptyState(
+                        icon = Icons.Rounded.Storage,
+                        title = stringResource(R.string.no_data_collected),
+                        description = stringResource(R.string.manage_data_empty_desc)
+                    )
                 }
             } else {
                 // 地图概览卡片
@@ -251,7 +181,7 @@ fun ManageDataScreen(
                         .clip(RoundedCornerShape(18.dp))
                         .border(
                             0.8.dp,
-                            if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.06f),
+                            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
                             RoundedCornerShape(18.dp)
                         )
                 ) {
@@ -284,7 +214,7 @@ fun ManageDataScreen(
                                 modifier = Modifier
                                     .size(6.dp)
                                     .clip(CircleShape)
-                                    .background(AccentGreen)
+                                    .background(MaterialTheme.colorScheme.secondary)
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
@@ -371,9 +301,9 @@ fun ManageDataScreen(
                             .background(
                                 Brush.verticalGradient(
                                     colors = listOf(
-                                        AppColors.background(isDark),
-                                        AppColors.background(isDark).copy(alpha = 0.85f),
-                                        AppColors.background(isDark).copy(alpha = 0.40f),
+                                        MaterialTheme.colorScheme.background,
+                                        MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
+                                        MaterialTheme.colorScheme.background.copy(alpha = 0.40f),
                                         Color.Transparent
                                     )
                                 )
@@ -532,13 +462,13 @@ fun ManageDataScreen(
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(RoundedCornerShape(13.dp))
-                                .background(Color(0xFFE53935).copy(alpha = 0.12f)),
+                                .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.DeleteOutline,
                                 contentDescription = null,
-                                tint = Color(0xFFE53935),
+                                tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -567,11 +497,7 @@ fun ManageDataScreen(
                                 .weight(1f)
                                 .height(42.dp)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(
-                                    if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(
-                                        alpha = 0.05f
-                                    )
-                                )
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .noRippleClickable { itemToDelete = null },
                             contentAlignment = Alignment.Center
                         ) {
@@ -588,7 +514,7 @@ fun ManageDataScreen(
                                 manageDataViewModel.deleteManageDataSingle(targetItem.location.id)
                                 itemToDelete = null
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE53935)),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .weight(1.2f)

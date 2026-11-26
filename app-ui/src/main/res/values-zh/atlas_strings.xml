@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A1 地图工作台：品牌与运行状态词表（形状 + 文字 + 颜色三重编码） -->
+    <string name="atlas_brand_eyebrow">LOCSTUDIO ATLAS</string>
+    <string name="atlas_workbench_title">位置工作台</string>
+
+    <string name="atlas_status_checking">确认中</string>
+    <string name="atlas_status_active">模拟中</string>
+    <string name="atlas_status_inactive">未模拟</string>
+    <string name="atlas_status_unknown">无法确认</string>
+
+    <string name="atlas_status_subtitle_checking">正在核对当前运行状态，核对完成前操作保持锁定。</string>
+    <string name="atlas_status_subtitle_active">当前正在上报模拟位置。</string>
+    <string name="atlas_status_subtitle_inactive">没有正在运行的模拟，可使用真实 GPS 录制。</string>
+    <string name="atlas_status_subtitle_unknown">无法确认上一次运行状态，请按“可能仍在模拟”处理。</string>
+
+    <string name="atlas_status_evidence_title">状态依据</string>
+    <string name="atlas_status_evidence_checking">应用正在核对自身运行状态；请等待核对结果，不要据此页面判断已停止。</string>
+    <string name="atlas_status_evidence_active">本次会话中启动过模拟，且尚未停止。</string>
+    <string name="atlas_status_evidence_inactive">本次会话中未启动模拟，运行状态报告为未模拟。</string>
+    <string name="atlas_status_evidence_unknown">上次会话在状态核对完成前结束，无法确认模拟是否仍在运行。</string>
+    <string name="atlas_status_source">依据：应用内运行状态与本次会话的操作记录；不推断后台活动。</string>
+
+    <string name="atlas_status_unknown_warning">若模拟可能仍在运行，请先停止再重新开始。真实 GPS 录制仅在未模拟时开放。</string>
+
+    <string name="atlas_drawer_expand">展开操作</string>
+    <string name="atlas_drawer_collapse">收起操作</string>
+    <string name="atlas_coordinates_summary">目标坐标</string>
+    <string name="atlas_edit_coordinates">编辑</string>
+
+    <string name="atlas_record_entry_title">真实 GPS 录制</string>
+    <string name="atlas_record_entry_desc">仅未模拟时可用 · 记录设备真实轨迹</string>
+</resources>

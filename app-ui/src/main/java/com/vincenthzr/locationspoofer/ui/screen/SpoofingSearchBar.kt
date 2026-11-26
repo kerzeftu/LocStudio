@@ -9,6 +9,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -112,19 +114,22 @@ fun HomeSearchBar(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null
 ) {
+    val isDark = isSystemInDarkTheme()
+    val shape = RoundedCornerShape(26.dp)
     Box(
         modifier = modifier
             .height(52.dp)
             .shadow(
                 elevation = 6.dp,
-                shape = RoundedCornerShape(26.dp),
+                shape = shape,
                 ambientColor = Color.Black.copy(alpha = 0.05f),
                 spotColor = Color.Black.copy(alpha = 0.1f)
             )
             .background(
-                color = MaterialTheme.colorScheme.surface,
-                shape = RoundedCornerShape(26.dp)
-            ),
+                color = AppColors.overlay(isDark),
+                shape = shape
+            )
+            .border(1.dp, AppColors.line(isDark), shape),
         contentAlignment = Alignment.Center
     ) {
         Row(
@@ -188,14 +193,14 @@ fun HomeSearchBar(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(AccentBlue)
+                    .background(MaterialTheme.colorScheme.primary)
                     .clickable { onSearch() },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Rounded.Search,
                     stringResource(R.string.search),
-                    tint = Color.White,
+                    tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(20.dp)
                 )
             }

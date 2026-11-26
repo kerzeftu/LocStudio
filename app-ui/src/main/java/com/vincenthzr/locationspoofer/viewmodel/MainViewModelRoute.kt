@@ -10,6 +10,8 @@ import com.vincenthzr.locationspoofer.data.model.RoutePlanStage
 import com.vincenthzr.locationspoofer.data.model.RouteRunMode
 import com.vincenthzr.locationspoofer.data.model.SavedLocation
 import com.vincenthzr.locationspoofer.data.model.SimMode
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeStatus
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeTracker
 import com.vincenthzr.locationspoofer.data.state.SpoofingState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -362,8 +364,12 @@ private fun MainViewModel.startSimulationWithPoints(pointsToRun: List<RoutePoint
         motionController.onRouteStarted(pointsToRun, preset, _uiState.value.stopAtDestination, now, startPaused = !isLoop)
         // 悬浮摇杆只在手动模式下出现；停止模拟后它会随 MotionController 结束会话自行关闭
         if (!isLoop) locationRepository.setFloatingJoystickVisible(context, true)
+        val runtimeStatus = SpoofRuntimeTracker.status.value
         _uiState.update {
-            it.copy(isSpoofingActive = true)
+            it.copy(
+                spoofRuntimeStatus = runtimeStatus,
+                isSpoofingActive = runtimeStatus == SpoofRuntimeStatus.ACTIVE
+            )
         }
     }
 }
@@ -388,9 +394,11 @@ internal fun MainViewModel.stopRoutePlanning() {
     environmentUpdateJob?.cancel()
     viewModelScope.launch {
         locationRepository.stopSpoofing(context)
+        val runtimeStatus = SpoofRuntimeTracker.status.value
         _uiState.update {
             it.copy(
-                isSpoofingActive = false,
+                spoofRuntimeStatus = runtimeStatus,
+                isSpoofingActive = runtimeStatus == SpoofRuntimeStatus.ACTIVE,
                 routePlanStage = RoutePlanStage.IDLE,
                 routePoints = emptyList(),
                 routeRunMode = RouteRunMode.LOOP

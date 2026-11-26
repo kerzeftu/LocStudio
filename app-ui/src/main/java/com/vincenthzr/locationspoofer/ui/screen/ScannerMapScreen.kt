@@ -34,6 +34,7 @@ import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.AppMapView
 import com.vincenthzr.locationspoofer.ui.components.MapTypeDialog
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasIconButton
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
@@ -97,7 +98,7 @@ fun ScannerMapScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         AppMapView(
             mapEngine = uiState.mapEngine,
@@ -122,72 +123,53 @@ fun ScannerMapScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // 独立立体圆形返回按钮（替换原先的 x 图标）
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                    .clip(CircleShape)
-                    .background(if (isDark) Color(0xFF22272E) else Color.White)
-                    .border(
-                        width = 1.dp,
-                        color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                        shape = CircleShape
-                    )
-                    .noRippleClickable(onClick = onClose),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = stringResource(R.string.back),
-                    tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                    modifier = Modifier.size(21.dp)
-                )
-            }
+            // 圆形返回按钮
+            AtlasIconButton(
+                icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = stringResource(R.string.back),
+                onClick = onClose,
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f)
+            )
 
             // 状态指示胶囊
-            Box(
+            Row(
                 modifier = Modifier
-                    .height(44.dp)
-                    .shadow(elevation = 6.dp, shape = RoundedCornerShape(22.dp), clip = false)
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(if (isDark) Color(0xFF22272E) else Color.White)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.95f))
                     .border(
                         width = 1.dp,
-                        color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                        shape = RoundedCornerShape(22.dp)
+                        color = MaterialTheme.colorScheme.outlineVariant,
+                        shape = RoundedCornerShape(18.dp)
                     )
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center
+                    .padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(9.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (uiState.isContinuousScanning) AccentGreen else MaterialTheme.colorScheme.onSurface.copy(
-                                    alpha = 0.35f
-                                )
-                            )
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = if (uiState.isStoppingCollection) {
-                            stringResource(R.string.collection_stopping)
-                        } else if (uiState.isContinuousScanning) {
-                            stringResource(
-                                R.string.scanning_status_active,
-                                uiState.environmentRecordCount
-                            )
-                        } else {
-                            stringResource(R.string.scanning_status_inactive)
-                        },
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (uiState.isContinuousScanning) MaterialTheme.colorScheme.secondary
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
+                        )
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (uiState.isStoppingCollection) {
+                        stringResource(R.string.collection_stopping)
+                    } else if (uiState.isContinuousScanning) {
+                        stringResource(
+                            R.string.scanning_status_active,
+                            uiState.environmentRecordCount
+                        )
+                    } else {
+                        stringResource(R.string.scanning_status_inactive)
+                    },
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
             }
         }
 
@@ -247,32 +229,18 @@ fun ScannerMapScreen(
                 .padding(end = 16.dp)
         ) {
             // 图层切换按钮
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                    .clip(CircleShape)
-                    .background(if (isDark) Color(0xFF22272E) else Color.White)
-                    .border(
-                        width = 1.dp,
-                        color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                        shape = CircleShape
-                    )
-                    .noRippleClickable { showMapTypeDialog = true },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Layers,
-                    contentDescription = stringResource(R.string.map_layers),
-                    tint = AccentGreen,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+            AtlasIconButton(
+                icon = Icons.Rounded.Layers,
+                contentDescription = stringResource(R.string.map_layers),
+                onClick = { showMapTypeDialog = true },
+                tint = MaterialTheme.colorScheme.primary,
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f)
+            )
         }
 
         if (uiState.isDrawingCollectionRoute) {
             Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.collection_route_center),
-                tint = AccentBlue, modifier = Modifier.align(Alignment.Center).size(32.dp))
+                tint = MaterialTheme.colorScheme.primary, modifier = Modifier.align(Alignment.Center).size(32.dp))
         }
         CollectionRouteControls(viewModel, uiState, mapController,
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 16.dp))

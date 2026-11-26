@@ -12,8 +12,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 
 @Composable
 fun CustomCoordinateDialog(
@@ -33,7 +31,7 @@ fun CustomCoordinateDialog(
             initialLng
         )
     }
-    val textSecondary = AppColors.textSecondary(isDark)
+    val textSecondary = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
 
     val currentContext = androidx.compose.ui.platform.LocalContext.current
     val currentConfiguration = androidx.compose.ui.platform.LocalConfiguration.current
@@ -143,7 +141,7 @@ fun CustomCoordinateDialog(
                 androidx.compose.material3.TextButton(onClick = { onConfirm(lat, lng) }) {
                     androidx.compose.material3.Text(
                         androidx.compose.ui.res.stringResource(com.vincenthzr.locationspoofer.ui.R.string.confirm),
-                        color = AccentBlue
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.primary
                     )
                 }
             }

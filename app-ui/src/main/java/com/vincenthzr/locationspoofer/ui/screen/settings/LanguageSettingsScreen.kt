@@ -32,7 +32,6 @@ import androidx.core.os.LocaleListCompat
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.screen.LANGUAGES
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
@@ -52,59 +51,19 @@ fun LanguageSettingsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                        .clip(CircleShape)
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
-                        .border(
-                            width = 1.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(
-                                0xFFE5E8EC
-                            ),
-                            shape = CircleShape
-                        )
-                        .noRippleClickable(onClick = onClose),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-
-                Spacer(Modifier.width(14.dp))
-
-                Column {
-                    Text(
-                        text = stringResource(R.string.select_language),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.switch_language_desc),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                    )
-                }
-            }
+            SettingsPageHeader(
+                title = stringResource(R.string.select_language),
+                subtitle = stringResource(R.string.switch_language_desc),
+                isDark = isDark,
+                onBack = onClose
+            )
 
             Box(modifier = Modifier
                 .weight(1f)
@@ -126,13 +85,13 @@ fun LanguageSettingsScreen(
                                 modifier = Modifier
                                     .size(36.dp)
                                     .clip(RoundedCornerShape(11.dp))
-                                    .background(AccentBlue.copy(alpha = 0.12f)),
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     Icons.Rounded.Language,
                                     null,
-                                    tint = AccentBlue,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(19.dp)
                                 )
                             }
@@ -162,13 +121,13 @@ fun LanguageSettingsScreen(
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(12.dp))
                                         .background(
-                                            if (isSelected) AccentBlue.copy(alpha = if (isDark) 0.14f else 0.09f)
+                                            if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = if (isDark) 0.14f else 0.09f)
                                             else if (isDark) Color.White.copy(alpha = 0.04f)
                                             else Color.Black.copy(alpha = 0.03f)
                                         )
                                         .border(
                                             width = if (isSelected) 1.2.dp else 0.5.dp,
-                                            color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.outline.copy(
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(
                                                 alpha = if (isDark) 0.08f else 0.04f
                                             ),
                                             shape = RoundedCornerShape(12.dp)
@@ -190,13 +149,13 @@ fun LanguageSettingsScreen(
                                             text = lang.nativeName,
                                             fontSize = 14.sp,
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                            color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.onSurface
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                                         )
                                         if (isSelected) {
                                             Icon(
                                                 Icons.Rounded.Check,
                                                 contentDescription = null,
-                                                tint = AccentBlue,
+                                                tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
@@ -217,9 +176,9 @@ fun LanguageSettingsScreen(
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    AppColors.background(isDark),
-                                    AppColors.background(isDark).copy(alpha = 0.85f),
-                                    AppColors.background(isDark).copy(alpha = 0.40f),
+                                    MaterialTheme.colorScheme.background,
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.40f),
                                     Color.Transparent
                                 )
                             )

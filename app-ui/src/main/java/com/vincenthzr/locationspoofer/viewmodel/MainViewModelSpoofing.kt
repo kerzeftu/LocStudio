@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.db.LocationRecord
 import com.vincenthzr.locationspoofer.data.model.RoutePlanStage
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeStatus
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeTracker
 import com.vincenthzr.locationspoofer.data.state.SpoofingState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -76,8 +78,13 @@ internal fun MainViewModel.startSpoofing() {
             restartHookedAppsSilently()
         }
 
+        val runtimeStatus = SpoofRuntimeTracker.status.value
         _uiState.update {
-            it.copy(isSpoofingActive = true, isSavingConfig = false)
+            it.copy(
+                spoofRuntimeStatus = runtimeStatus,
+                isSpoofingActive = runtimeStatus == SpoofRuntimeStatus.ACTIVE,
+                isSavingConfig = false
+            )
         }
     }
 }
@@ -130,8 +137,12 @@ internal fun MainViewModel.stopSpoofing() {
     motionController.onStopped()
     viewModelScope.launch {
         locationRepository.stopSpoofing(context)
+        val runtimeStatus = SpoofRuntimeTracker.status.value
         _uiState.update {
-            it.copy(isSpoofingActive = false)
+            it.copy(
+                spoofRuntimeStatus = runtimeStatus,
+                isSpoofingActive = runtimeStatus == SpoofRuntimeStatus.ACTIVE
+            )
         }
     }
 }

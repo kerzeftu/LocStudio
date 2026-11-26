@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_title">真实 GPS 录制</string>
+    <string name="gps_subtitle">前台采样 · WGS-84</string>
+    <string name="gps_action_back">返回</string>
+    <string name="gps_action_close">关闭</string>
+    <string name="gps_action_open_routes">打开路线</string>
+    <string name="gps_action_open_route">打开路线</string>
+
+    <string name="gps_status_ready">就绪</string>
+    <string name="gps_status_recording">录制中</string>
+    <string name="gps_status_stopped">已停止</string>
+    <string name="gps_status_saved">已保存</string>
+    <string name="gps_status_paused">已暂停</string>
+
+    <string name="gps_permission_title">需要精确位置权限</string>
+    <string name="gps_permission_body">只有精确位置才能生成真实的 GPS 轨迹，仅“大致位置”不够。</string>
+    <string name="gps_permission_action">授予权限</string>
+    <string name="gps_permission_settings">打开应用设置</string>
+
+    <string name="gps_gps_off_title">GPS 已关闭</string>
+    <string name="gps_gps_off_body">请开启设备定位，本页才能采集 GPS 点。</string>
+    <string name="gps_gps_off_action">打开定位设置</string>
+
+    <string name="gps_runtime_blocked_title">暂时无法录制</string>
+    <string name="gps_runtime_checking">正在确认模拟位置状态…</string>
+    <string name="gps_runtime_active">模拟位置运行中，不能录制真实 GPS。</string>
+    <string name="gps_runtime_unknown">无法确认模拟位置状态，录制保持暂停。</string>
+
+    <string name="gps_preview_title">轨迹预览</string>
+    <string name="gps_preview_not_map">仅示意 · 非地图</string>
+    <string name="gps_preview_waiting">等待第一个 GPS 定位点…</string>
+    <string name="gps_points_count">%1$d 点</string>
+    <string name="gps_accuracy">±%1$.0f 米</string>
+    <string name="gps_accuracy_pending">精度待定</string>
+    <string name="gps_distance_km">%1$.2f 公里</string>
+    <string name="gps_distance_m">%1$.0f 米</string>
+    <string name="gps_pace_value">%1$d:%2$02d</string>
+    <string name="gps_pace_suffix">%1$s /公里</string>
+
+    <string name="gps_metric_distance">距离</string>
+    <string name="gps_metric_points">有效点</string>
+    <string name="gps_metric_pace">平均配速</string>
+    <string name="gps_metric_duration">时长</string>
+    <string name="gps_elapsed">已录制</string>
+    <string name="gps_note_recording">未模拟 · 仅本页可见时采样</string>
+    <string name="gps_note_idle">本页不会启动或修改模拟位置。</string>
+    <string name="gps_no_points_yet">还没有有效点</string>
+
+    <string name="gps_signal_label">GPS 信号</string>
+    <string name="gps_signal_strong">信号良好</string>
+    <string name="gps_signal_weak">信号较弱</string>
+    <string name="gps_signal_none">无信号</string>
+    <string name="gps_signal_acquiring">正在搜索 GPS…</string>
+    <string name="gps_signal_gps_off">GPS 已关闭</string>
+
+    <string name="gps_action_start">开始录制</string>
+    <string name="gps_action_stop">停止录制</string>
+    <string name="gps_action_save">保存路线</string>
+    <string name="gps_action_resume">继续录制</string>
+    <string name="gps_action_restart">重新录制</string>
+    <string name="gps_action_discard">丢弃</string>
+    <string name="gps_action_new">开始新录制</string>
+    <string name="gps_action_view_routes">查看路线</string>
+
+    <string name="gps_hint_need_two">至少需要 2 个有效 GPS 点才能保存。</string>
+    <string name="gps_hint_one_point">只采集到 1 个有效点。请继续录制或丢弃这条轨迹。</string>
+    <string name="gps_hint_not_inactive">确认模拟位置未运行前，录制不可用。</string>
+
+    <string name="gps_save_title">保存路线</string>
+    <string name="gps_save_name_label">路线名称</string>
+    <string name="gps_save_name_counter">%1$d/%2$d</string>
+    <string name="gps_save_summary">%1$s · %2$s · %3$d 点</string>
+    <string name="gps_save_source_title">来源</string>
+    <string name="gps_save_source_body">真实 GPS · 前台采样 / WGS-84 · 录制时未模拟 · 仅保存在本机</string>
+    <string name="gps_save_confirm">保存</string>
+    <string name="gps_save_cancel">取消</string>
+    <string name="gps_saving">正在保存…</string>
+    <string name="gps_default_name">真实轨迹 · %1$s</string>
+    <string name="gps_saved_title">路线已保存</string>
+    <string name="gps_saved_body">%1$s · 仅保存在本机</string>
+
+    <string name="gps_error_empty_name">请输入路线名称。</string>
+    <string name="gps_error_name_too_long">路线名称不能超过 20 个字符。</string>
+    <string name="gps_error_too_few_points">至少需要 2 个有效 GPS 点。</string>
+    <string name="gps_error_invalid_data">轨迹数据未通过校验。</string>
+    <string name="gps_error_write_failed">文件写入失败，未保存任何内容。</string>
+    <string name="gps_error_unknown">保存失败，未保存任何内容。</string>
+
+    <string name="gps_discard_title">丢弃这条轨迹？</string>
+    <string name="gps_discard_body">已录制的点和未保存草稿都会被删除，且无法恢复。</string>
+    <string name="gps_discard_confirm">丢弃</string>
+
+    <string name="gps_notice_auto_stop_background">应用离开前台，录制已停止；有效点已保留。</string>
+    <string name="gps_notice_auto_stop_left_page">你离开了录制页，录制已停止；有效点已保留。</string>
+    <string name="gps_notice_auto_stop_status">模拟位置状态不再确认未运行，录制已停止；有效点已保留。</string>
+    <string name="gps_notice_auto_stop_gps">GPS 已关闭，录制已停止；有效点已保留。</string>
+    <string name="gps_notice_mock">系统报告了模拟位置，录制已停止并丢弃这些点。</string>
+    <string name="gps_notice_no_points">没有采集到有效 GPS 点，没有可保存的内容。</string>
+    <string name="gps_notice_one_point">只采集到 1 个有效点，至少需要 2 个才能保存。</string>
+    <string name="gps_notice_draft_restored">已恢复未保存的轨迹。</string>
+    <string name="gps_notice_discarded">未保存的轨迹已丢弃。</string>
+    <string name="gps_notice_gps_disabled">GPS 已关闭，请开启后重试。</string>
+    <string name="gps_notice_permission_missing">需要精确位置权限才能录制。</string>
+    <string name="gps_notice_recorder_failed">GPS 采样启动失败，请重试。</string>
+    <string name="gps_notice_runtime_not_inactive">模拟位置运行中或状态未确认时，录制不可用。</string>
+    <string name="gps_notice_delete_failed">路线删除失败。</string>
+
+    <string name="gps_routes_title">路线</string>
+    <string name="gps_routes_subtitle">已保存 %1$d 条</string>
+    <string name="gps_routes_empty_title">还没有保存的路线</string>
+    <string name="gps_routes_empty_body">在本页保存的真实 GPS 轨迹会出现在这里，不会上传。</string>
+    <string name="gps_routes_loading">正在加载路线…</string>
+    <string name="gps_routes_load_failed">无法加载已保存的路线。</string>
+    <string name="gps_routes_skipped">已跳过 %1$d 个无法读取的文件。</string>
+    <string name="gps_routes_only_real">这里只显示真实 GPS 路线。</string>
+    <string name="gps_routes_badge_real">真实 GPS</string>
+    <string name="gps_routes_meta">%1$s · %2$s · %3$d 点</string>
+    <string name="gps_retry">重试</string>
+
+    <string name="gps_detail_title">路线详情</string>
+    <string name="gps_detail_info_title">轨迹信息</string>
+    <string name="gps_detail_source">记录方式</string>
+    <string name="gps_detail_source_value">真实 GPS（前台）</string>
+    <string name="gps_detail_datum">坐标基准</string>
+    <string name="gps_detail_datum_value">WGS-84</string>
+    <string name="gps_detail_points">有效点</string>
+    <string name="gps_detail_mock">录制时模拟状态</string>
+    <string name="gps_detail_mock_value">未模拟</string>
+    <string name="gps_detail_saved_at">保存时间</string>
+    <string name="gps_detail_disclaimer">轨迹来自本应用在前台时的设备 GPS 采样，不会上传。系统标记的模拟位置会被拒绝，但无法保证识别所有外部改写。</string>
+    <string name="gps_detail_delete">删除路线</string>
+    <string name="gps_detail_delete_title">删除这条路线？</string>
+    <string name="gps_detail_delete_body">保存的轨迹文件将从本机永久删除。</string>
+    <string name="gps_detail_delete_confirm">删除</string>
+    <string name="gps_detail_not_found">这条路线已不存在。</string>
+</resources>

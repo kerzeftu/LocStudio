@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A1 地图工作台：品牌与运行状态词表（形状 + 文字 + 颜色三重编码） -->
+    <string name="atlas_brand_eyebrow">LOCSTUDIO ATLAS</string>
+    <string name="atlas_workbench_title">Location workbench</string>
+
+    <string name="atlas_status_checking">Checking</string>
+    <string name="atlas_status_active">Simulating</string>
+    <string name="atlas_status_inactive">Not simulating</string>
+    <string name="atlas_status_unknown">Cannot confirm</string>
+
+    <string name="atlas_status_subtitle_checking">Verifying the current run state; controls unlock when the check finishes.</string>
+    <string name="atlas_status_subtitle_active">A simulated location is being reported right now.</string>
+    <string name="atlas_status_subtitle_inactive">No simulation is running; real GPS recording is available.</string>
+    <string name="atlas_status_subtitle_unknown">The previous state cannot be confirmed; treat it as possibly still simulating.</string>
+
+    <string name="atlas_status_evidence_title">STATE EVIDENCE</string>
+    <string name="atlas_status_evidence_checking">The app is verifying its own runtime state. Wait for the result before trusting this screen.</string>
+    <string name="atlas_status_evidence_active">A simulation was started in this session and has not been stopped.</string>
+    <string name="atlas_status_evidence_inactive">No simulation was started in this session, and the runtime reports none active.</string>
+    <string name="atlas_status_evidence_unknown">The previous session ended before its state could be verified. It is unknown whether simulation is still active.</string>
+    <string name="atlas_status_source">Source: in-app runtime state and actions in this session. No background activity is inferred.</string>
+
+    <string name="atlas_status_unknown_warning">If simulation may still be running, stop it before starting a new one. Real GPS recording is only available when not simulating.</string>
+
+    <string name="atlas_drawer_expand">Expand actions</string>
+    <string name="atlas_drawer_collapse">Collapse actions</string>
+    <string name="atlas_coordinates_summary">TARGET COORDINATES</string>
+    <string name="atlas_edit_coordinates">Edit</string>
+
+    <string name="atlas_record_entry_title">Real GPS recording</string>
+    <string name="atlas_record_entry_desc">Enabled only while not simulating · records true device tracks</string>
+</resources>

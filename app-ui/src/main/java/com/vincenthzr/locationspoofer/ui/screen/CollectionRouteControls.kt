@@ -10,13 +10,21 @@ import androidx.compose.ui.unit.dp
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.viewmodel.*
 
 @Composable
 fun CollectionRouteControls(viewModel: MainViewModel, state: AppState, map: AppMapController?, modifier: Modifier = Modifier) {
     val busy = state.isContinuousScanning || state.isStoppingCollection
-    Surface(modifier = modifier.fillMaxWidth(0.92f), shape = RoundedCornerShape(20.dp), tonalElevation = 6.dp) {
+    Surface(
+        modifier = modifier.fillMaxWidth(0.92f),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+        ),
+        tonalElevation = 6.dp
+    ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!busy) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -27,9 +35,9 @@ fun CollectionRouteControls(viewModel: MainViewModel, state: AppState, map: AppM
                 }
             }
             if (state.isRouteCollection) {
-                Text(stringResource(if (state.isDrawingCollectionRoute) R.string.collection_route_draw_hint else R.string.collection_route_collect_hint), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(if (state.isDrawingCollectionRoute) R.string.collection_route_draw_hint else R.string.collection_route_collect_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (state.isDrawingCollectionRoute) {
-                    Text(stringResource(R.string.selected_waypoints_count, state.collectionRoutePoints.size), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.selected_waypoints_count, state.collectionRoutePoints.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         TextButton(enabled = state.collectionRoutePoints.isNotEmpty(), onClick = viewModel::undoCollectionRoutePoint) {
                             Text(stringResource(R.string.collection_route_undo))
@@ -45,7 +53,7 @@ fun CollectionRouteControls(viewModel: MainViewModel, state: AppState, map: AppM
                     }
                 } else if (!busy) {
                     Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.selected_waypoints_count, state.collectionRoutePoints.size), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.selected_waypoints_count, state.collectionRoutePoints.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         TextButton(onClick = viewModel::drawCollectionRoute, contentPadding = PaddingValues(0.dp)) {
                             Text(stringResource(R.string.collection_route_edit_drawing))
                         }
@@ -57,7 +65,7 @@ fun CollectionRouteControls(viewModel: MainViewModel, state: AppState, map: AppM
                     enabled = !state.isStoppingCollection,
                     onClick = viewModel::toggleContinuousScanning,
                     modifier = Modifier.fillMaxWidth().height(48.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = if (state.isContinuousScanning) MaterialTheme.colorScheme.error else AccentGreen)
+                    colors = ButtonDefaults.buttonColors(containerColor = if (state.isContinuousScanning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary)
                 ) {
                     Text(stringResource(when {
                         state.isStoppingCollection -> R.string.collection_stopping

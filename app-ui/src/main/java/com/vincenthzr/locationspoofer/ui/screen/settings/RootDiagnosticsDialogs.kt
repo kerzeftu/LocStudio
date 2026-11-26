@@ -25,8 +25,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.vincenthzr.locationspoofer.data.model.RootSetupTestResult
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 
 @Composable
@@ -38,7 +36,7 @@ private fun DiagnosticItemRow(label: String, ok: Boolean, detail: String? = null
         Icon(
             if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
             contentDescription = null,
-            tint = if (ok) AccentGreen else Color(0xFFE53935),
+            tint = if (ok) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
             modifier = Modifier
                 .size(16.dp)
                 .padding(top = 1.dp)
@@ -97,13 +95,13 @@ fun RootSetupTestResultDialog(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(RoundedCornerShape(13.dp))
-                            .background((if (overallOk) AccentGreen else Color(0xFFE53935)).copy(alpha = 0.12f)),
+                            .background((if (overallOk) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error).copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             if (overallOk) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
                             contentDescription = null,
-                            tint = if (overallOk) AccentGreen else Color(0xFFE53935),
+                            tint = if (overallOk) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -191,7 +189,7 @@ fun RootSetupTestResultDialog(
 
                     Button(
                         onClick = onDismiss,
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
@@ -242,13 +240,13 @@ fun RestartHookedAppsConfirmDialog(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(RoundedCornerShape(13.dp))
-                            .background(Color(0xFFE53935).copy(alpha = 0.12f)),
+                            .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             Icons.Rounded.RestartAlt,
                             contentDescription = null,
-                            tint = Color(0xFFE53935),
+                            tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -271,7 +269,7 @@ fun RestartHookedAppsConfirmDialog(
                         onClick = onDismiss,
                         modifier = Modifier.fillMaxWidth().height(44.dp),
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
                         Text(stringResource(R.string.close), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     }
@@ -318,7 +316,7 @@ fun RestartHookedAppsConfirmDialog(
 
                         Button(
                             onClick = onConfirm,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE53935)),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .weight(1.2f)

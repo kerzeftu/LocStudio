@@ -9,6 +9,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -97,7 +98,8 @@ fun RouteTab(
     mapController: AppMapController?,
     isActive: Boolean = true,
     bottomBarHeight: Dp = 90.dp,
-    manageDataViewModel: ManageDataViewModel = koinViewModel()
+    manageDataViewModel: ManageDataViewModel = koinViewModel(),
+    onOpenGpsRecording: () -> Unit = {}
 ) {
     val collectionRoutes by viewModel.collectionRoutes.collectAsState()
     val context = LocalContext.current
@@ -414,6 +416,43 @@ fun RouteTab(
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
+                        }
+                    }
+                }
+
+                // A1：真实 GPS 录制入口在路线页同样可发现（固定接口 GpsRecordingScreen）
+                if (!searchActive) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .statusBarsPadding()
+                            .padding(start = 14.dp, top = 58.dp)
+                            .noRippleClickable { onOpenGpsRecording() },
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        border = BorderStroke(
+                            1.dp,
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                        ),
+                        shadowElevation = 6.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Rounded.FiberManualRecord,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.atlas_record_entry_title),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
                         }
                     }
                 }

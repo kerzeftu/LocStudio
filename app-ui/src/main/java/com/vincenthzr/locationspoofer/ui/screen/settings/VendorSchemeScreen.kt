@@ -30,16 +30,12 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.HookStatusReport
 import com.vincenthzr.locationspoofer.data.repository.HookStatusRepository
 import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.viewmodel.setDebugDumpSystemServices
 import org.koin.compose.koinInject
 import com.vincenthzr.locationspoofer.ui.BuildConfig
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.vendor.VendorScheme
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.setVendorScheme
@@ -117,7 +113,7 @@ fun VendorSchemeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -152,13 +148,13 @@ fun VendorSchemeScreen(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(RoundedCornerShape(11.dp))
-                                .background(AccentBlue.copy(alpha = 0.12f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.Devices,
                                 null,
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(19.dp)
                             )
                         }
@@ -200,7 +196,7 @@ fun VendorSchemeScreen(
                                             .weight(1f)
                                             .clip(RoundedCornerShape(10.dp))
                                             .background(
-                                                if (isSelected) AccentBlue
+                                                if (isSelected) MaterialTheme.colorScheme.primary
                                                 else if (isDark) Color.White.copy(alpha = 0.05f)
                                                 else Color.Black.copy(alpha = 0.04f)
                                             )
@@ -264,8 +260,8 @@ fun VendorSchemeScreen(
                         },
                         chipColor = when {
                             summary == null -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
-                            summary.first == summary.second -> AccentGreen
-                            else -> AccentOrange
+                            summary.first == summary.second -> MaterialTheme.colorScheme.secondary
+                            else -> MaterialTheme.colorScheme.tertiary
                         },
                         onClick = { showHookStatus = true }
                     )
@@ -328,51 +324,12 @@ internal fun SettingsPageHeader(
     onBack: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                .clip(CircleShape)
-                .background(if (isDark) Color(0xFF22272E) else Color.White)
-                .border(
-                    width = 1.dp,
-                    color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                    shape = CircleShape
-                )
-                .noRippleClickable(onClick = onBack),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                contentDescription = stringResource(R.string.back),
-                tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                modifier = Modifier.size(21.dp)
-            )
-        }
-
-        Spacer(Modifier.width(14.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                )
-            }
-        }
-        actions()
-    }
+    @Suppress("UNUSED_VARIABLE")
+    val keepLegacySignature = isDark
+    AtlasSecondaryHeader(
+        title = title,
+        subtitle = subtitle,
+        onBack = onBack,
+        actions = actions
+    )
 }

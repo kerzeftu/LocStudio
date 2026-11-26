@@ -1,6 +1,7 @@
 package com.vincenthzr.locationspoofer.data.model
 
 import androidx.annotation.StringRes
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeStatus
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.utils.GaitTemplate
 import com.vincenthzr.locationspoofer.utils.AltitudeModel
@@ -90,6 +91,11 @@ data class AppState(
     val showCoordinateError: Boolean = false,
     val isSavingConfig: Boolean = false,
     val isSpoofingActive: Boolean = false,
+    /**
+     * 模拟运行时的只读对账状态。只有 ACTIVE 代表本进程确认模拟正在运行；
+     * UNKNOWN 不能当作激活依据，也不能放行真实 GPS 录制。
+     */
+    val spoofRuntimeStatus: SpoofRuntimeStatus = SpoofRuntimeStatus.CHECKING,
     val wifiLoadStatus: WifiLoadStatus = WifiLoadStatus.IDLE,
     val wifiApCount: Int = 0,
     val savedLocations: List<SavedLocation> = emptyList(),

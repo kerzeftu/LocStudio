@@ -8,6 +8,8 @@ import com.vincenthzr.locationspoofer.data.db.SavedRouteEntity
 import com.vincenthzr.locationspoofer.data.model.RootSetupTestResult
 import com.vincenthzr.locationspoofer.data.model.RootSolution
 import com.vincenthzr.locationspoofer.data.model.RoutePoint
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeStatus
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeTracker
 import com.vincenthzr.locationspoofer.data.state.SpoofingState
 import com.vincenthzr.locationspoofer.utils.ConfigManager
 import com.vincenthzr.locationspoofer.utils.LSPosedManager
@@ -43,8 +45,9 @@ class LocationRepository(
     /**
      * 设备重启 / App 更新后的统一自愈入口：恢复 Root 后台运行权限，
      * 并在模拟定位此前处于开启状态时重新调用 startSpoofing() 发布完整配置。
-     * 供 BootCompletedReceiver 和 MainViewModel.initialize() 共同复用，
-     * 避免这段逻辑两处各写一份。
+     *
+     * 只供 BootCompletedReceiver 使用。界面重开走 [reconcileRuntimeStatus]，
+     * 不能借用这里的"按偏好重新发布配置"语义。
      */
     suspend fun recoverAfterBoot(context: Context): Boolean {
         val hasRoot = rootManager.checkRootAccess(currentRootSolution())
@@ -69,6 +72,39 @@ class LocationRepository(
         }
 
         return hasRoot
+    }
+
+    /**
+     * UI 重开 / Activity 重建时的只读对账，供 MainViewModel.initialize() 调用。
+     *
+     * 只读取本进程内已有的运行证据：不发布配置、不启动/停止服务、不写偏好。
+     * - 已确认配置成功，且 [SpoofingState.isActive] 与前台服务都在运行：ACTIVE，并恢复会话快照；
+     * - 运行迹象存在但证据不完整：UNKNOWN；
+     * - 都没有但偏好仍标记开启：偏好只是上次的意向，不代表现在生效，UNKNOWN；
+     * - 都没有且偏好未开启：明确未运行，INACTIVE。
+     *
+     * 设备开机 / App 更新后的恢复仍由 [recoverAfterBoot] + BootCompletedReceiver 负责，
+     * 这条路径不会因为用户只是重新打开界面而重发配置。
+     */
+    fun reconcileRuntimeStatus(): SpoofRuntimeStatus {
+        val sessionActive = SpoofingState.isActive
+        val serviceRunning = spoofingServiceController.isRunning
+
+        if (sessionActive && serviceRunning && SpoofRuntimeTracker.session.value != null) {
+            return SpoofRuntimeTracker.markActiveFromRuntime(
+                latitude = SpoofingState.latitude,
+                longitude = SpoofingState.longitude,
+                isRouteMode = SpoofingState.isRouteMode,
+                routePoints = routePointsFromJson(SpoofingState.routeJson),
+                startedAt = SpoofingState.startTimestamp
+            )
+        }
+
+        if (sessionActive || serviceRunning || settingsManager.isSpoofingActive) {
+            return SpoofRuntimeTracker.markUnknown()
+        }
+
+        return SpoofRuntimeTracker.markStopped()
     }
 
     fun isModuleActive(): Boolean = lsposedManager.isModuleActive()
@@ -112,41 +148,54 @@ class LocationRepository(
         SpoofingState.isRouteMode = isRouteMode
         SpoofingState.enableJitter = enableJitter
 
-        // 与 stopSpoofing() 里的 revokeMockLocation() 对称：上一次停止模拟时会把
-        // android:mock_location 重置为 default（用于避免被系统安全中心一直记录为"模拟中"），
-        // 如果这里不重新授予，第二次开始模拟时该 AppOps 就会一直停留在 default，
-        // 导致"模拟一次后关闭再开就再也无法模拟"。
-        rootManager.grantMockLocation()
+        try {
+            // 与 stopSpoofing() 里的 revokeMockLocation() 对称：上一次停止模拟时会把
+            // android:mock_location 重置为 default（用于避免被系统安全中心一直记录为"模拟中"），
+            // 如果这里不重新授予，第二次开始模拟时该 AppOps 就会一直停留在 default，
+            // 导致"模拟一次后关闭再开就再也无法模拟"。
+            rootManager.grantMockLocation()
 
-        val alt = settingsManager.altitude.toDoubleOrNull() ?: 0.0
-        val satCount = settingsManager.satelliteCount.toIntOrNull() ?: 20
-        configManager.saveConfig(
-            lat,
-            lng,
-            true,
-            simMode,
-            simBearing,
-            startTime,
-            routePoints,
-            isRouteMode,
-            SpoofingState.wifiJson,
-            appCoordinateSystems,
-            SpoofingState.cellJson,
-            SpoofingState.bluetoothJson,
-            mockWifi,
-            mockCell,
-            mockBluetooth,
-            enableJitter,
-            alt,
-            satCount,
-            speedMs,
-            stopAtDestination,
-            enableStepSimulation,
-            stepCadenceSpm,
-            isAutoCadence
-        )
+            val alt = settingsManager.altitude.toDoubleOrNull() ?: 0.0
+            val satCount = settingsManager.satelliteCount.toIntOrNull() ?: 20
+            val published = configManager.saveConfig(
+                lat,
+                lng,
+                true,
+                simMode,
+                simBearing,
+                startTime,
+                routePoints,
+                isRouteMode,
+                SpoofingState.wifiJson,
+                appCoordinateSystems,
+                SpoofingState.cellJson,
+                SpoofingState.bluetoothJson,
+                mockWifi,
+                mockCell,
+                mockBluetooth,
+                enableJitter,
+                alt,
+                satCount,
+                speedMs,
+                stopAtDestination,
+                enableStepSimulation,
+                stepCadenceSpm,
+                isAutoCadence
+            )
 
-        spoofingServiceController.startForeground(context, lat, lng)
+            spoofingServiceController.startForeground(context, lat, lng)
+
+            if (published) {
+                SpoofRuntimeTracker.markStarted(lat, lng, isRouteMode, routePoints, startTime)
+            } else {
+                // 会话与前台服务已启动，但配置通道未确认（可能是框架断联或写入失败），
+                // 不能断言模拟已经生效。
+                SpoofRuntimeTracker.markUnknown()
+            }
+        } catch (t: Throwable) {
+            SpoofRuntimeTracker.markUnknown()
+            throw t
+        }
     }
 
     suspend fun stopSpoofing(context: Context) {
@@ -193,6 +242,9 @@ class LocationRepository(
 
         // 3. 彻底重置系统的 mock_location 状态，防止被澎湃OS/系统安全中心记录为模拟中
         rootManager.revokeMockLocation()
+
+        // 显式停止已完成：这是唯一能直接判 INACTIVE 的用户动作。
+        SpoofRuntimeTracker.markStopped()
     }
 
     val isFloatingJoystickShowing: Boolean get() = spoofingServiceController.isFloatingJoystickShowing
@@ -247,6 +299,13 @@ class LocationRepository(
         SpoofingState.cellJson = cellJson
         SpoofingState.bluetoothJson = bluetoothJson
         SpoofingState.enableJitter = enableJitter
+
+        // 运行中的配置变更（定点换坐标、路线切定点等）同步进会话快照，
+        // 避免界面重开时用旧快照把路线误恢复成定点。
+        if (SpoofRuntimeTracker.status.value == SpoofRuntimeStatus.ACTIVE) {
+            SpoofRuntimeTracker.markActiveFromRuntime(lat, lng, isRouteMode, routePoints, startTime)
+        }
+
         val alt = settingsManager.altitude.toDoubleOrNull() ?: 0.0
         val satCount = settingsManager.satelliteCount.toIntOrNull() ?: 20
         configManager.saveConfig(
@@ -304,6 +363,22 @@ class LocationRepository(
             })
         }
         return arr.toString()
+    }
+
+    /** 只读解析 SpoofingState.routeJson，用于界面重开时恢复运行中的路线视图。 */
+    private fun routePointsFromJson(json: String): List<RoutePoint> {
+        if (json.isBlank()) return emptyList()
+        return try {
+            val arr = JSONArray(json)
+            buildList {
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    add(RoutePoint(obj.optDouble("lat", 0.0), obj.optDouble("lng", 0.0)))
+                }
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
     }
 
     fun getSavedRoutes(): kotlinx.coroutines.flow.Flow<List<SavedRouteEntity>> {

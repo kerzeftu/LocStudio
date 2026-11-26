@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 
 @Composable
@@ -31,16 +30,16 @@ fun ManageBluetoothTabContent(
     onEditBluetooth: (EditableBluetoothItem) -> Unit,
     onDeleteBluetooth: (String) -> Unit
 ) {
-    val tabColor = Color(0xFF9C27B0)
+    val tabColor = MaterialTheme.colorScheme.tertiary
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (isDark) Color.White.copy(alpha = 0.04f) else Color.Black.copy(alpha = 0.03f))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .border(
-                0.8.dp,
-                MaterialTheme.colorScheme.outline.copy(alpha = if (isDark) 0.12f else 0.06f),
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                 RoundedCornerShape(16.dp)
             )
             .padding(14.dp),
@@ -137,13 +136,15 @@ fun ManageBluetoothTabContent(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 12.dp),
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = stringResource(R.string.no_bt_data_in_record),
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         } else {
@@ -158,14 +159,12 @@ fun ManageBluetoothTabContent(
                             .clip(RoundedCornerShape(12.dp))
                             .background(
                                 if (isSelected) tabColor.copy(alpha = 0.09f)
-                                else if (isDark) Color.White.copy(alpha = 0.03f) else Color.Black.copy(
-                                    alpha = 0.02f
-                                )
+                                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
                             )
                             .border(
-                                0.8.dp,
+                                1.dp,
                                 if (isSelected) tabColor.copy(alpha = 0.4f)
-                                else MaterialTheme.colorScheme.outline.copy(alpha = if (isDark) 0.08f else 0.04f),
+                                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                                 RoundedCornerShape(12.dp)
                             )
                             .noRippleClickable { onSelectAddress(bt.address) }
@@ -201,14 +200,14 @@ fun ManageBluetoothTabContent(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(4.dp))
-                                                .background(AccentBlue.copy(alpha = 0.15f))
+                                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
                                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.designated_bt_badge),
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = AccentBlue
+                                                color = MaterialTheme.colorScheme.primary
                                             )
                                         }
                                     }
@@ -258,14 +257,14 @@ fun ManageBluetoothTabContent(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFE53935).copy(alpha = 0.08f))
+                                    .background(MaterialTheme.colorScheme.error.copy(alpha = 0.08f))
                                     .noRippleClickable { onDeleteBluetooth(bt.address) },
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     Icons.Rounded.DeleteOutline,
                                     contentDescription = null,
-                                    tint = Color(0xFFE53935),
+                                    tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(14.dp)
                                 )
                             }

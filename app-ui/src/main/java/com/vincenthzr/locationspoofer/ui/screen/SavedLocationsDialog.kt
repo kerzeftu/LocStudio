@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.SavedLocation
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 
 @Composable
 fun SavedLocationsDialog(
@@ -32,7 +31,7 @@ fun SavedLocationsDialog(
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             modifier = Modifier
                 .fillMaxWidth(0.92f)
@@ -56,13 +55,13 @@ fun SavedLocationsDialog(
                             modifier = Modifier
                                 .size(38.dp)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(AccentBlue.copy(alpha = 0.12f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.Star,
                                 contentDescription = null,
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -72,12 +71,12 @@ fun SavedLocationsDialog(
                                 text = stringResource(R.string.saved_locations),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onBackground
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
                                 text = if (savedLocations.isEmpty()) stringResource(R.string.no_saved_locations) else stringResource(R.string.saved_locations_count_format, savedLocations.size),
                                 fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -89,7 +88,7 @@ fun SavedLocationsDialog(
                         Icon(
                             Icons.Rounded.Close,
                             contentDescription = stringResource(R.string.close),
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -106,7 +105,7 @@ fun SavedLocationsDialog(
                         Icon(
                             Icons.Rounded.StarOutline,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             modifier = Modifier.size(48.dp)
                         )
                         Spacer(Modifier.height(10.dp))
@@ -114,13 +113,13 @@ fun SavedLocationsDialog(
                             text = stringResource(R.string.no_saved_locations),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             text = stringResource(R.string.map_save_location_hint),
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             modifier = Modifier.padding(horizontal = 16.dp)
                         )
@@ -149,13 +148,13 @@ fun SavedLocationsDialog(
                                         modifier = Modifier
                                             .size(36.dp)
                                             .clip(RoundedCornerShape(11.dp))
-                                            .background(AccentBlue.copy(alpha = 0.12f)),
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Icon(
                                             Icons.Rounded.Place,
                                             contentDescription = null,
-                                            tint = AccentBlue,
+                                            tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(19.dp)
                                         )
                                     }
@@ -195,7 +194,7 @@ fun SavedLocationsDialog(
                                             Text(
                                                 text = coordText,
                                                 fontSize = 12.sp,
-                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                                             )
                                         }
                                     }

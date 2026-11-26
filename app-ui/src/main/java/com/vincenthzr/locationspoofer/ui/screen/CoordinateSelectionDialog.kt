@@ -22,7 +22,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.vincenthzr.locationspoofer.data.model.AppInfoItem
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
@@ -71,7 +70,7 @@ fun CoordinateSelectionDialog(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .wrapContentHeight(),
-            cornerRadius = 24.dp,
+            cornerRadius = 20.dp,
             insideMargin = PaddingValues(22.dp)
         ) {
             Column(
@@ -87,11 +86,7 @@ fun CoordinateSelectionDialog(
                         modifier = Modifier
                             .size(42.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(
-                                if (isDark) Color.White.copy(alpha = 0.05f) else Color.Black.copy(
-                                    alpha = 0.03f
-                                )
-                            ),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
                         AppIconImage(
@@ -115,7 +110,7 @@ fun CoordinateSelectionDialog(
                         Text(
                             text = stringResource(R.string.select_coord_algo_title),
                             fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
@@ -123,18 +118,14 @@ fun CoordinateSelectionDialog(
                         modifier = Modifier
                             .size(30.dp)
                             .clip(CircleShape)
-                            .background(
-                                if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(
-                                    alpha = 0.05f
-                                )
-                            )
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .noRippleClickable(onClick = onDismiss),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             Icons.Rounded.Close,
                             contentDescription = stringResource(R.string.close),
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
                         )
                     }
@@ -149,15 +140,13 @@ fun CoordinateSelectionDialog(
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(
-                                    if (isSelected) AccentBlue.copy(alpha = if (isDark) 0.14f else 0.09f)
-                                    else if (isDark) Color.White.copy(alpha = 0.04f)
-                                    else Color.Black.copy(alpha = 0.03f)
+                                    if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                                 )
                                 .border(
                                     width = if (isSelected) 1.5.dp else 0.8.dp,
-                                    color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.outline.copy(
-                                        alpha = if (isDark) 0.10f else 0.05f
-                                    ),
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                                     shape = RoundedCornerShape(14.dp)
                                 )
                                 .noRippleClickable { selectedOption = option.key }
@@ -176,20 +165,21 @@ fun CoordinateSelectionDialog(
                                             text = option.name,
                                             fontSize = 14.5.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.onSurface
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary
+                                            else MaterialTheme.colorScheme.onSurface
                                         )
                                         if (option.tag != null) {
                                             Box(
                                                 modifier = Modifier
                                                     .clip(RoundedCornerShape(4.dp))
-                                                    .background(AccentBlue.copy(alpha = 0.12f))
+                                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                                                     .padding(horizontal = 5.dp, vertical = 1.dp)
                                             ) {
                                                 Text(
                                                     text = option.tag,
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.SemiBold,
-                                                    color = AccentBlue
+                                                    color = MaterialTheme.colorScheme.primary
                                                 )
                                             }
                                         }
@@ -198,9 +188,8 @@ fun CoordinateSelectionDialog(
                                     Text(
                                         text = option.desc,
                                         fontSize = 11.5.sp,
-                                        color = if (isSelected) AccentBlue.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurface.copy(
-                                            alpha = 0.5f
-                                        ),
+                                        color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
+                                        else MaterialTheme.colorScheme.onSurfaceVariant,
                                         lineHeight = 16.sp
                                     )
                                 }
@@ -212,12 +201,11 @@ fun CoordinateSelectionDialog(
                                     modifier = Modifier
                                         .size(20.dp)
                                         .clip(CircleShape)
-                                        .background(if (isSelected) AccentBlue else Color.Transparent)
+                                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent)
                                         .border(
                                             width = if (isSelected) 0.dp else 1.5.dp,
-                                            color = if (isSelected) Color.Transparent else MaterialTheme.colorScheme.onSurface.copy(
-                                                alpha = 0.3f
-                                            ),
+                                            color = if (isSelected) Color.Transparent
+                                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                             shape = CircleShape
                                         ),
                                     contentAlignment = Alignment.Center
@@ -226,7 +214,7 @@ fun CoordinateSelectionDialog(
                                         Icon(
                                             Icons.Rounded.Check,
                                             contentDescription = null,
-                                            tint = Color.White,
+                                            tint = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(13.dp)
                                         )
                                     }
@@ -247,11 +235,7 @@ fun CoordinateSelectionDialog(
                             .weight(1f)
                             .height(44.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(
-                                if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(
-                                    alpha = 0.05f
-                                )
-                            )
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .noRippleClickable(onClick = onDismiss),
                         contentAlignment = Alignment.Center
                     ) {
@@ -259,14 +243,14 @@ fun CoordinateSelectionDialog(
                             text = stringResource(R.string.cancel),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
 
                     Button(
                         onClick = { onSelect(selectedOption) },
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier
                             .weight(1.3f)
                             .height(44.dp)

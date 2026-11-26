@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_title">تسجيل GPS الحقيقي</string>
+    <string name="gps_subtitle">أخذ عينات في الواجهة · WGS-84</string>
+    <string name="gps_action_back">رجوع</string>
+    <string name="gps_action_close">إغلاق</string>
+    <string name="gps_action_open_routes">فتح المسارات</string>
+    <string name="gps_action_open_route">فتح المسار</string>
+
+    <string name="gps_status_ready">جاهز</string>
+    <string name="gps_status_recording">جارٍ التسجيل</string>
+    <string name="gps_status_stopped">متوقف</string>
+    <string name="gps_status_saved">محفوظ</string>
+    <string name="gps_status_paused">متوقف مؤقتًا</string>
+
+    <string name="gps_permission_title">إذن الموقع الدقيق مطلوب</string>
+    <string name="gps_permission_body">لا يمكن إنشاء مسارات GPS حقيقية إلا بالموقع الدقيق. الموقع التقريبي غير كافٍ.</string>
+    <string name="gps_permission_action">منح الإذن</string>
+    <string name="gps_permission_settings">فتح إعدادات التطبيق</string>
+
+    <string name="gps_gps_off_title">خدمة GPS متوقفة</string>
+    <string name="gps_gps_off_body">شغّل خدمة الموقع على الجهاز لتتمكن هذه الشاشة من أخذ عينات GPS.</string>
+    <string name="gps_gps_off_action">فتح إعدادات الموقع</string>
+
+    <string name="gps_runtime_blocked_title">التسجيل غير متاح</string>
+    <string name="gps_runtime_checking">جارٍ التحقق من حالة الموقع الوهمي…</string>
+    <string name="gps_runtime_active">الموقع الوهمي نشط. تسجيل GPS الحقيقي غير متاح.</string>
+    <string name="gps_runtime_unknown">تعذّر تأكيد حالة الموقع الوهمي، لذا يبقى التسجيل متوقفًا.</string>
+
+    <string name="gps_preview_title">معاينة المسار</string>
+    <string name="gps_preview_not_map">رسم توضيحي فقط · ليس خريطة</string>
+    <string name="gps_preview_waiting">بانتظار أول نقطة GPS…</string>
+    <string name="gps_points_count">%1$d نقطة</string>
+    <string name="gps_accuracy">±%1$.0f م</string>
+    <string name="gps_accuracy_pending">الدقة قيد الانتظار</string>
+    <string name="gps_distance_km">%1$.2f كم</string>
+    <string name="gps_distance_m">%1$.0f م</string>
+    <string name="gps_pace_value">%1$d:%2$02d</string>
+    <string name="gps_pace_suffix">%1$s /كم</string>
+
+    <string name="gps_metric_distance">المسافة</string>
+    <string name="gps_metric_points">النقاط الصالحة</string>
+    <string name="gps_metric_pace">متوسط الوتيرة</string>
+    <string name="gps_metric_duration">المدة</string>
+    <string name="gps_elapsed">المسجَّل</string>
+    <string name="gps_note_recording">الموقع الوهمي غير نشط · أخذ العينات فقط أثناء ظهور هذه الشاشة</string>
+    <string name="gps_note_idle">هذه الشاشة لا تشغّل الموقع الوهمي ولا تغيّره.</string>
+    <string name="gps_no_points_yet">لا توجد نقاط صالحة بعد</string>
+
+    <string name="gps_signal_label">إشارة GPS</string>
+    <string name="gps_signal_strong">إشارة جيدة</string>
+    <string name="gps_signal_weak">إشارة ضعيفة</string>
+    <string name="gps_signal_none">لا إشارة</string>
+    <string name="gps_signal_acquiring">جارٍ التقاط GPS…</string>
+    <string name="gps_signal_gps_off">GPS متوقف</string>
+
+    <string name="gps_action_start">بدء التسجيل</string>
+    <string name="gps_action_stop">إيقاف التسجيل</string>
+    <string name="gps_action_save">حفظ المسار</string>
+    <string name="gps_action_resume">متابعة التسجيل</string>
+    <string name="gps_action_restart">البدء من جديد</string>
+    <string name="gps_action_discard">تجاهل</string>
+    <string name="gps_action_new">تسجيل جديد</string>
+    <string name="gps_action_view_routes">عرض المسارات</string>
+
+    <string name="gps_hint_need_two">يلزم نقطتا GPS صالحتان على الأقل للحفظ.</string>
+    <string name="gps_hint_one_point">تم التقاط نقطة صالحة واحدة فقط. تابع التسجيل أو تجاهل هذا المسار.</string>
+    <string name="gps_hint_not_inactive">التسجيل معطّل حتى يتم تأكيد أن الموقع الوهمي غير نشط.</string>
+
+    <string name="gps_save_title">حفظ المسار</string>
+    <string name="gps_save_name_label">اسم المسار</string>
+    <string name="gps_save_name_counter">%1$d/%2$d</string>
+    <string name="gps_save_summary">%1$s · %2$s · %3$d نقطة</string>
+    <string name="gps_save_source_title">المصدر</string>
+    <string name="gps_save_source_body">GPS حقيقي · أخذ عينات في الواجهة / WGS-84 · بلا موقع وهمي أثناء التسجيل · محفوظ على هذا الجهاز فقط</string>
+    <string name="gps_save_confirm">حفظ</string>
+    <string name="gps_save_cancel">إلغاء</string>
+    <string name="gps_saving">جارٍ الحفظ…</string>
+    <string name="gps_default_name">مسار حقيقي · %1$s</string>
+    <string name="gps_saved_title">تم حفظ المسار</string>
+    <string name="gps_saved_body">%1$s · محفوظ على هذا الجهاز فقط</string>
+
+    <string name="gps_error_empty_name">أدخل اسم مسار.</string>
+    <string name="gps_error_name_too_long">يجب ألا يتجاوز اسم المسار 20 حرفًا.</string>
+    <string name="gps_error_too_few_points">يلزم نقطتا GPS صالحتان على الأقل.</string>
+    <string name="gps_error_invalid_data">فشل التحقق من بيانات المسار.</string>
+    <string name="gps_error_write_failed">تعذّرت كتابة الملف. لم يتم حفظ أي شيء.</string>
+    <string name="gps_error_unknown">فشل الحفظ. لم يتم حفظ أي شيء.</string>
+
+    <string name="gps_discard_title">تجاهل هذا المسار؟</string>
+    <string name="gps_discard_body">ستُحذف النقاط المسجلة والمسودة غير المحفوظة. لا يمكن التراجع عن ذلك.</string>
+    <string name="gps_discard_confirm">تجاهل</string>
+
+    <string name="gps_notice_auto_stop_background">توقف التسجيل لأن التطبيق غادر الواجهة. تم الاحتفاظ بالنقاط الصالحة.</string>
+    <string name="gps_notice_auto_stop_left_page">توقف التسجيل لأنك غادرت شاشة التسجيل. تم الاحتفاظ بالنقاط الصالحة.</string>
+    <string name="gps_notice_auto_stop_status">توقف التسجيل لأن الموقع الوهمي لم يعد مؤكدًا كغير نشط. تم الاحتفاظ بالنقاط الصالحة.</string>
+    <string name="gps_notice_auto_stop_gps">توقف التسجيل لأن GPS أُوقف. تم الاحتفاظ بالنقاط الصالحة.</string>
+    <string name="gps_notice_mock">أبلغ النظام عن موقع وهمي. توقف التسجيل وحُذفت النقاط.</string>
+    <string name="gps_notice_no_points">لم تُلتقط أي نقاط GPS صالحة، لذا لا يوجد ما يُحفظ.</string>
+    <string name="gps_notice_one_point">تم التقاط نقطة صالحة واحدة فقط. يلزم نقطتان على الأقل للحفظ.</string>
+    <string name="gps_notice_draft_restored">تمت استعادة مسار غير محفوظ.</string>
+    <string name="gps_notice_discarded">تم تجاهل المسار غير المحفوظ.</string>
+    <string name="gps_notice_gps_disabled">GPS متوقف. شغّله ثم أعد المحاولة.</string>
+    <string name="gps_notice_permission_missing">يلزم إذن الموقع الدقيق للتسجيل.</string>
+    <string name="gps_notice_recorder_failed">تعذّر بدء أخذ عينات GPS. أعد المحاولة.</string>
+    <string name="gps_notice_runtime_not_inactive">التسجيل معطّل أثناء نشاط الموقع الوهمي أو تعذّر تأكيد حالته.</string>
+    <string name="gps_notice_delete_failed">تعذّر حذف المسار.</string>
+
+    <string name="gps_routes_title">المسارات</string>
+    <string name="gps_routes_subtitle">%1$d محفوظ</string>
+    <string name="gps_routes_empty_title">لا توجد مسارات محفوظة بعد</string>
+    <string name="gps_routes_empty_body">تظهر هنا مسارات GPS الحقيقية التي تحفظها في هذه الشاشة. لا يُرفع أي شيء.</string>
+    <string name="gps_routes_loading">جارٍ تحميل المسارات…</string>
+    <string name="gps_routes_load_failed">تعذّر تحميل المسارات المحفوظة.</string>
+    <string name="gps_routes_skipped">تم تخطي %1$d من الملفات غير القابلة للقراءة.</string>
+    <string name="gps_routes_only_real">تُعرض هنا مسارات GPS الحقيقية فقط.</string>
+    <string name="gps_routes_badge_real">GPS حقيقي</string>
+    <string name="gps_routes_meta">%1$s · %2$s · %3$d نقطة</string>
+    <string name="gps_retry">إعادة المحاولة</string>
+
+    <string name="gps_detail_title">تفاصيل المسار</string>
+    <string name="gps_detail_info_title">معلومات المسار</string>
+    <string name="gps_detail_source">طريقة التسجيل</string>
+    <string name="gps_detail_source_value">GPS حقيقي (في الواجهة)</string>
+    <string name="gps_detail_datum">مرجع الإحداثيات</string>
+    <string name="gps_detail_datum_value">WGS-84</string>
+    <string name="gps_detail_points">النقاط الصالحة</string>
+    <string name="gps_detail_mock">الموقع الوهمي أثناء التسجيل</string>
+    <string name="gps_detail_mock_value">بلا موقع وهمي</string>
+    <string name="gps_detail_saved_at">وقت الحفظ</string>
+    <string name="gps_detail_disclaimer">أُخذت العينات من GPS الجهاز أثناء ظهور التطبيق في الواجهة. لا يُرفع أي شيء. تُرفض المواقع الوهمية التي يميّزها النظام، لكن لا يمكن اكتشاف كل تعديل خارجي.</string>
+    <string name="gps_detail_delete">حذف المسار</string>
+    <string name="gps_detail_delete_title">حذف هذا المسار؟</string>
+    <string name="gps_detail_delete_body">سيُحذف ملف المسار المحفوظ نهائيًا من هذا الجهاز.</string>
+    <string name="gps_detail_delete_confirm">حذف</string>
+    <string name="gps_detail_not_found">هذا المسار لم يعد موجودًا.</string>
+</resources>

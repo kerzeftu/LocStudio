@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -19,7 +18,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.vincenthzr.locationspoofer.data.model.GithubRelease
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
@@ -58,7 +56,7 @@ fun StartupUpdateDialog(
                             modifier = Modifier
                                 .size(9.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFFE53935))
+                                .background(MaterialTheme.colorScheme.error)
                         )
                         Text(
                             text = stringResource(R.string.new_version_found),
@@ -74,20 +72,20 @@ fun StartupUpdateDialog(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(AccentBlue.copy(alpha = 0.12f))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {
                             Text(
                                 text = "v$cleanVersion",
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = AccentBlue
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
                 // 更新日志简报
                 if (latestRelease.body.isNotBlank()) {
@@ -104,11 +102,11 @@ fun StartupUpdateDialog(
                     Text(
                         text = stringResource(R.string.new_version_prompt_desc),
                         fontSize = 13.5.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
                 // 底部操作区（左侧忽略此版本，右侧以后再说与前往更新）
                 Row(
@@ -119,7 +117,7 @@ fun StartupUpdateDialog(
                     Text(
                         text = stringResource(R.string.ignore_this_version),
                         fontSize = 12.5.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.noRippleClickable {
                             onIgnore(latestRelease.versionName)
                             onDismiss()
@@ -137,7 +135,7 @@ fun StartupUpdateDialog(
                             Text(
                                 stringResource(R.string.later),
                                 fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
 
@@ -147,7 +145,7 @@ fun StartupUpdateDialog(
                                 onNavigateToUpdate()
                             },
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
                         ) {
                             Text(stringResource(R.string.go_to_update), fontSize = 13.5.sp, fontWeight = FontWeight.Bold)

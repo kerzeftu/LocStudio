@@ -18,11 +18,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 
 @Composable
 fun InitializingScreen(isDark: Boolean) {
-    val textSecondary = AppColors.textSecondary(isDark)
+    val textSecondary = MaterialTheme.colorScheme.onSurfaceVariant
 
     Box(
         modifier = Modifier
@@ -38,7 +37,7 @@ fun InitializingScreen(isDark: Boolean) {
                 modifier = Modifier
                     .size(72.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surface),
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -50,7 +49,7 @@ fun InitializingScreen(isDark: Boolean) {
             }
             Text(
                 stringResource(R.string.app_name),
-                color = MaterialTheme.colorScheme.onBackground,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -67,7 +66,7 @@ fun InitializingScreen(isDark: Boolean) {
 
 @Composable
 fun BlockingScreen(icon: ImageVector, title: String, message: String, isDark: Boolean) {
-    val textSecondary = AppColors.textSecondary(isDark)
+    val textSecondary = MaterialTheme.colorScheme.onSurfaceVariant
 
     Box(
         modifier = Modifier
@@ -96,7 +95,7 @@ fun BlockingScreen(icon: ImageVector, title: String, message: String, isDark: Bo
             }
             Text(
                 title,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )

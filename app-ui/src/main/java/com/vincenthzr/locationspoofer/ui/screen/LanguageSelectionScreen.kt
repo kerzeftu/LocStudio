@@ -17,7 +17,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.selectLanguage
 import androidx.compose.ui.platform.LocalLocale
@@ -61,13 +60,13 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
                 modifier = Modifier
                     .size(72.dp)
                     .clip(CircleShape)
-                    .background(AccentBlue.copy(alpha = 0.1f)),
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Rounded.Language,
                     contentDescription = null,
-                    tint = AccentBlue,
+                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(40.dp)
                 )
             }
@@ -76,7 +75,7 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
                 text = "Select Language / 选择语言 / اختر اللغة",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Column(
@@ -107,7 +106,7 @@ fun LanguageSelectionScreen(viewModel: MainViewModel) {
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
             ) {
                 Text(
                     text = when (selectedLang) {
@@ -131,12 +130,16 @@ fun LanguageItem(
 ) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = if (isSelected) AccentBlue.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(16.dp),
+        color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+        else MaterialTheme.colorScheme.surface,
         border = if (isSelected) androidx.compose.foundation.BorderStroke(
             2.dp,
-            AccentBlue
-        ) else null,
+            MaterialTheme.colorScheme.primary
+        ) else androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+        ),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -148,19 +151,20 @@ fun LanguageItem(
                     text = option.nativeName,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium,
-                    color = if (isSelected) AccentBlue else MaterialTheme.colorScheme.onBackground
+                    color = if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = option.name,
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (isSelected) {
                 RadioButton(
                     selected = true,
                     onClick = null,
-                    colors = RadioButtonDefaults.colors(selectedColor = AccentBlue)
+                    colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.primary)
                 )
             }
         }

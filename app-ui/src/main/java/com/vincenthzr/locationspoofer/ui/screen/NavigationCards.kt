@@ -1,6 +1,8 @@
 package com.vincenthzr.locationspoofer.ui.screen
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -15,16 +17,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
 @Composable
 fun SectionHeader(icon: ImageVector, title: String, isDark: Boolean) {
@@ -42,15 +43,99 @@ fun SectionHeader(icon: ImageVector, title: String, isDark: Boolean) {
     }
 }
 
+/**
+ * Atlas 统一卡片：墨蓝底 + 1dp 细描边 + 18dp 圆角，替代 MiuixCard，
+ * 让功能页、设置聚合卡与地图抽屉在深浅两套系统主题下保持同一材质语言。
+ */
 @Composable
-fun AppCoordinateConfigCard(isDark: Boolean, onClick: () -> Unit) {
-    MiuixCard(
+fun AtlasCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    horizontalPadding: Dp = 16.dp,
+    verticalPadding: Dp = 14.dp,
+    content: @Composable () -> Unit
+) {
+    val isDark = isSystemInDarkTheme()
+    val shape = RoundedCornerShape(18.dp)
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(onClick?.let { Modifier.noRippleClickable(it) } ?: Modifier),
+        shape = shape,
+        color = AppColors.cardBackground(isDark),
+        border = BorderStroke(1.dp, AppColors.line(isDark)),
+        shadowElevation = if (isDark) 0.dp else 1.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(
+                horizontal = horizontalPadding,
+                vertical = verticalPadding
+            )
+        ) {
+            content()
+        }
+    }
+}
+
+/** 功能 / 关于页统一头部：小号宽字距眉标 + 标题 + 说明，替代两页各自为政的标题行。 */
+@Composable
+fun AtlasTabHeader(
+    icon: ImageVector,
+    eyebrow: String,
+    title: String,
+    subtitle: String,
+    isDark: Boolean
+) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .noRippleClickable { onClick() },
-        cornerRadius = 16.dp,
-        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
+            .statusBarsPadding()
+            .padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(AppColors.accentContainer(isDark)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = AppColors.accent(isDark),
+                modifier = Modifier.size(22.dp)
+            )
+        }
+        Spacer(Modifier.width(13.dp))
+        Column {
+            Text(
+                text = eyebrow.uppercase(),
+                fontSize = 10.sp,
+                letterSpacing = 1.2.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = AppColors.accent(isDark)
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = title,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Spacer(Modifier.height(1.dp))
+            Text(
+                text = subtitle,
+                fontSize = 12.sp,
+                color = AppColors.textSecondary(isDark)
+            )
+        }
+    }
+}
+
+@Composable
+fun AppCoordinateConfigCard(isDark: Boolean, onClick: () -> Unit) {
+    AtlasCard(onClick = onClick) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -59,13 +144,13 @@ fun AppCoordinateConfigCard(isDark: Boolean, onClick: () -> Unit) {
                 modifier = Modifier
                     .size(38.dp)
                     .clip(RoundedCornerShape(11.dp))
-                    .background(AccentBlue.copy(alpha = 0.12f)),
+                    .background(AppColors.accentContainer(isDark)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Rounded.Extension,
                     null,
-                    tint = AccentBlue,
+                    tint = AppColors.accent(isDark),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -96,13 +181,7 @@ fun AppCoordinateConfigCard(isDark: Boolean, onClick: () -> Unit) {
 
 @Composable
 fun SystemHookAppsConfigCard(uiState: com.vincenthzr.locationspoofer.data.model.AppState, isDark: Boolean, onClick: () -> Unit) {
-    MiuixCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .noRippleClickable { onClick() },
-        cornerRadius = 16.dp,
-        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-    ) {
+    AtlasCard(onClick = onClick) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -139,7 +218,7 @@ fun SystemHookAppsConfigCard(uiState: com.vincenthzr.locationspoofer.data.model.
                 }
                 Text(
                     statusDesc,
-                    color = if (uiState.isSystemHookGlobalMode) AccentBlue else AppColors.textSecondary(isDark),
+                    color = if (uiState.isSystemHookGlobalMode) AppColors.accent(isDark) else AppColors.textSecondary(isDark),
                     fontSize = 12.sp
                 )
             }
@@ -159,13 +238,7 @@ fun ScannerMapCard(
     uiState: AppState,
     onClick: () -> Unit
 ) {
-    MiuixCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .noRippleClickable { onClick() },
-        cornerRadius = 16.dp,
-        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-    ) {
+    AtlasCard(onClick = onClick) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -219,13 +292,7 @@ fun ScannerMapCard(
 
 @Composable
 fun ManageDataCard(isDark: Boolean, onClick: () -> Unit) {
-    MiuixCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .noRippleClickable { onClick() },
-        cornerRadius = 16.dp,
-        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-    ) {
+    AtlasCard(onClick = onClick) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -271,11 +338,7 @@ fun ManageDataCard(isDark: Boolean, onClick: () -> Unit) {
 
 @Composable
 fun ImportExportDataCard(isDark: Boolean, onImportClick: () -> Unit, onExportClick: () -> Unit) {
-    MiuixCard(
-        modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 16.dp,
-        insideMargin = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-    ) {
+    AtlasCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -284,13 +347,13 @@ fun ImportExportDataCard(isDark: Boolean, onImportClick: () -> Unit, onExportCli
                 modifier = Modifier
                     .size(38.dp)
                     .clip(RoundedCornerShape(11.dp))
-                    .background(AccentBlue.copy(alpha = 0.12f)),
+                    .background(AppColors.accentContainer(isDark)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     Icons.Rounded.ImportExport,
                     null,
-                    tint = AccentBlue,
+                    tint = AppColors.accent(isDark),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -314,13 +377,13 @@ fun ImportExportDataCard(isDark: Boolean, onImportClick: () -> Unit, onExportCli
                     onClick = onImportClick,
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                 ) {
-                    Text(stringResource(R.string.import_data), color = AccentBlue, fontSize = 13.sp)
+                    Text(stringResource(R.string.import_data), color = AppColors.accent(isDark), fontSize = 13.sp)
                 }
                 TextButton(
                     onClick = onExportClick,
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                 ) {
-                    Text(stringResource(R.string.export_data), color = AccentBlue, fontSize = 13.sp)
+                    Text(stringResource(R.string.export_data), color = AppColors.accent(isDark), fontSize = 13.sp)
                 }
             }
         }

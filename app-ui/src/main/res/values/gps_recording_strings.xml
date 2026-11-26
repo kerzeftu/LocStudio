@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gps_title">Real GPS recording</string>
+    <string name="gps_subtitle">Foreground sampling · WGS-84</string>
+    <string name="gps_action_back">Back</string>
+    <string name="gps_action_close">Close</string>
+    <string name="gps_action_open_routes">Open routes</string>
+    <string name="gps_action_open_route">Open route</string>
+
+    <string name="gps_status_ready">Ready</string>
+    <string name="gps_status_recording">Recording</string>
+    <string name="gps_status_stopped">Stopped</string>
+    <string name="gps_status_saved">Saved</string>
+    <string name="gps_status_paused">Paused</string>
+
+    <string name="gps_permission_title">Precise location permission is required</string>
+    <string name="gps_permission_body">Only precise location can produce real GPS tracks. Approximate location is not enough.</string>
+    <string name="gps_permission_action">Grant permission</string>
+    <string name="gps_permission_settings">Open app settings</string>
+
+    <string name="gps_gps_off_title">GPS is turned off</string>
+    <string name="gps_gps_off_body">Turn on device location so this screen can sample GPS points.</string>
+    <string name="gps_gps_off_action">Open location settings</string>
+
+    <string name="gps_runtime_blocked_title">Recording unavailable</string>
+    <string name="gps_runtime_checking">Checking whether mock location is active…</string>
+    <string name="gps_runtime_active">Mock location is active. Real GPS recording is unavailable.</string>
+    <string name="gps_runtime_unknown">The mock-location state cannot be confirmed, so recording stays paused.</string>
+
+    <string name="gps_preview_title">Track preview</string>
+    <string name="gps_preview_not_map">Sketch only · not a map</string>
+    <string name="gps_preview_waiting">Waiting for the first GPS fix…</string>
+    <string name="gps_points_count">%1$d pts</string>
+    <string name="gps_accuracy">±%1$.0f m</string>
+    <string name="gps_accuracy_pending">Accuracy pending</string>
+    <string name="gps_distance_km">%1$.2f km</string>
+    <string name="gps_distance_m">%1$.0f m</string>
+    <string name="gps_pace_value">%1$d:%2$02d</string>
+    <string name="gps_pace_suffix">%1$s /km</string>
+
+    <string name="gps_metric_distance">Distance</string>
+    <string name="gps_metric_points">Valid points</string>
+    <string name="gps_metric_pace">Avg. pace</string>
+    <string name="gps_metric_duration">Duration</string>
+    <string name="gps_elapsed">Recorded</string>
+    <string name="gps_note_recording">Mock location is not active · sampling only while this screen is visible</string>
+    <string name="gps_note_idle">This screen never starts or changes mock location.</string>
+    <string name="gps_no_points_yet">No valid points yet</string>
+
+    <string name="gps_signal_label">GPS signal</string>
+    <string name="gps_signal_strong">Signal good</string>
+    <string name="gps_signal_weak">Signal weak</string>
+    <string name="gps_signal_none">No signal</string>
+    <string name="gps_signal_acquiring">Acquiring GPS…</string>
+    <string name="gps_signal_gps_off">GPS off</string>
+
+    <string name="gps_action_start">Start recording</string>
+    <string name="gps_action_stop">Stop recording</string>
+    <string name="gps_action_save">Save route</string>
+    <string name="gps_action_resume">Resume recording</string>
+    <string name="gps_action_restart">Start over</string>
+    <string name="gps_action_discard">Discard</string>
+    <string name="gps_action_new">New recording</string>
+    <string name="gps_action_view_routes">View routes</string>
+
+    <string name="gps_hint_need_two">At least 2 valid GPS points are needed to save.</string>
+    <string name="gps_hint_one_point">Only 1 valid point was captured. Keep recording or discard this track.</string>
+    <string name="gps_hint_not_inactive">Recording is disabled until mock location is confirmed inactive.</string>
+
+    <string name="gps_save_title">Save route</string>
+    <string name="gps_save_name_label">Route name</string>
+    <string name="gps_save_name_counter">%1$d/%2$d</string>
+    <string name="gps_save_summary">%1$s · %2$s · %3$d points</string>
+    <string name="gps_save_source_title">Source</string>
+    <string name="gps_save_source_body">Real GPS · foreground sampling / WGS-84 · not mocked during recording · stored on this device only</string>
+    <string name="gps_save_confirm">Save</string>
+    <string name="gps_save_cancel">Cancel</string>
+    <string name="gps_saving">Saving…</string>
+    <string name="gps_default_name">Real track · %1$s</string>
+    <string name="gps_saved_title">Route saved</string>
+    <string name="gps_saved_body">%1$s · stored on this device only</string>
+
+    <string name="gps_error_empty_name">Enter a route name.</string>
+    <string name="gps_error_name_too_long">Route name must be 20 characters or fewer.</string>
+    <string name="gps_error_too_few_points">At least 2 valid GPS points are required.</string>
+    <string name="gps_error_invalid_data">The track data failed validation.</string>
+    <string name="gps_error_write_failed">The file could not be written. Nothing was saved.</string>
+    <string name="gps_error_unknown">Saving failed. Nothing was saved.</string>
+
+    <string name="gps_discard_title">Discard this track?</string>
+    <string name="gps_discard_body">The recorded points and the unsaved draft will be deleted. This cannot be undone.</string>
+    <string name="gps_discard_confirm">Discard</string>
+
+    <string name="gps_notice_auto_stop_background">Recording stopped because the app left the foreground. Valid points were kept.</string>
+    <string name="gps_notice_auto_stop_left_page">Recording stopped because you left the recording screen. Valid points were kept.</string>
+    <string name="gps_notice_auto_stop_status">Recording stopped because mock location is no longer confirmed inactive. Valid points were kept.</string>
+    <string name="gps_notice_auto_stop_gps">Recording stopped because GPS was turned off. Valid points were kept.</string>
+    <string name="gps_notice_mock">A mock location was reported. Recording stopped and the points were discarded.</string>
+    <string name="gps_notice_no_points">No valid GPS points were captured, so there is nothing to save.</string>
+    <string name="gps_notice_one_point">Only 1 valid GPS point was captured. At least 2 are needed to save.</string>
+    <string name="gps_notice_draft_restored">An unsaved track was restored.</string>
+    <string name="gps_notice_discarded">The unsaved track was discarded.</string>
+    <string name="gps_notice_gps_disabled">GPS is off. Turn it on and try again.</string>
+    <string name="gps_notice_permission_missing">Precise location permission is required to record.</string>
+    <string name="gps_notice_recorder_failed">GPS sampling could not start. Try again.</string>
+    <string name="gps_notice_runtime_not_inactive">Recording is disabled while mock location is active or unconfirmed.</string>
+    <string name="gps_notice_delete_failed">The route could not be deleted.</string>
+
+    <string name="gps_routes_title">Routes</string>
+    <string name="gps_routes_subtitle">%1$d saved</string>
+    <string name="gps_routes_empty_title">No saved routes yet</string>
+    <string name="gps_routes_empty_body">Real GPS tracks you save on this screen appear here. Nothing is uploaded.</string>
+    <string name="gps_routes_loading">Loading routes…</string>
+    <string name="gps_routes_load_failed">Saved routes could not be loaded.</string>
+    <string name="gps_routes_skipped">%1$d unreadable file(s) were skipped.</string>
+    <string name="gps_routes_only_real">Only real GPS routes are shown here.</string>
+    <string name="gps_routes_badge_real">Real GPS</string>
+    <string name="gps_routes_meta">%1$s · %2$s · %3$d points</string>
+    <string name="gps_retry">Retry</string>
+
+    <string name="gps_detail_title">Route details</string>
+    <string name="gps_detail_info_title">Track info</string>
+    <string name="gps_detail_source">Recording method</string>
+    <string name="gps_detail_source_value">Real GPS (foreground)</string>
+    <string name="gps_detail_datum">Coordinate datum</string>
+    <string name="gps_detail_datum_value">WGS-84</string>
+    <string name="gps_detail_points">Valid points</string>
+    <string name="gps_detail_mock">Mock location during recording</string>
+    <string name="gps_detail_mock_value">Not mocked</string>
+    <string name="gps_detail_saved_at">Saved at</string>
+    <string name="gps_detail_disclaimer">Sampled from the device GPS while this app was in the foreground. Nothing is uploaded. System-flagged mock locations are rejected, but not every external rewrite can be detected.</string>
+    <string name="gps_detail_delete">Delete route</string>
+    <string name="gps_detail_delete_title">Delete this route?</string>
+    <string name="gps_detail_delete_body">The saved track file will be permanently removed from this device.</string>
+    <string name="gps_detail_delete_confirm">Delete</string>
+    <string name="gps_detail_not_found">This route no longer exists.</string>
+</resources>

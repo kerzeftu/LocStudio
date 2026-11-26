@@ -31,10 +31,6 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.data.model.GaitRecordingState
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.utils.GaitTemplate
 import com.vincenthzr.locationspoofer.utils.MotionRealism
@@ -70,55 +66,19 @@ fun MotionRealismScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                        .clip(CircleShape)
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
-                        .border(
-                            width = 1.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                            shape = CircleShape
-                        )
-                        .noRippleClickable(onClick = onClose),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-                Spacer(Modifier.width(14.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.motion_realism_title),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.motion_realism_desc),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                    )
-                }
-            }
+            SettingsPageHeader(
+                title = stringResource(R.string.motion_realism_title),
+                subtitle = stringResource(R.string.motion_realism_desc),
+                isDark = isDark,
+                onBack = onClose
+            )
 
             Column(
                 modifier = Modifier
@@ -172,7 +132,7 @@ private fun RealismLevelCard(uiState: AppState, isDark: Boolean, onSelect: (Int)
     MiuixCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp, insideMargin = PaddingValues(16.dp)) {
         CardHeader(
             Icons.Rounded.Shuffle,
-            AccentBlue,
+            MaterialTheme.colorScheme.primary,
             stringResource(R.string.realism_level_title),
             stringResource(R.string.realism_level_desc)
         )
@@ -191,7 +151,7 @@ private fun RealismLevelCard(uiState: AppState, isDark: Boolean, onSelect: (Int)
                         .weight(1f)
                         .clip(RoundedCornerShape(10.dp))
                         .background(
-                            if (selected) AccentBlue
+                            if (selected) MaterialTheme.colorScheme.primary
                             else if (isDark) Color.White.copy(alpha = 0.05f)
                             else Color.Black.copy(alpha = 0.04f)
                         )
@@ -216,7 +176,7 @@ private fun SpeedFluctuationCard(uiState: AppState, onChange: (Int) -> Unit) {
     MiuixCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp, insideMargin = PaddingValues(16.dp)) {
         CardHeader(
             Icons.Rounded.Speed,
-            AccentOrange,
+            MaterialTheme.colorScheme.tertiary,
             stringResource(R.string.speed_fluctuation_title),
             stringResource(R.string.speed_fluctuation_desc)
         )
@@ -229,7 +189,7 @@ private fun SpeedFluctuationCard(uiState: AppState, onChange: (Int) -> Unit) {
                 onValueChangeFinished = { onChange(local.roundToInt()) },
                 valueRange = 0f..MotionRealism.MAX_SPEED_FLUCTUATION_PCT.toFloat(),
                 steps = MotionRealism.MAX_SPEED_FLUCTUATION_PCT / 5 - 1,
-                colors = SliderDefaults.colors(thumbColor = AccentOrange, activeTrackColor = AccentOrange),
+                colors = SliderDefaults.colors(thumbColor = MaterialTheme.colorScheme.tertiary, activeTrackColor = MaterialTheme.colorScheme.tertiary),
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(12.dp))
@@ -237,7 +197,7 @@ private fun SpeedFluctuationCard(uiState: AppState, onChange: (Int) -> Unit) {
                 text = stringResource(R.string.speed_fluctuation_value, local.roundToInt()),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                color = AccentOrange,
+                color = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.widthIn(min = 48.dp)
             )
         }
@@ -249,7 +209,7 @@ private fun GaitCard(viewModel: MainViewModel, uiState: AppState, isDark: Boolea
     MiuixCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 18.dp, insideMargin = PaddingValues(16.dp)) {
         CardHeader(
             Icons.AutoMirrored.Rounded.DirectionsWalk,
-            AccentGreen,
+            MaterialTheme.colorScheme.secondary,
             stringResource(R.string.gait_title),
             stringResource(R.string.gait_desc)
         )
@@ -267,11 +227,11 @@ private fun GaitCard(viewModel: MainViewModel, uiState: AppState, isDark: Boolea
                 if (recording is GaitRecordingState.Recording) {
                     LinearProgressIndicator(
                         progress = { recording.progress },
-                        color = AccentGreen,
+                        color = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.fillMaxWidth()
                     )
                 } else {
-                    LinearProgressIndicator(color = AccentGreen, modifier = Modifier.fillMaxWidth())
+                    LinearProgressIndicator(color = MaterialTheme.colorScheme.secondary, modifier = Modifier.fillMaxWidth())
                 }
                 if (recording !is GaitRecordingState.Processing) {
                     Spacer(Modifier.height(10.dp))
@@ -292,7 +252,7 @@ private fun GaitCard(viewModel: MainViewModel, uiState: AppState, isDark: Boolea
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(
                         onClick = { viewModel.startGaitRecording() },
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentGreen)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                     ) { Text(stringResource(R.string.gait_retry)) }
                     OutlinedButton(onClick = { viewModel.dismissGaitRecordingResult() }) {
                         Text(stringResource(R.string.gait_cancel))
@@ -328,7 +288,7 @@ private fun GaitCard(viewModel: MainViewModel, uiState: AppState, isDark: Boolea
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(
                         onClick = { viewModel.startGaitRecording() },
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentGreen)
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                     ) {
                         Text(stringResource(if (cadence != null) R.string.gait_rerecord else R.string.gait_record))
                     }

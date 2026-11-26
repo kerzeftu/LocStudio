@@ -25,9 +25,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.db.CompleteLocation
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -214,13 +211,13 @@ fun ModernEditDataDialog(
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(RoundedCornerShape(13.dp))
-                                .background(AccentBlue.copy(alpha = 0.12f)),
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.EditLocationAlt,
                                 contentDescription = null,
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -282,7 +279,7 @@ fun ModernEditDataDialog(
                                     Icon(
                                         Icons.Rounded.Explore,
                                         contentDescription = null,
-                                        tint = AccentBlue,
+                                        tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(17.dp)
                                     )
                                     Spacer(Modifier.width(6.dp))
@@ -383,13 +380,13 @@ fun ModernEditDataDialog(
                                 SignalChip(
                                     icon = Icons.Rounded.Wifi,
                                     text = "${wifiList.size} Wi-Fi",
-                                    tint = AccentBlue,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     isDark = isDark
                                 )
                                 SignalChip(
                                     icon = Icons.Rounded.CellTower,
                                     text = "${cellList.size} ${stringResource(R.string.tag_cell)}",
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     isDark = isDark
                                 )
                                 SignalChip(
@@ -417,7 +414,7 @@ fun ModernEditDataDialog(
                             Icon(
                                 Icons.Rounded.Place,
                                 contentDescription = null,
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(Modifier.width(10.dp))
@@ -542,8 +539,8 @@ fun ModernEditDataDialog(
                                 EditDataTab.BLUETOOTH -> stringResource(R.string.manage_tab_bluetooth, btList.size)
                             }
                             val tabColor = when (tab) {
-                                EditDataTab.WIFI -> AccentBlue
-                                EditDataTab.CELL -> AccentOrange
+                                EditDataTab.WIFI -> MaterialTheme.colorScheme.primary
+                                EditDataTab.CELL -> MaterialTheme.colorScheme.tertiary
                                 EditDataTab.BLUETOOTH -> Color(0xFF9C27B0)
                             }
                             Box(
@@ -672,7 +669,7 @@ fun ModernEditDataDialog(
                             onSave(parsedLat, parsedLng, placeName, remark, selectedWifiBssid, selectedBluetoothAddress, selectedCellKey)
                         },
                         shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         modifier = Modifier
                             .weight(1.3f)
                             .height(44.dp)

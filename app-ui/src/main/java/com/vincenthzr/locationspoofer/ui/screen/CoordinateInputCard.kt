@@ -21,12 +21,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.clearPinnedCollectedLocation
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
 
 // 坐标输入卡片 (Miuix 风格)
@@ -40,10 +38,13 @@ fun CoordinateInputCard(
 ) {
     val textSecondary = AppColors.textSecondary(isDark)
 
-    MiuixCard(
-        modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 18.dp,
-        insideMargin = PaddingValues(16.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.42f))
+            .border(1.dp, AppColors.line(isDark), RoundedCornerShape(16.dp))
+            .padding(16.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -61,10 +62,10 @@ fun CoordinateInputCard(
                         Icons.Outlined.Edit,
                         null,
                         modifier = Modifier.size(15.dp),
-                        tint = AccentBlue
+                        tint = AppColors.accent(isDark)
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.custom), fontSize = 13.sp, color = AccentBlue)
+                    Text(stringResource(R.string.custom), fontSize = 13.sp, color = AppColors.accent(isDark))
                 }
                 Spacer(Modifier.width(4.dp))
                 TextButton(
@@ -75,10 +76,10 @@ fun CoordinateInputCard(
                         Icons.Rounded.StarBorder,
                         null,
                         modifier = Modifier.size(16.dp),
-                        tint = AccentBlue
+                        tint = AppColors.accent(isDark)
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.save), fontSize = 13.sp, color = AccentBlue)
+                    Text(stringResource(R.string.save), fontSize = 13.sp, color = AppColors.accent(isDark))
                 }
             }
             Spacer(Modifier.height(10.dp))
@@ -147,8 +148,8 @@ fun CoordinateInputCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(AccentBlue.copy(alpha = 0.10f))
-                        .border(0.8.dp, AccentBlue.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+                        .background(AppColors.accent(isDark).copy(alpha = 0.10f))
+                        .border(0.8.dp, AppColors.accent(isDark).copy(alpha = 0.35f), RoundedCornerShape(10.dp))
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
                     Row(
@@ -158,7 +159,7 @@ fun CoordinateInputCard(
                         Icon(
                             Icons.Rounded.PinDrop,
                             contentDescription = null,
-                            tint = AccentBlue,
+                            tint = AppColors.accent(isDark),
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(Modifier.width(6.dp))
@@ -169,7 +170,7 @@ fun CoordinateInputCard(
                             ),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = AccentBlue,
+                            color = AppColors.accent(isDark),
                             modifier = Modifier.weight(1f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
@@ -178,14 +179,14 @@ fun CoordinateInputCard(
                             modifier = Modifier
                                 .size(20.dp)
                                 .clip(CircleShape)
-                                .background(AccentBlue.copy(alpha = 0.15f))
+                                .background(AppColors.accent(isDark).copy(alpha = 0.15f))
                                 .noRippleClickable { viewModel.clearPinnedCollectedLocation() },
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.Close,
                                 contentDescription = stringResource(R.string.unpin_collected_location),
-                                tint = AccentBlue,
+                                tint = AppColors.accent(isDark),
                                 modifier = Modifier.size(12.dp)
                             )
                         }
@@ -216,9 +217,9 @@ fun CoordinateInputCard(
 
 @Composable
 fun coordinateFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedBorderColor = AccentBlue,
+    focusedBorderColor = MaterialTheme.colorScheme.primary,
     unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-    focusedLabelColor = AccentBlue,
+    focusedLabelColor = MaterialTheme.colorScheme.primary,
     unfocusedLabelColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f),
     focusedTextColor = MaterialTheme.colorScheme.onBackground,
     unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
@@ -227,5 +228,5 @@ fun coordinateFieldColors() = OutlinedTextFieldDefaults.colors(
     disabledContainerColor = Color.Transparent,
     disabledBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
     disabledTextColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f),
-    cursorColor = AccentBlue
+    cursorColor = MaterialTheme.colorScheme.primary
 )

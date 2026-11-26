@@ -9,7 +9,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -18,6 +17,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Place
@@ -37,6 +38,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -48,7 +50,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -63,7 +64,7 @@ import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.LocalEnvironmentDataDialog
 import com.vincenthzr.locationspoofer.ui.screen.*
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
+import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.FavoriteToggleResult
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
@@ -107,7 +108,8 @@ fun LocationTab(
     mapController: AppMapController?,
     tabBarHeight: Dp = 90.dp,
     manageDataViewModel: ManageDataViewModel = koinViewModel(),
-    onCollectionRouteSelected: () -> Unit = {}
+    onCollectionRouteSelected: () -> Unit = {},
+    onOpenGpsRecording: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -122,23 +124,6 @@ fun LocationTab(
     var searchBounds by remember { mutableStateOf(Rect.Zero) }
     var searchResultBounds by remember { mutableStateOf(Rect.Zero) }
     var showLocalDataDialog by remember { mutableStateOf(false) }
-
-    // 在页面顶层持久记录测量高度，绝不随搜索页面切换而重置为 0，彻底消除返回时“先回高位再跳动”的测量延迟
-    var persistentSavedCardHeightPx by remember { mutableIntStateOf(0) }
-    var persistentCoordCardHeightPx by remember { mutableIntStateOf(0) }
-    val density = LocalDensity.current
-
-    val savedCardHeightDp = if (persistentSavedCardHeightPx > 0) {
-        with(density) { persistentSavedCardHeightPx.toDp() }
-    } else {
-        180.dp
-    }
-
-    val coordCardHeightDp = if (persistentCoordCardHeightPx > 0) {
-        with(density) { persistentCoordCardHeightPx.toDp() }
-    } else {
-        210.dp
-    }
 
     var panelState by remember {
         mutableStateOf(
@@ -221,24 +206,6 @@ fun LocationTab(
         onIntent(SpoofingIntent.SetSearchActive(false))
     }
 
-    // 悬浮卡片避让底部控制栏高度：
-    // COLLAPSED（仅搜索）：避让搜索框，停留在 tabBarHeight + 74dp
-    // DEFAULT（展示坐标卡片）：避让坐标卡片与搜索框顶部，停留在 tabBarHeight + coordCardHeightDp + 82dp
-    // EXPANDED（完全展开收藏卡片）：保持 DEFAULT 状态高度，无需进一步顶至屏幕最上方
-    val rawFabBottomPadding by animateDpAsState(
-        targetValue = when (panelState) {
-            LocationPanelState.EXPANDED -> tabBarHeight + coordCardHeightDp + 82.dp
-            LocationPanelState.DEFAULT -> tabBarHeight + coordCardHeightDp + 82.dp
-            LocationPanelState.COLLAPSED -> tabBarHeight + 74.dp
-        },
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioNoBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
-        label = "location_fab_bottom_padding"
-    )
-    val fabBottomPadding = rawFabBottomPadding.coerceAtLeast(0.dp)
-
     SharedTransitionLayout {
         AnimatedContent(
             targetState = isSearching,
@@ -268,43 +235,97 @@ fun LocationTab(
                 .onGloballyPositioned { searchBounds = it.boundsInRoot() }
 
             Box(modifier = Modifier.fillMaxSize()) {
-                // 悬浮功能按钮（主动避让底部面板，在面板高度变化时平滑跟随）
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = fabBottomPadding),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    horizontalAlignment = Alignment.End
+                // A1 地图工作台顶部：品牌 + 运行状态（文字/形状/颜色三重编码）
+                AnimatedVisibility(
+                    visible = !searchActive,
+                    modifier = Modifier.align(Alignment.TopStart)
                 ) {
-                    MapControlButton(
-                        icon = Icons.Rounded.MyLocation,
-                        onClick = {
-                            viewModel.fetchCurrentLocation(context) { lat, lng ->
-                                mapController?.animateCamera(lat, lng, 16f)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .statusBarsPadding()
+                            .padding(start = 14.dp, end = 14.dp, top = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                            border = BorderStroke(1.dp, AppColors.line(isDark)),
+                            shadowElevation = 6.dp
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.atlas_brand_eyebrow),
+                                    fontSize = 9.sp,
+                                    letterSpacing = 1.8.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = AppColors.accent(isDark)
+                                )
+                                Text(
+                                    text = stringResource(R.string.atlas_workbench_title),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                             }
                         }
-                    )
-                    MapControlButton(
-                        icon = Icons.Rounded.Layers,
-                        onClick = {
-                            onIntent(SpoofingIntent.SetMapTypeDialogVisible(true))
-                        }
-                    )
-                    MapControlButton(
-                        icon = Icons.Rounded.Star,
-                        onClick = {
-                            onIntent(SpoofingIntent.SetSavedLocationsVisible(true))
-                        }
-                    )
-                    MapControlButton(
-                        icon = Icons.Rounded.Storage,
-                        onClick = {
-                            showLocalDataDialog = true
-                        }
-                    )
+                        Spacer(Modifier.weight(1f))
+                        AtlasStatusPill(
+                            status = uiState.spoofRuntimeStatus,
+                            isDark = isDark,
+                            onClick = { panelState = LocationPanelState.EXPANDED }
+                        )
+                    }
                 }
 
-                LocationControlPanel(
+                // 地图悬浮按钮：顶部右侧竖排，不再与底部抽屉高度互相牵制
+                AnimatedVisibility(
+                    visible = !searchActive,
+                    modifier = Modifier.align(Alignment.TopEnd)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .statusBarsPadding()
+                            .padding(top = 64.dp, end = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.End
+                    ) {
+                        MapControlButton(
+                            icon = Icons.Rounded.FiberManualRecord,
+                            onClick = onOpenGpsRecording
+                        )
+                        MapControlButton(
+                            icon = Icons.Rounded.MyLocation,
+                            onClick = {
+                                viewModel.fetchCurrentLocation(context) { lat, lng ->
+                                    mapController?.animateCamera(lat, lng, 16f)
+                                }
+                            }
+                        )
+                        MapControlButton(
+                            icon = Icons.Rounded.Layers,
+                            onClick = {
+                                onIntent(SpoofingIntent.SetMapTypeDialogVisible(true))
+                            }
+                        )
+                        MapControlButton(
+                            icon = Icons.Rounded.Star,
+                            onClick = {
+                                onIntent(SpoofingIntent.SetSavedLocationsVisible(true))
+                            }
+                        )
+                        MapControlButton(
+                            icon = Icons.Rounded.Storage,
+                            onClick = {
+                                showLocalDataDialog = true
+                            }
+                        )
+                    }
+                }
+
+                AtlasLocationDrawer(
                     modifier = Modifier.align(Alignment.BottomCenter),
                     uiState = uiState,
                     isDark = isDark,
@@ -312,10 +333,7 @@ fun LocationTab(
                     onPanelStateChange = { panelState = it },
                     viewModel = viewModel,
                     tabBarHeight = tabBarHeight,
-                    savedCardHeightDp = savedCardHeightDp,
-                    coordCardHeightDp = coordCardHeightDp,
-                    onSavedCardHeightMeasured = { persistentSavedCardHeightPx = it },
-                    onCoordCardHeightMeasured = { persistentCoordCardHeightPx = it },
+                    runtimeStatus = uiState.spoofRuntimeStatus,
                     onSaveClick = { onIntent(SpoofingIntent.SetSaveDialogVisible(true)) },
                     onCustomClick = { onIntent(SpoofingIntent.SetCustomCoordDialogVisible(true)) },
                     onStartFixedSpoofing = {
@@ -337,6 +355,7 @@ fun LocationTab(
                     onOpenManageSavedLocations = {
                         onIntent(SpoofingIntent.SetSavedLocationsVisible(true))
                     },
+                    onOpenGpsRecording = onOpenGpsRecording,
                     searchBar = { barModifier ->
                         if (!searchActive) {
                             HomeSearchBar(
@@ -433,13 +452,13 @@ fun LocationTab(
                                                 modifier = Modifier
                                                     .size(36.dp)
                                                     .clip(RoundedCornerShape(10.dp))
-                                                    .background(AccentBlue.copy(alpha = 0.12f)),
+                                                    .background(AppColors.accent(isDark).copy(alpha = 0.12f)),
                                                 contentAlignment = Alignment.Center
                                             ) {
                                                 Icon(
                                                     Icons.Rounded.Place,
                                                     null,
-                                                    tint = AccentBlue,
+                                                    tint = AppColors.accent(isDark),
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }

@@ -24,8 +24,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 
 @Composable
@@ -90,13 +88,13 @@ fun EditCellDialog(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(RoundedCornerShape(11.dp))
-                                .background(AccentOrange.copy(alpha = 0.12f)),
+                                .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 Icons.Rounded.CellTower,
                                 contentDescription = null,
-                                tint = AccentOrange,
+                                tint = MaterialTheme.colorScheme.tertiary,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -160,7 +158,7 @@ fun EditCellDialog(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(if (isChosen) AccentOrange else if (isDark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.04f))
+                                        .background(if (isChosen) MaterialTheme.colorScheme.tertiary else if (isDark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.04f))
                                         .noRippleClickable { type = t }
                                         .padding(vertical = 6.dp),
                                     contentAlignment = Alignment.Center
@@ -355,7 +353,7 @@ fun EditCellDialog(
                                     modifier = Modifier
                                         .weight(1f)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(if (isChosen) AccentOrange else if (isDark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.04f))
+                                        .background(if (isChosen) MaterialTheme.colorScheme.tertiary else if (isDark) Color.White.copy(alpha = 0.06f) else Color.Black.copy(alpha = 0.04f))
                                         .noRippleClickable { dbm = lvl }
                                         .padding(vertical = 6.dp),
                                     contentAlignment = Alignment.Center
@@ -397,7 +395,7 @@ fun EditCellDialog(
                                 onCheckedChange = { isRegistered = it },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = AccentOrange
+                                    checkedTrackColor = MaterialTheme.colorScheme.tertiary
                                 )
                             )
                         }
@@ -421,7 +419,7 @@ fun EditCellDialog(
                                 onCheckedChange = { isDesignated = it },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color.White,
-                                    checkedTrackColor = AccentBlue
+                                    checkedTrackColor = MaterialTheme.colorScheme.primary
                                 )
                             )
                         }
@@ -482,7 +480,7 @@ fun EditCellDialog(
                             )
                         },
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentOrange),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
                         modifier = Modifier
                             .weight(1.3f)
                             .height(42.dp)

@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.BuildConfig
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.GithubRelease
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasIconButton
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
@@ -99,7 +100,7 @@ fun UpdateScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         // 主内容列表
         LazyColumn(
@@ -128,7 +129,7 @@ fun UpdateScreen(
                     Text(
                         text = stringResource(R.string.software_update_desc),
                         fontSize = 13.5.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -140,7 +141,6 @@ fun UpdateScreen(
                     hasNewVersion = hasNewVersion,
                     currentVersion = currentVersion,
                     latestRelease = latestRelease,
-                    isDark = isDark,
                     onCheckAgain = { updateViewModel.fetchReleases() },
                     onDownload = { url, version -> updateViewModel.startDownload(url, version) },
                     onInstall = { updateViewModel.installApk() },
@@ -156,7 +156,7 @@ fun UpdateScreen(
             item {
                 MiuixCard(
                     modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 18.dp,
+                    cornerRadius = 16.dp,
                     insideMargin = PaddingValues(horizontal = 18.dp, vertical = 14.dp)
                 ) {
                     Row(
@@ -179,7 +179,7 @@ fun UpdateScreen(
                             Text(
                                 text = stringResource(R.string.check_beta_channel_desc),
                                 fontSize = 12.5.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         top.yukonga.miuix.kmp.basic.Switch(
@@ -229,9 +229,9 @@ fun UpdateScreen(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            AppColors.background(isDark),
-                            AppColors.background(isDark).copy(alpha = 0.92f),
-                            AppColors.background(isDark).copy(alpha = 0.45f),
+                            MaterialTheme.colorScheme.background,
+                            MaterialTheme.colorScheme.background.copy(alpha = 0.92f),
+                            MaterialTheme.colorScheme.background.copy(alpha = 0.45f),
                             Color.Transparent
                         )
                     )
@@ -247,28 +247,13 @@ fun UpdateScreen(
                 .align(Alignment.TopStart),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // 独立的圆形立体纯白返回按钮
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                    .clip(CircleShape)
-                    .background(if (isDark) Color(0xFF22272E) else Color.White)
-                    .border(
-                        width = 1.dp,
-                        color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(0xFFE5E8EC),
-                        shape = CircleShape
-                    )
-                    .noRippleClickable(onClick = onBack),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = stringResource(R.string.back),
-                    tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                    modifier = Modifier.size(21.dp)
-                )
-            }
+            // 独立的圆形返回按钮
+            AtlasIconButton(
+                icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = stringResource(R.string.back),
+                onClick = onBack,
+                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.95f)
+            )
         }
     }
 }
@@ -279,7 +264,6 @@ private fun CurrentVersionHeroCard(
     hasNewVersion: Boolean,
     currentVersion: String,
     latestRelease: GithubRelease?,
-    isDark: Boolean,
     onCheckAgain: () -> Unit,
     onDownload: (String, String) -> Unit,
     onInstall: () -> Unit,
@@ -288,7 +272,7 @@ private fun CurrentVersionHeroCard(
 ) {
     MiuixCard(
         modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 18.dp,
+        cornerRadius = 16.dp,
         insideMargin = PaddingValues(horizontal = 20.dp, vertical = 18.dp)
     ) {
         Column(
@@ -312,7 +296,7 @@ private fun CurrentVersionHeroCard(
                     Text(
                         text = "Location Spoofer",
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -327,7 +311,7 @@ private fun CurrentVersionHeroCard(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
                             .background(
-                                if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.05f)
+                                MaterialTheme.colorScheme.surfaceVariant
                             )
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
@@ -341,7 +325,7 @@ private fun CurrentVersionHeroCard(
                 }
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             // 状态标签
             Row(
@@ -352,12 +336,12 @@ private fun CurrentVersionHeroCard(
                     CircularProgressIndicator(
                         modifier = Modifier.size(13.dp),
                         strokeWidth = 2.dp,
-                        color = AccentBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = stringResource(R.string.checking_latest_release),
                         fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else if (uiState.error != null) {
                     Box(
@@ -378,26 +362,26 @@ private fun CurrentVersionHeroCard(
                         modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFE53935))
+                            .background(MaterialTheme.colorScheme.primary)
                     )
                     Text(
                         text = stringResource(R.string.new_version_found_format, cleanLatestVersion),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFFE53935)
+                        color = MaterialTheme.colorScheme.primary
                     )
                     if (latestRelease.isPrerelease) {
                         Spacer(Modifier.width(4.dp))
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFFFF9800).copy(alpha = 0.15f))
+                                .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.prerelease_badge),
                                 fontSize = 10.5.sp,
-                                color = Color(0xFFFF9800),
+                                color = MaterialTheme.colorScheme.tertiary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -407,13 +391,13 @@ private fun CurrentVersionHeroCard(
                         modifier = Modifier
                             .size(7.dp)
                             .clip(CircleShape)
-                            .background(AccentGreen)
+                            .background(MaterialTheme.colorScheme.secondary)
                     )
                     Text(
                         text = stringResource(R.string.already_latest_version),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
-                        color = AccentGreen
+                        color = MaterialTheme.colorScheme.secondary
                     )
                 }
             }
@@ -425,7 +409,7 @@ private fun CurrentVersionHeroCard(
                     Button(
                         onClick = onInstall,
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentGreen),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                         modifier = Modifier.height(40.dp)
                     ) {
@@ -459,7 +443,7 @@ private fun CurrentVersionHeroCard(
                                 .fillMaxWidth()
                                 .height(6.dp)
                                 .clip(RoundedCornerShape(3.dp)),
-                            color = AccentBlue,
+                            color = MaterialTheme.colorScheme.primary,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
                     }
@@ -482,7 +466,7 @@ private fun CurrentVersionHeroCard(
                                     onDownload(latestDownloadUrl, latestRelease.versionName)
                                 },
                                 shape = RoundedCornerShape(12.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                                 modifier = Modifier.height(40.dp)
                             ) {
@@ -506,7 +490,7 @@ private fun CurrentVersionHeroCard(
                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
                                 modifier = Modifier.height(40.dp)
                             ) {
-                                Text(stringResource(R.string.download_32_compat), fontSize = 13.sp, color = AccentBlue)
+                                Text(stringResource(R.string.download_32_compat), fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     }
@@ -515,7 +499,7 @@ private fun CurrentVersionHeroCard(
                     Text(
                         text = stringResource(R.string.ignore_this_version),
                         fontSize = 12.5.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
                             .padding(end = 4.dp)
                             .noRippleClickable { onIgnore(latestRelease.versionName) }
@@ -546,7 +530,7 @@ private fun ReleaseItemCard(
 ) {
     MiuixCard(
         modifier = Modifier.fillMaxWidth(),
-        cornerRadius = 18.dp,
+        cornerRadius = 16.dp,
         insideMargin = PaddingValues(16.dp)
     ) {
         Column(
@@ -573,13 +557,13 @@ private fun ReleaseItemCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(AccentGreen.copy(alpha = 0.15f))
+                                .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.15f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.current_version),
                                 fontSize = 10.5.sp,
-                                color = AccentGreen,
+                                color = MaterialTheme.colorScheme.secondary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -590,13 +574,13 @@ private fun ReleaseItemCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(AccentBlue.copy(alpha = 0.15f))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.merged_count_badge, mergedCount),
                                 fontSize = 10.5.sp,
-                                color = AccentBlue,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -607,13 +591,13 @@ private fun ReleaseItemCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFFFF9800).copy(alpha = 0.15f))
+                                .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.prerelease_badge),
                                 fontSize = 10.5.sp,
-                                color = Color(0xFFFF9800),
+                                color = MaterialTheme.colorScheme.tertiary,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -624,12 +608,12 @@ private fun ReleaseItemCard(
                     Text(
                         text = release.publishedAt.take(10),
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 
             // 更新说明详情（结构化渲染）
             RenderMarkdownContent(markdown = release.body)
@@ -654,7 +638,7 @@ private fun ReleaseItemCard(
                                     onDownload(releaseDownloadUrl, release.versionName)
                                 },
                                 shape = RoundedCornerShape(10.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = AccentBlue),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                                 modifier = Modifier.height(34.dp)
                             ) {
@@ -679,7 +663,7 @@ private fun ReleaseItemCard(
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                                 modifier = Modifier.height(34.dp)
                             ) {
-                                Text(stringResource(R.string.download_32), fontSize = 12.sp, color = AccentBlue)
+                                Text(stringResource(R.string.download_32), fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
                             }
                         }
                     }

@@ -27,9 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.db.CompleteLocation
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -105,7 +102,7 @@ fun SwipeableDataListItem(
                     .width(60.dp)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(AccentOrange)
+                    .background(MaterialTheme.colorScheme.tertiary)
                     .noRippleClickable {
                         coroutineScope.launch {
                             offsetX.animateTo(
@@ -149,7 +146,7 @@ fun SwipeableDataListItem(
                     .width(60.dp)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(AccentBlue)
+                    .background(MaterialTheme.colorScheme.primary)
                     .noRippleClickable {
                         coroutineScope.launch {
                             offsetX.animateTo(
@@ -286,7 +283,7 @@ fun SwipeableDataListItem(
                                 Icon(
                                     Icons.Rounded.Description,
                                     contentDescription = null,
-                                    tint = AccentBlue,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
@@ -318,19 +315,19 @@ fun SwipeableDataListItem(
                             SignalChip(
                                 icon = Icons.Rounded.Wifi,
                                 text = "$wifiCount",
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 isDark = isDark
                             )
                             SignalChip(
                                 icon = Icons.Rounded.CellTower,
                                 text = "$cellCount",
-                                tint = AccentOrange,
+                                tint = MaterialTheme.colorScheme.tertiary,
                                 isDark = isDark
                             )
                             SignalChip(
                                 icon = Icons.Rounded.Bluetooth,
                                 text = "$btCount",
-                                tint = AccentGreen,
+                                tint = MaterialTheme.colorScheme.secondary,
                                 isDark = isDark
                             )
                         }

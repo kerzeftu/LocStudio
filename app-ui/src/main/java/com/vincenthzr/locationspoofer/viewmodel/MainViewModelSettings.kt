@@ -8,11 +8,16 @@ import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.RoutePoint
 import com.vincenthzr.locationspoofer.utils.AltitudeModel
 import com.vincenthzr.locationspoofer.data.model.RoutePlanStage
+import com.vincenthzr.locationspoofer.data.model.RouteRunMode
 import com.vincenthzr.locationspoofer.data.model.AppMapType
 import com.vincenthzr.locationspoofer.data.model.MapEngine
 import com.vincenthzr.locationspoofer.data.model.RootSolution
 import com.vincenthzr.locationspoofer.vendor.VendorScheme
 import com.vincenthzr.locationspoofer.data.model.SearchMode
+import com.vincenthzr.locationspoofer.data.model.SimMode
+import com.vincenthzr.locationspoofer.data.motion.MotionController
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeStatus
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeTracker
 import com.vincenthzr.locationspoofer.data.state.SpoofingState
 import com.vincenthzr.locationspoofer.ui.screen.AppPoiItem
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
@@ -43,15 +48,52 @@ internal fun MainViewModel.initialize() {
             android.widget.Toast.makeText(context, R.string.config_write_failed, android.widget.Toast.LENGTH_LONG).show()
         }
     }
+    // 状态源在 repository / service 的启动与停止路径上更新；这里只做只读转发。
+    // 旧界面仍以 isSpoofingActive 显示停止入口，因此只在确认 ACTIVE 时置 true。
+    viewModelScope.launch {
+        SpoofRuntimeTracker.status.collect { status ->
+            _uiState.update {
+                it.copy(
+                    spoofRuntimeStatus = status,
+                    isSpoofingActive = status == SpoofRuntimeStatus.ACTIVE
+                )
+            }
+        }
+    }
     viewModelScope.launch(Dispatchers.IO) {
         mergeLegacyRecords()
-        val root = locationRepository.recoverAfterBoot(context)
-        // 进程重启后恢复的模拟是定点状态，让运动控制器（悬浮摇杆）接上这个位置
-        motionController.syncFromSpoofingStateIfIdle()
 
-        // 模拟中恢复模拟坐标；否则（开启了"停留在上次位置"时）恢复上次选定的位置，不再自动跳到真实位置（issue #68）
+        // 关闭再打开只做只读对账：不调用 recoverAfterBoot()，避免仅因为界面打开
+        // 就重发配置、按旧偏好拉起模拟；设备开机恢复仍由 BootCompletedReceiver 负责。
+        val root = locationRepository.checkRootAccess()
+        val runtimeStatus = locationRepository.reconcileRuntimeStatus()
+
+        // 进程内 MotionController 丢失但定点会话仍可确认时，接回运动状态（悬浮摇杆）。
+        // 路线会话不能在这里 sync 成定点。
+        val motionSnapshot = motionController.state.value
+        if (runtimeStatus == SpoofRuntimeStatus.ACTIVE &&
+            motionSnapshot.mode == MotionController.Mode.IDLE &&
+            !SpoofingState.isRouteMode
+        ) {
+            motionController.syncFromSpoofingStateIfIdle()
+        }
+
+        val runtimeSession = SpoofRuntimeTracker.session.value
+        val motionState = motionController.state.value
+        val routeRunning = runtimeStatus == SpoofRuntimeStatus.ACTIVE &&
+            !runtimeSession?.routePoints.isNullOrEmpty() &&
+            (motionState.mode == MotionController.Mode.ROUTE ||
+                motionState.mode == MotionController.Mode.MANUAL)
+
+        // 运行中恢复当前模拟位置（含 0 值）；停止后仍按既有"停留上次地图位置"逻辑恢复，
+        // 不再使用仅仅表示上次意向的偏好坐标。
         val restoredPosition = when {
-            settingsRepository.isSpoofingActive -> settingsRepository.lastSpoofedLat to settingsRepository.lastSpoofedLng
+            runtimeStatus == SpoofRuntimeStatus.ACTIVE -> {
+                val lat = if (motionState.active) motionState.lat else SpoofingState.latitude
+                val lng = if (motionState.active) motionState.lng else SpoofingState.longitude
+                String.format(Locale.US, "%.6f", lat) to
+                    String.format(Locale.US, "%.6f", lng)
+            }
             settingsRepository.keepLastMapPosition -> settingsRepository.getLastMapPosition()
             else -> null
         }
@@ -60,10 +102,23 @@ internal fun MainViewModel.initialize() {
             it.copy(
                 isInitializing = false,
                 hasRootAccess = root,
-                isSpoofingActive = settingsRepository.isSpoofingActive,
+                spoofRuntimeStatus = runtimeStatus,
+                isSpoofingActive = runtimeStatus == SpoofRuntimeStatus.ACTIVE,
                 latitudeInput = restoredPosition?.first ?: it.latitudeInput,
                 longitudeInput = restoredPosition?.second ?: it.longitudeInput,
-                routePlanStage = RoutePlanStage.IDLE,
+                routePlanStage = if (routeRunning) RoutePlanStage.RUNNING else RoutePlanStage.IDLE,
+                routePoints = if (routeRunning) runtimeSession?.routePoints ?: it.routePoints else it.routePoints,
+                routeRunMode = if (routeRunning && motionState.mode == MotionController.Mode.MANUAL) {
+                    RouteRunMode.MANUAL
+                } else {
+                    RouteRunMode.LOOP
+                },
+                routeSimMode = if (routeRunning) {
+                    SimMode.entries.firstOrNull { mode -> mode.name == SpoofingState.simMode }
+                        ?: it.routeSimMode
+                } else {
+                    it.routeSimMode
+                },
                 amapApiKey = settingsRepository.getAmapApiKey(),
                 baiduApiKey = settingsRepository.getBaiduApiKey(),
                 googleApiKey = settingsRepository.getGoogleApiKey(),

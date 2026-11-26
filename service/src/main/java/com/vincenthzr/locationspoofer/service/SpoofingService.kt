@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
+import com.vincenthzr.locationspoofer.data.state.SpoofRuntimeTracker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -98,6 +99,8 @@ class SpoofingService : Service() {
             }
         } catch (e: Throwable) {
             e.printStackTrace()
+            // 前台化失败意味着服务可能被系统限制；此时不能向界面声称模拟已确认生效。
+            SpoofRuntimeTracker.markUnknown()
         }
         isRunning = true
     }
@@ -185,6 +188,9 @@ class SpoofingService : Service() {
         releaseWakeLock()
         serviceScope.cancel()
         cleanupLegacyTestProviders()
+        // 显式 stop 会先清 SpoofingState.isActive；只有非显式停止的服务结束才会被判为
+        // "无法确认"，因为 Xposed 侧配置可能仍然生效。
+        SpoofRuntimeTracker.onServiceDestroyed()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

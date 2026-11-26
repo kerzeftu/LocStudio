@@ -43,11 +43,11 @@ import com.vincenthzr.locationspoofer.data.model.MapEngine
 import com.vincenthzr.locationspoofer.progress.AdaptationProgress
 import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
 import com.vincenthzr.locationspoofer.vendor.VendorProfile
+import com.vincenthzr.locationspoofer.ui.screen.AtlasCard
 import com.vincenthzr.locationspoofer.ui.screen.FooterLinks
 import com.vincenthzr.locationspoofer.ui.screen.LANGUAGES
 import com.vincenthzr.locationspoofer.ui.screen.UpdateCheckCard
 import com.vincenthzr.locationspoofer.ui.screen.isNewerVersion
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
@@ -55,7 +55,6 @@ import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.UpdateUiState
 import com.vincenthzr.locationspoofer.viewmodel.getSavedLanguage
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
 @Composable
 fun InfoTab(
@@ -150,13 +149,23 @@ fun InfoTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .statusBarsPadding()
-                        .padding(top = 18.dp, bottom = 12.dp),
+                        .padding(top = 20.dp, bottom = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    Text(
+                        text = stringResource(R.string.atlas_brand_eyebrow),
+                        fontSize = 10.sp,
+                        letterSpacing = 1.4.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AppColors.accent(isDark)
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
                     // 软件图标（原生平滑圆角与柔和阴影，无外层黑边缝隙）
                     Box(
                         modifier = Modifier
-                            .size(72.dp)
+                            .size(64.dp)
                             .shadow(
                                 elevation = 6.dp,
                                 shape = RoundedCornerShape(18.dp),
@@ -218,15 +227,11 @@ fun InfoTab(
             // 2. 设置聚合卡片：原来的 6 个"软件配置"区块拆开后，各自独立成页，
             // 这里收进一个紧凑列表，避免变成 6 个各自占一屏高度的大卡片。
             item {
-                MiuixCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    cornerRadius = 18.dp,
-                    insideMargin = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                ) {
+                AtlasCard(horizontalPadding = 12.dp, verticalPadding = 4.dp) {
                     Column {
                         SettingsEntryRow(
                             icon = Icons.Rounded.Language,
-                            tint = AccentBlue,
+                            tint = AppColors.accent(isDark),
                             title = stringResource(R.string.select_language),
                             previewChip = currentLangName,
                             onClick = onNavigateToLanguage
@@ -257,7 +262,7 @@ fun InfoTab(
                         SettingsEntryDivider()
                         SettingsEntryRow(
                             icon = Icons.Rounded.Shield,
-                            tint = AccentBlue,
+                            tint = AppColors.accent(isDark),
                             title = stringResource(R.string.root_solution_title),
                             onClick = onNavigateToRootDiagnostics
                         )
@@ -280,7 +285,7 @@ fun InfoTab(
                         SettingsEntryDivider()
                         SettingsEntryRow(
                             icon = Icons.Rounded.VpnKey,
-                            tint = AccentBlue,
+                            tint = AppColors.accent(isDark),
                             title = stringResource(R.string.env_datasource_tokens_title),
                             onClick = onNavigateToEnvTokens
                         )

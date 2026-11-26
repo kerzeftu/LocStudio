@@ -16,10 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 
 @Composable
 fun StartSpoofingDialog(
@@ -45,7 +41,7 @@ fun StartSpoofingDialog(
     ) {
         Surface(
             shape = RoundedCornerShape(16.dp),
-            color = AppColors.cardBackground(isDark),
+            color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .imePadding()
@@ -60,7 +56,7 @@ fun StartSpoofingDialog(
                     text = stringResource(R.string.spoofing_options_title),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(Modifier.height(8.dp))
                 Column(
@@ -72,7 +68,7 @@ fun StartSpoofingDialog(
                     Text(
                         text = stringResource(R.string.spoofing_options_desc),
                         fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(16.dp))
 
@@ -91,7 +87,7 @@ fun StartSpoofingDialog(
                             Icon(
                                 Icons.Outlined.Wifi,
                                 null,
-                                tint = AccentBlue,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.width(12.dp))
@@ -99,7 +95,7 @@ fun StartSpoofingDialog(
                                 stringResource(R.string.mock_wifi_data),
                                 modifier = Modifier.weight(1f),
                                 fontSize = 15.sp,
-                                color = MaterialTheme.colorScheme.onBackground
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Switch(checked = uiState.mockWifi, onCheckedChange = { onToggleWifi() })
                         }
@@ -115,7 +111,7 @@ fun StartSpoofingDialog(
                             Icon(
                                 Icons.Outlined.CellTower,
                                 null,
-                                tint = AccentOrange,
+                                tint = MaterialTheme.colorScheme.tertiary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.width(12.dp))
@@ -123,7 +119,7 @@ fun StartSpoofingDialog(
                                 stringResource(R.string.mock_cell_data),
                                 modifier = Modifier.weight(1f),
                                 fontSize = 15.sp,
-                                color = MaterialTheme.colorScheme.onBackground
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Switch(checked = uiState.mockCell, onCheckedChange = { onToggleCell() })
                         }
@@ -139,7 +135,7 @@ fun StartSpoofingDialog(
                             Icon(
                                 Icons.Outlined.Bluetooth,
                                 null,
-                                tint = AccentGreen,
+                                tint = MaterialTheme.colorScheme.secondary,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(Modifier.width(12.dp))
@@ -147,7 +143,7 @@ fun StartSpoofingDialog(
                                 stringResource(R.string.mock_bluetooth_data),
                                 modifier = Modifier.weight(1f),
                                 fontSize = 15.sp,
-                                color = MaterialTheme.colorScheme.onBackground
+                                color = MaterialTheme.colorScheme.onSurface
                             )
                             Switch(
                                 checked = uiState.mockBluetooth,
@@ -163,7 +159,7 @@ fun StartSpoofingDialog(
                         Icon(
                             Icons.Outlined.GraphicEq,
                             null,
-                            tint = AccentBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(Modifier.width(12.dp))
@@ -185,7 +181,7 @@ fun StartSpoofingDialog(
                         Icon(
                             Icons.Outlined.RestartAlt,
                             null,
-                            tint = AccentBlue,
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(Modifier.width(12.dp))
@@ -218,8 +214,8 @@ fun StartSpoofingDialog(
                             keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
                         ),
                         colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = AccentBlue,
-                            focusedLabelColor = AccentBlue
+                            focusedBorderColor = MaterialTheme.colorScheme.primary,
+                            focusedLabelColor = MaterialTheme.colorScheme.primary
                         )
                     )
                 }
@@ -235,8 +231,8 @@ fun StartSpoofingDialog(
                     Spacer(Modifier.width(8.dp))
                     Button(
                         onClick = onConfirm,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentBlue)
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                     ) {
                         Text(stringResource(R.string.start_simulation))
                     }

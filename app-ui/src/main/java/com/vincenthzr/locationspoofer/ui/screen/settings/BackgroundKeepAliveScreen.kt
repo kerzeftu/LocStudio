@@ -31,8 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import top.yukonga.miuix.kmp.basic.Card as MiuixCard
@@ -51,59 +49,19 @@ fun BackgroundKeepAliveScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                        .clip(CircleShape)
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
-                        .border(
-                            width = 1.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(
-                                0xFFE5E8EC
-                            ),
-                            shape = CircleShape
-                        )
-                        .noRippleClickable(onClick = onClose),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-
-                Spacer(Modifier.width(14.dp))
-
-                Column {
-                    Text(
-                        text = stringResource(R.string.background_keep_alive_title),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.background_keep_alive_desc),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                    )
-                }
-            }
+            SettingsPageHeader(
+                title = stringResource(R.string.background_keep_alive_title),
+                subtitle = stringResource(R.string.background_keep_alive_desc),
+                isDark = isDark,
+                onBack = onClose
+            )
 
             Box(modifier = Modifier
                 .weight(1f)
@@ -125,13 +83,13 @@ fun BackgroundKeepAliveScreen(
                                 modifier = Modifier
                                     .size(36.dp)
                                     .clip(RoundedCornerShape(11.dp))
-                                    .background(AccentOrange.copy(alpha = 0.12f)),
+                                    .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     Icons.Rounded.BatteryChargingFull,
                                     null,
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(19.dp)
                                 )
                             }
@@ -211,7 +169,7 @@ fun BackgroundKeepAliveScreen(
                                 Icon(
                                     Icons.Rounded.ChevronRight,
                                     contentDescription = stringResource(R.string.go_to_settings),
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -265,7 +223,7 @@ fun BackgroundKeepAliveScreen(
                                 Icon(
                                     Icons.Rounded.ChevronRight,
                                     contentDescription = stringResource(R.string.go_to_settings),
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -283,9 +241,9 @@ fun BackgroundKeepAliveScreen(
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    AppColors.background(isDark),
-                                    AppColors.background(isDark).copy(alpha = 0.85f),
-                                    AppColors.background(isDark).copy(alpha = 0.40f),
+                                    MaterialTheme.colorScheme.background,
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.40f),
                                     Color.Transparent
                                 )
                             )

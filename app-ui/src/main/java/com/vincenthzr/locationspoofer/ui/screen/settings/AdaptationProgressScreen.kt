@@ -25,10 +25,6 @@ import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
 import com.vincenthzr.locationspoofer.ui.BuildConfig
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.ui.screen.RenderMarkdownContent
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
-import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.vendor.VendorProfile
 import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 
@@ -46,7 +42,7 @@ fun AdaptationProgressScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -67,7 +63,7 @@ fun AdaptationProgressScreen(
                 onBack = onClose
             ) {
                 if (loading) {
-                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = AccentBlue)
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.primary)
                 } else {
                     IconButton(onClick = onRefresh) {
                         Icon(
@@ -141,8 +137,8 @@ fun DeviceAdaptationCard(markdown: String) {
 @Composable
 private fun StatusLine(status: AdaptationProgress.Status, verifiedVersions: String) {
     val (color, label) = when (status) {
-        AdaptationProgress.Status.VERIFIED -> AccentGreen to R.string.progress_status_verified
-        AdaptationProgress.Status.PARTIAL -> AccentOrange to R.string.progress_status_partial
+        AdaptationProgress.Status.VERIFIED -> MaterialTheme.colorScheme.secondary to R.string.progress_status_verified
+        AdaptationProgress.Status.PARTIAL -> MaterialTheme.colorScheme.tertiary to R.string.progress_status_partial
         AdaptationProgress.Status.BROKEN -> Color(0xFFE5534B) to R.string.progress_status_broken
         AdaptationProgress.Status.UNVERIFIED -> Color(0xFF8B949E) to R.string.progress_status_unverified
     }
@@ -169,7 +165,7 @@ private fun StatusLine(status: AdaptationProgress.Status, verifiedVersions: Stri
 /** 当前安装的是哪个模拟方案，更新页、启动更新弹窗、系统适配页共用 */
 @Composable
 fun SchemeBadge(modifier: Modifier = Modifier) {
-    val color = if (BuildConfig.GLOBAL_SCHEME) AccentOrange else AccentBlue
+    val color = if (BuildConfig.GLOBAL_SCHEME) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))

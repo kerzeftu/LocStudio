@@ -18,8 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
-import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 
 @Composable
@@ -36,10 +34,10 @@ fun ManageCellTabContent(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(if (isDark) Color.White.copy(alpha = 0.04f) else Color.Black.copy(alpha = 0.03f))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
             .border(
-                0.8.dp,
-                MaterialTheme.colorScheme.outline.copy(alpha = if (isDark) 0.12f else 0.06f),
+                1.dp,
+                MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                 RoundedCornerShape(16.dp)
             )
             .padding(14.dp),
@@ -54,7 +52,7 @@ fun ManageCellTabContent(
                 Icon(
                     Icons.Rounded.CellTower,
                     contentDescription = null,
-                    tint = AccentOrange,
+                    tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(8.dp))
@@ -69,7 +67,7 @@ fun ManageCellTabContent(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .background(AccentOrange.copy(alpha = 0.12f))
+                    .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f))
                     .noRippleClickable(onClick = onAddCell)
                     .padding(horizontal = 10.dp, vertical = 5.dp)
             ) {
@@ -77,7 +75,7 @@ fun ManageCellTabContent(
                     Icon(
                         Icons.Rounded.Add,
                         contentDescription = null,
-                        tint = AccentOrange,
+                        tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(Modifier.width(3.dp))
@@ -85,7 +83,7 @@ fun ManageCellTabContent(
                         text = stringResource(R.string.add_cell_btn),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = AccentOrange
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
             }
@@ -103,10 +101,10 @@ fun ManageCellTabContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (isAutoSelected) AccentOrange.copy(alpha = 0.08f) else Color.Transparent)
+                .background(if (isAutoSelected) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.08f) else Color.Transparent)
                 .border(
                     0.8.dp,
-                    if (isAutoSelected) AccentOrange.copy(alpha = 0.35f) else Color.Transparent,
+                    if (isAutoSelected) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.35f) else Color.Transparent,
                     RoundedCornerShape(10.dp)
                 )
                 .noRippleClickable { onSelectCellKey(null) }
@@ -116,7 +114,7 @@ fun ManageCellTabContent(
             Icon(
                 imageVector = if (isAutoSelected) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked,
                 contentDescription = null,
-                tint = if (isAutoSelected) AccentOrange else MaterialTheme.colorScheme.onSurface.copy(
+                tint = if (isAutoSelected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface.copy(
                     alpha = 0.4f
                 ),
                 modifier = Modifier.size(17.dp)
@@ -126,7 +124,7 @@ fun ManageCellTabContent(
                 text = stringResource(R.string.no_designated_cell),
                 fontSize = 13.sp,
                 fontWeight = if (isAutoSelected) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (isAutoSelected) AccentOrange else MaterialTheme.colorScheme.onSurface.copy(
+                color = if (isAutoSelected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface.copy(
                     alpha = 0.8f
                 )
             )
@@ -136,13 +134,15 @@ fun ManageCellTabContent(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 12.dp),
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = stringResource(R.string.no_cell_data_in_record),
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         } else {
@@ -156,15 +156,13 @@ fun ManageCellTabContent(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
                             .background(
-                                if (isSelected) AccentOrange.copy(alpha = 0.09f)
-                                else if (isDark) Color.White.copy(alpha = 0.03f) else Color.Black.copy(
-                                    alpha = 0.02f
-                                )
+                                if (isSelected) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.09f)
+                                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
                             )
                             .border(
-                                0.8.dp,
-                                if (isSelected) AccentOrange.copy(alpha = 0.4f)
-                                else MaterialTheme.colorScheme.outline.copy(alpha = if (isDark) 0.08f else 0.04f),
+                                1.dp,
+                                if (isSelected) MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f)
+                                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                                 RoundedCornerShape(12.dp)
                             )
                             .noRippleClickable { onSelectCellKey(cell.cellKey) }
@@ -177,7 +175,7 @@ fun ManageCellTabContent(
                             Icon(
                                 imageVector = if (isSelected) Icons.Rounded.RadioButtonChecked else Icons.Rounded.RadioButtonUnchecked,
                                 contentDescription = null,
-                                tint = if (isSelected) AccentOrange else MaterialTheme.colorScheme.onSurface.copy(
+                                tint = if (isSelected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurface.copy(
                                     alpha = 0.4f
                                 ),
                                 modifier = Modifier.size(17.dp)
@@ -200,14 +198,14 @@ fun ManageCellTabContent(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(4.dp))
-                                                .background(AccentBlue.copy(alpha = 0.15f))
+                                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
                                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.designated_cell_badge),
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = AccentBlue
+                                                color = MaterialTheme.colorScheme.primary
                                             )
                                         }
                                     }
@@ -216,14 +214,14 @@ fun ManageCellTabContent(
                                         Box(
                                             modifier = Modifier
                                                 .clip(RoundedCornerShape(4.dp))
-                                                .background(AccentOrange.copy(alpha = 0.15f))
+                                                .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.15f))
                                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                                         ) {
                                             Text(
                                                 text = stringResource(R.string.registered_cell_badge),
                                                 fontSize = 9.5.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = AccentOrange
+                                                color = MaterialTheme.colorScheme.tertiary
                                             )
                                         }
                                     }
@@ -261,7 +259,7 @@ fun ManageCellTabContent(
                                 Icon(
                                     Icons.Rounded.Edit,
                                     contentDescription = null,
-                                    tint = AccentOrange,
+                                    tint = MaterialTheme.colorScheme.tertiary,
                                     modifier = Modifier.size(13.dp)
                                 )
                             }
@@ -272,14 +270,14 @@ fun ManageCellTabContent(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFE53935).copy(alpha = 0.08f))
+                                    .background(MaterialTheme.colorScheme.error.copy(alpha = 0.08f))
                                     .noRippleClickable { onDeleteCell(cell.cellKey) },
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     Icons.Rounded.DeleteOutline,
                                     contentDescription = null,
-                                    tint = Color(0xFFE53935),
+                                    tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(14.dp)
                                 )
                             }

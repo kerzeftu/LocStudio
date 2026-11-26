@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppInfoItem
 import com.vincenthzr.locationspoofer.data.model.AppState
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasEmptyState
+import com.vincenthzr.locationspoofer.ui.screen.settings.AtlasSecondaryHeader
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
@@ -104,7 +106,7 @@ fun SystemHookAppsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppColors.background(isDark))
+            .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -112,52 +114,11 @@ fun SystemHookAppsScreen(
                 .statusBarsPadding()
         ) {
             // 顶部导航栏
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .shadow(elevation = 6.dp, shape = CircleShape, clip = false)
-                        .clip(CircleShape)
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
-                        .border(
-                            width = 1.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.14f) else Color(
-                                0xFFE5E8EC
-                            ),
-                            shape = CircleShape
-                        )
-                        .noRippleClickable(onClick = onBack),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.back),
-                        tint = if (isDark) Color.White else Color(0xFF1A1D20),
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-
-                Spacer(Modifier.width(14.dp))
-
-                Column {
-                    Text(
-                        text = stringResource(R.string.system_hook_apps_title),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = stringResource(R.string.system_hook_apps_subtitle),
-                        fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                    )
-                }
-            }
+            AtlasSecondaryHeader(
+                title = stringResource(R.string.system_hook_apps_title),
+                subtitle = stringResource(R.string.system_hook_apps_subtitle),
+                onBack = onBack
+            )
 
             // 实验性功能说明
             Box(
@@ -169,21 +130,21 @@ fun SystemHookAppsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(AccentOrange.copy(alpha = 0.10f))
+                        .background(MaterialTheme.colorScheme.tertiary.copy(alpha = 0.10f))
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.Top
                 ) {
                     Icon(
                         Icons.Rounded.Info,
                         contentDescription = null,
-                        tint = AccentOrange,
+                        tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.width(10.dp))
                     Text(
                         text = stringResource(R.string.system_hook_apps_warning),
                         fontSize = 12.sp,
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -209,16 +170,16 @@ fun SystemHookAppsScreen(
                                     .size(38.dp)
                                     .clip(RoundedCornerShape(11.dp))
                                     .background(
-                                        if (uiState.isSystemHookGlobalMode) AccentBlue.copy(alpha = 0.16f)
-                                        else if (isDark) Color.White.copy(alpha = 0.08f)
-                                        else Color.Black.copy(alpha = 0.05f)
+                                        if (uiState.isSystemHookGlobalMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                                        else MaterialTheme.colorScheme.surfaceVariant
                                     ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     Icons.Rounded.Public,
                                     contentDescription = null,
-                                    tint = if (uiState.isSystemHookGlobalMode) AccentBlue else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                                    tint = if (uiState.isSystemHookGlobalMode) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -234,7 +195,7 @@ fun SystemHookAppsScreen(
                                 Text(
                                     text = stringResource(R.string.system_hook_global_mode_desc),
                                     fontSize = 11.5.sp,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             Spacer(Modifier.width(8.dp))
@@ -266,21 +227,21 @@ fun SystemHookAppsScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(8.dp))
-                                    .background(AccentBlue.copy(alpha = 0.08f))
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
                                     .padding(horizontal = 10.dp, vertical = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
                                     Icons.Rounded.CheckCircle,
                                     contentDescription = null,
-                                    tint = AccentBlue,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = stringResource(R.string.system_hook_global_mode_active_hint),
                                     fontSize = 11.sp,
-                                    color = AccentBlue
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                         }
@@ -299,12 +260,10 @@ fun SystemHookAppsScreen(
                         .fillMaxWidth()
                         .height(44.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (isDark) Color(0xFF22272E) else Color.White)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .border(
                             width = 0.8.dp,
-                            color = if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(
-                                alpha = 0.05f
-                            ),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                             shape = RoundedCornerShape(14.dp)
                         )
                         .padding(horizontal = 14.dp),
@@ -313,7 +272,7 @@ fun SystemHookAppsScreen(
                     Icon(
                         Icons.Rounded.Search,
                         contentDescription = null,
-                        tint = AccentBlue,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(Modifier.width(10.dp))
@@ -332,7 +291,7 @@ fun SystemHookAppsScreen(
                                 Text(
                                     text = stringResource(R.string.search_app_hint),
                                     fontSize = 13.5.sp,
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             innerTextField()
@@ -374,9 +333,8 @@ fun SystemHookAppsScreen(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .background(
-                                if (isSelected) AccentBlue
-                                else if (isDark) Color.White.copy(alpha = 0.06f)
-                                else Color.Black.copy(alpha = 0.04f)
+                                if (isSelected) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.surfaceVariant
                             )
                             .noRippleClickable { selectedFilter = tab }
                             .padding(horizontal = 12.dp, vertical = 6.dp)
@@ -385,9 +343,8 @@ fun SystemHookAppsScreen(
                             text = label,
                             fontSize = 12.5.sp,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                            color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface.copy(
-                                alpha = 0.7f
-                            )
+                            color = if (isSelected) MaterialTheme.colorScheme.onPrimary
+                            else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -415,7 +372,7 @@ fun SystemHookAppsScreen(
                         Text(
                             text = stringResource(R.string.system_hook_select_user_apps),
                             fontSize = 12.sp,
-                            color = AccentBlue
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
 
@@ -436,50 +393,15 @@ fun SystemHookAppsScreen(
 
             if (uiState.isLoadingInstalledApps && uiState.installedAppsForSystemHook.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = AccentBlue)
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                 }
             } else if (appsToShow.isEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(32.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(
-                                    if (isDark) Color.White.copy(alpha = 0.05f) else Color.Black.copy(
-                                        alpha = 0.03f
-                                    )
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                Icons.Rounded.SearchOff,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f),
-                                modifier = Modifier.size(32.dp)
-                            )
-                        }
-                        Text(
-                            text = stringResource(R.string.no_hooked_apps),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                        Text(
-                            text = stringResource(R.string.search_no_match_hint),
-                            fontSize = 12.5.sp,
-                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-                        )
-                    }
-                }
+                AtlasEmptyState(
+                    icon = Icons.Rounded.SearchOff,
+                    title = stringResource(R.string.no_hooked_apps),
+                    description = stringResource(R.string.search_no_match_hint),
+                    modifier = Modifier.padding(horizontal = 32.dp)
+                )
             } else {
                 Box(
                     modifier = Modifier
@@ -501,7 +423,6 @@ fun SystemHookAppsScreen(
                             SystemHookAppItemCard(
                                 appInfo = app,
                                 isSelected = isSelected,
-                                isDark = isDark,
                                 onToggle = { enabled ->
                                     viewModel.setSystemHookPackageEnabled(app.packageName, enabled)
                                 }
@@ -517,9 +438,9 @@ fun SystemHookAppsScreen(
                             .background(
                                 Brush.verticalGradient(
                                     colors = listOf(
-                                        AppColors.background(isDark),
-                                        AppColors.background(isDark).copy(alpha = 0.85f),
-                                        AppColors.background(isDark).copy(alpha = 0.40f),
+                                        MaterialTheme.colorScheme.background,
+                                        MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
+                                        MaterialTheme.colorScheme.background.copy(alpha = 0.40f),
                                         Color.Transparent
                                     )
                                 )
@@ -535,7 +456,6 @@ fun SystemHookAppsScreen(
 private fun SystemHookAppItemCard(
     appInfo: AppInfoItem,
     isSelected: Boolean,
-    isDark: Boolean,
     onToggle: (Boolean) -> Unit
 ) {
     MiuixCard(
@@ -553,11 +473,7 @@ private fun SystemHookAppItemCard(
                 modifier = Modifier
                     .size(46.dp)
                     .clip(RoundedCornerShape(13.dp))
-                    .background(
-                        if (isDark) Color.White.copy(alpha = 0.05f) else Color.Black.copy(
-                            alpha = 0.03f
-                        )
-                    ),
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 AppIconImage(
@@ -585,17 +501,13 @@ private fun SystemHookAppItemCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(
-                                    if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(
-                                        alpha = 0.05f
-                                    )
-                                )
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
                             Text(
                                 text = stringResource(R.string.system_tag),
                                 fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -604,7 +516,7 @@ private fun SystemHookAppItemCard(
                 Text(
                     text = appInfo.packageName,
                     fontSize = 11.5.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

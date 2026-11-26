@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A1 地图工作台：品牌与运行状态词表（形状 + 文字 + 颜色三重编码） -->
+    <string name="atlas_brand_eyebrow">LOCSTUDIO ATLAS</string>
+    <string name="atlas_workbench_title">مساحة عمل الموقع</string>
+
+    <string name="atlas_status_checking">جارٍ التحقق</string>
+    <string name="atlas_status_active">محاكاة نشطة</string>
+    <string name="atlas_status_inactive">لا محاكاة</string>
+    <string name="atlas_status_unknown">تعذّر التأكيد</string>
+
+    <string name="atlas_status_subtitle_checking">يتم التحقق من حالة التشغيل الحالية؛ تبقى عناصر التحكم مقفلة حتى ينتهي التحقق.</string>
+    <string name="atlas_status_subtitle_active">يتم الإبلاغ عن موقع محاكى الآن.</string>
+    <string name="atlas_status_subtitle_inactive">لا توجد محاكاة قيد التشغيل؛ يمكن استخدام تسجيل GPS الحقيقي.</string>
+    <string name="atlas_status_subtitle_unknown">تعذّر تأكيد الحالة السابقة؛ تعامل معها على أنها قد تكون ما زالت تحاكي.</string>
+
+    <string name="atlas_status_evidence_title">أدلة الحالة</string>
+    <string name="atlas_status_evidence_checking">يتحقق التطبيق من حالة التشغيل الخاصة به. انتظر نتيجة التحقق قبل الاعتماد على هذه الشاشة.</string>
+    <string name="atlas_status_evidence_active">بدأت محاكاة في هذه الجلسة ولم يتم إيقافها.</string>
+    <string name="atlas_status_evidence_inactive">لم تبدأ محاكاة في هذه الجلسة، ويُبلّغ وقت التشغيل بعدم وجود محاكاة نشطة.</string>
+    <string name="atlas_status_evidence_unknown">انتهت الجلسة السابقة قبل التحقق من حالتها؛ من غير المعروف ما إذا كانت المحاكاة ما زالت نشطة.</string>
+    <string name="atlas_status_source">المصدر: حالة التشغيل داخل التطبيق وإجراءات هذه الجلسة. لا يتم استنتاج أي نشاط في الخلفية.</string>
+
+    <string name="atlas_status_unknown_warning">إذا كانت المحاكاة قد تكون ما زالت تعمل، فأوقفها قبل البدء من جديد. تسجيل GPS الحقيقي متاح فقط عند عدم المحاكاة.</string>
+
+    <string name="atlas_drawer_expand">توسيع الإجراءات</string>
+    <string name="atlas_drawer_collapse">طي الإجراءات</string>
+    <string name="atlas_coordinates_summary">الإحداثيات الهدف</string>
+    <string name="atlas_edit_coordinates">تعديل</string>
+
+    <string name="atlas_record_entry_title">تسجيل GPS الحقيقي</string>
+    <string name="atlas_record_entry_desc">متاح فقط عند عدم المحاكاة · يسجّل مسارات الجهاز الحقيقية</string>
+</resources>
