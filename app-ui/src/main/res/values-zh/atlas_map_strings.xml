@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 定位与路线共享的 Atlas 地图控制台文案。 -->
+    <string name="atlas_map_wordmark">LOCSTUDIO ATLAS</string>
+    <string name="atlas_map_start_capture">开始采集</string>
+    <string name="atlas_map_start_location">开始虚拟定位</string>
+    <string name="atlas_map_stop_location">停止虚拟定位</string>
+    <string name="atlas_map_start_route">开始路线模拟</string>
+    <string name="atlas_map_stop_route">停止路线模拟</string>
+    <string name="atlas_map_route_not_ready">先完成路线</string>
+    <string name="atlas_map_capture_conflict_title">模拟正在运行</string>
+    <string name="atlas_map_capture_conflict_message">先结束当前模拟，再开始真实采集。真实采集不会自动开始。</string>
+    <string name="atlas_map_end_simulation">结束模拟</string>
+    <string name="atlas_map_capture_start_point">采集起点</string>
+    <string name="atlas_map_capture_unavailable">状态未知，暂不能采集</string>
+    <string name="atlas_map_route_badge">路线与轨迹</string>
+    <string name="atlas_map_capture_active">真实采集中</string>
+</resources>

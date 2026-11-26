@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- تسميات وحدة تحكم خريطة Atlas المشتركة بين الموقع والمسار. -->
+    <string name="atlas_map_wordmark">LOCSTUDIO ATLAS</string>
+    <string name="atlas_map_start_capture">بدء الالتقاط</string>
+    <string name="atlas_map_start_location">بدء الموقع الافتراضي</string>
+    <string name="atlas_map_stop_location">إيقاف الموقع الافتراضي</string>
+    <string name="atlas_map_start_route">بدء محاكاة المسار</string>
+    <string name="atlas_map_stop_route">إيقاف محاكاة المسار</string>
+    <string name="atlas_map_route_not_ready">أكمل المسار أولًا</string>
+    <string name="atlas_map_capture_conflict_title">المحاكاة قيد التشغيل</string>
+    <string name="atlas_map_capture_conflict_message">أنهِ المحاكاة الحالية أولًا ثم ابدأ الالتقاط الحقيقي. لن يبدأ الالتقاط تلقائيًا.</string>
+    <string name="atlas_map_end_simulation">إنهاء المحاكاة</string>
+    <string name="atlas_map_capture_start_point">نقطة بداية الالتقاط</string>
+    <string name="atlas_map_capture_unavailable">الحالة غير معروفة؛ الالتقاط غير متاح</string>
+    <string name="atlas_map_route_badge">المسار والمسارات</string>
+    <string name="atlas_map_capture_active">جارٍ الالتقاط الحقيقي</string>
+</resources>

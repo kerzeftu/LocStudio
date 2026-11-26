@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Map
@@ -21,11 +22,17 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VpnKey
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,6 +58,7 @@ import com.vincenthzr.locationspoofer.progress.AdaptationProgress
 import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
 import com.vincenthzr.locationspoofer.vendor.VendorProfile
 import com.vincenthzr.locationspoofer.ui.screen.AtlasCard
+import com.vincenthzr.locationspoofer.ui.screen.BottomTab
 import com.vincenthzr.locationspoofer.ui.screen.LANGUAGES
 import com.vincenthzr.locationspoofer.ui.screen.SectionHeader
 import com.vincenthzr.locationspoofer.ui.screen.isNewerVersion
@@ -76,9 +84,13 @@ fun InfoTab(
     onNavigateToVendorScheme: () -> Unit = {},
     onNavigateToMotionRealism: () -> Unit = {},
     onNavigateToBackgroundKeepAlive: () -> Unit = {},
-    onNavigateToEnvTokens: () -> Unit = {}
+    onNavigateToEnvTokens: () -> Unit = {},
+    // 主页偏好：由 shell 持久化，本次运行只更新显示，不跳页。
+    homeTab: BottomTab = BottomTab.Location,
+    onSelectHomeTab: (BottomTab) -> Unit = {}
 ) {
     val isDark = isSystemInDarkTheme()
+    var showHomeTabDialog by remember { mutableStateOf(false) }
 
     val currentVersion = BuildConfig.VERSION_NAME
     val targetReleases = remember(updateUiState?.releases, uiState.checkBetaUpdates) {
@@ -241,6 +253,15 @@ fun InfoTab(
             item {
                 AtlasCard(horizontalPadding = 12.dp, verticalPadding = 4.dp) {
                     Column {
+                        // 首个设置项：启动主屏选择，只影响下次冷启动。
+                        SettingsEntryRow(
+                            icon = Icons.Rounded.Home,
+                            tint = AppColors.accent(isDark),
+                            title = stringResource(R.string.atlas_shell_home_title),
+                            previewChip = homeTab.getLabel(),
+                            onClick = { showHomeTabDialog = true }
+                        )
+                        SettingsEntryDivider()
                         SettingsEntryRow(
                             icon = Icons.Rounded.Language,
                             tint = AppColors.accent(isDark),
@@ -353,6 +374,55 @@ fun InfoTab(
                 }
             }
         }
+    }
+
+    // 启动主屏选择：四栏各页均可作为冷启动落点；选择后仅更新偏好，不改变当前页面。
+    if (showHomeTabDialog) {
+        AlertDialog(
+            onDismissRequest = { showHomeTabDialog = false },
+            title = { Text(stringResource(R.string.atlas_shell_home_dialog_title)) },
+            text = {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    BottomTab.values().forEach { tab ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .noRippleClickable {
+                                    onSelectHomeTab(tab)
+                                    showHomeTabDialog = false
+                                }
+                                .padding(vertical = 2.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = tab == homeTab,
+                                onClick = {
+                                    onSelectHomeTab(tab)
+                                    showHomeTabDialog = false
+                                }
+                            )
+                            Text(
+                                text = tab.getLabel(),
+                                fontSize = 14.5.sp,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.atlas_shell_home_hint),
+                        fontSize = 12.sp,
+                        color = AppColors.textSecondary(isDark)
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showHomeTabDialog = false }) {
+                    Text(stringResource(android.R.string.ok))
+                }
+            }
+        )
     }
 }
 

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- سلاسل صفحة المكتبة A4. المفاتيح مطابقة لملف values/atlas_library_strings.xml. -->
+<resources>
+    <string name="atlas_library_title">المكتبة</string>
+    <string name="atlas_library_subtitle">الأماكن والمسارات المحفوظة وعمليات الالتقاط الميداني الحقيقية</string>
+
+    <string name="atlas_library_section_places">الأماكن والمسارات</string>
+    <string name="atlas_library_favorites_title">الأماكن المحفوظة</string>
+    <string name="atlas_library_favorites_desc">تصفح المواقع المفضلة</string>
+    <string name="atlas_library_favorites_count">%1$d أماكن</string>
+    <string name="atlas_library_favorites_empty">لا توجد أماكن محفوظة بعد</string>
+    <string name="atlas_library_favorites_empty_desc">احفظ مكانًا من الخريطة ليظهر هنا.</string>
+    <string name="atlas_library_favorite_environment">تم تسجيل %1$d مجموعات بيانات بيئية</string>
+
+    <string name="atlas_library_routes_title">المسارات المحفوظة</string>
+    <string name="atlas_library_routes_desc">تصفح المسارات المخططة والمحفوظة</string>
+    <string name="atlas_library_routes_count">%1$d مسارات</string>
+    <string name="atlas_library_routes_empty">لا توجد مسارات محفوظة بعد</string>
+    <string name="atlas_library_routes_empty_desc">احفظ مسارًا من الخريطة لتصفحه هنا.</string>
+    <string name="atlas_library_route_points">%1$d نقاط</string>
+    <string name="atlas_library_route_unnamed">مسار بلا اسم</string>
+    <string name="atlas_library_route_wait">انتظار %1$.0f ث</string>
+    <string name="atlas_library_route_detail_title">تفاصيل المسار</string>
+    <string name="atlas_library_route_no_points">لا توجد نقاط في المسار</string>
+    <string name="atlas_library_route_no_points_desc">هذا المسار المحفوظ لا يحتوي على أي نقاط.</string>
+    <string name="atlas_library_route_detail_note">معاينة للقراءة فقط. فتح مسار هنا لا يغير الموقع المحاكى.</string>
+
+    <string name="atlas_library_section_capture">الالتقاط الميداني</string>
+    <string name="atlas_library_captures_title">سجلات الالتقاط</string>
+    <string name="atlas_library_captures_desc">تصفح عمليات التقاط GPS وWi-Fi والبلوتوث والشبكة الخلوية الحقيقية</string>
+    <string name="atlas_library_captures_empty">لا توجد سجلات التقاط</string>
+    <string name="atlas_library_captures_empty_desc">ابدأ عملية التقاط حقيقية من الخريطة لإنشاء سجل JSONL.</string>
+    <string name="atlas_library_captures_skipped">تم تخطي %1$d ملفات لأن صيغتها غير صالحة أو غير مدعومة.</string>
+    <string name="atlas_library_capture_unnamed">التقاط بلا اسم</string>
+    <string name="atlas_library_capture_version">JSONL v%1$d</string>
+    <string name="atlas_library_capture_detail_title">تفاصيل الالتقاط</string>
+    <string name="atlas_library_capture_file">الملف</string>
+    <string name="atlas_library_capture_format">الصيغة</string>
+    <string name="atlas_library_capture_format_value">locstudio-field-capture v%1$d</string>
+    <string name="atlas_library_capture_session">الجلسة</string>
+    <string name="atlas_library_capture_created">وقت الالتقاط</string>
+    <string name="atlas_library_capture_records">السجلات</string>
+    <string name="atlas_library_records">%1$d سجلات</string>
+    <string name="atlas_library_capture_time_range">النطاق الزمني</string>
+    <string name="atlas_library_capture_gps_range">نطاق GPS</string>
+    <string name="atlas_library_capture_location">أول موقع</string>
+    <string name="atlas_library_capture_no_gps">لا توجد نقطة GPS</string>
+    <string name="atlas_library_capture_types">الأنواع</string>
+    <string name="atlas_library_capture_type_gps">GPS</string>
+    <string name="atlas_library_capture_type_wifi">Wi-Fi</string>
+    <string name="atlas_library_capture_type_bluetooth">البلوتوث</string>
+    <string name="atlas_library_capture_type_cell">الشبكة الخلوية</string>
+    <string name="atlas_library_capture_no_records">لا توجد سجلات بيانات</string>
+    <string name="atlas_library_capture_detail_note">صيغة JSONL بترميز UTF-8: سطر رأس واحد ثم سجل مستقل واحد في كل سطر. يحتفظ التصدير بمعرف الجلسة ومعرفات المواقع الأصلية.</string>
+    <string name="atlas_library_capture_export">تصدير JSONL</string>
+    <string name="atlas_library_capture_export_success">تم تصدير %1$s · JSONL v%2$d · الجلسة %3$s</string>
+    <string name="atlas_library_capture_export_failed">تعذر تصدير ملف الالتقاط.</string>
+    <string name="atlas_library_capture_delete">حذف</string>
+    <string name="atlas_library_capture_delete_title">حذف سجل الالتقاط؟</string>
+    <string name="atlas_library_capture_delete_message">هل تريد حذف %1$s من هذا الجهاز؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="atlas_library_capture_deleted">تم حذف ملف الالتقاط.</string>
+    <string name="atlas_library_capture_delete_failed">تعذر حذف ملف الالتقاط.</string>
+    <string name="atlas_library_capture_error_size">الملف أو أحد أسطره أكبر من الحد المسموح للاستيراد.</string>
+    <string name="atlas_library_capture_error_format">رأس ملف الالتقاط غير مكتمل أو إصدار الصيغة غير مدعوم.</string>
+    <string name="atlas_library_capture_error_session">معرف الجلسة غير صالح أو أن أحد السجلات ينتمي إلى جلسة أخرى.</string>
+    <string name="atlas_library_capture_error_data">أحد سجلات الالتقاط تالف أو يحتوي على طابع زمني أو إحداثيات غير صالحة.</string>
+    <string name="atlas_library_capture_error_io">تعذر قراءة الملف أو كتابته.</string>
+
+    <string name="atlas_library_section_legacy">السجلات القديمة</string>
+    <string name="atlas_library_legacy_title">سجل GPS القديم</string>
+    <string name="atlas_library_legacy_desc">مسارات GPS حقيقية بإصدار محفوظة بواسطة المسجل القديم</string>
+    <string name="atlas_library_legacy_badge">تاريخ · GPS</string>
+    <string name="atlas_library_legacy_empty">لا يوجد سجل GPS قديم</string>
+    <string name="atlas_library_legacy_empty_desc">تظهر هنا المسارات التي حفظها مسجل GPS القديم.</string>
+    <string name="atlas_library_legacy_skipped">تعذرت قراءة %1$d ملفات قديمة.</string>
+    <string name="atlas_library_legacy_note">تُعرض سجلات GPS القديمة بإصدار الصيغة المحفوظ، للقراءة فقط.</string>
+    <string name="atlas_library_legacy_detail_title">سجل GPS قديم</string>
+    <string name="atlas_library_legacy_detail_note">سجل للقراءة فقط. المسجل غير متاح من هذه الصفحة، لذا لا يمكن بدء التقاط GPS جديد من هنا.</string>
+    <string name="atlas_library_legacy_version">الإصدار</string>
+    <string name="atlas_library_legacy_saved_at">وقت الحفظ</string>
+    <string name="atlas_library_legacy_started_at">وقت البدء</string>
+    <string name="atlas_library_legacy_points">النقاط</string>
+    <string name="atlas_library_legacy_distance">المسافة</string>
+    <string name="atlas_library_legacy_source">المصدر</string>
+    <string name="atlas_library_legacy_datum">المرجع الجيوديسي</string>
+    <string name="atlas_library_legacy_mocked">محاكى أثناء التسجيل</string>
+    <string name="atlas_library_legacy_track_points">نقاط المسار المحفوظة</string>
+    <string name="atlas_library_yes">نعم</string>
+    <string name="atlas_library_no">لا</string>
+
+    <string name="atlas_library_tools_title">بيانات البيئة</string>
+    <string name="atlas_library_tools_desc">أدوات البيانات القديمة والاستيراد والتصدير المصفى والإعدادات المتقدمة</string>
+    <string name="atlas_library_tools_page_desc">استيراد وتصدير النسخ الاحتياطية الحالية. يتم التعرف على عمليات التقاط JSONL الجديدة من المحتوى.</string>
+    <string name="atlas_library_import_capture_success">تم استيراد %1$s · %2$d سجلات · الجلسة %3$s</string>
+    <string name="atlas_library_import_capture_failed">فشل استيراد الالتقاط: %1$s</string>
+    <string name="atlas_library_import_capture_corrupt">ملف الالتقاط الجديد هذا تالف أو غير مكتمل (%1$s). تم إيقاف الاستيراد ولم يُمرر إلى مستورد النسخ الاحتياطي القديم.</string>
+    <string name="atlas_library_sensitive_note">قد تكشف بيانات البيئة موقعك وتفاصيل جهازك. تبقى ملفات الالتقاط في تخزين التطبيق حتى تصدّرها.</string>
+    <string name="atlas_library_loading">جارٍ التحميل…</string>
+    <string name="atlas_library_retry">إعادة المحاولة</string>
+    <string name="atlas_library_distance_m">%1$.1f م</string>
+    <string name="atlas_library_distance_km">%1$.2f كم</string>
+</resources>

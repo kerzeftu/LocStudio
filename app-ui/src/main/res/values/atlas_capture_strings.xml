@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atlas_capture_default_name">Field capture %1$s</string>
+
+    <!-- 地图内紧凑进度卡 -->
+    <string name="atlas_capture_controls_title">FIELD CAPTURE</string>
+    <string name="atlas_capture_points_label">GPS POINTS</string>
+    <string name="atlas_capture_elapsed_label">ELAPSED</string>
+    <string name="atlas_capture_partial_badge">PARTIAL</string>
+    <string name="atlas_capture_partial_note">Partial: some sources are excluded.</string>
+    <string name="atlas_capture_source_gps">GPS</string>
+    <string name="atlas_capture_source_wifi">Wi-Fi</string>
+    <string name="atlas_capture_source_bluetooth">Bluetooth</string>
+    <string name="atlas_capture_source_cell">Cell</string>
+    <string name="atlas_capture_source_count">%1$d</string>
+    <string name="atlas_capture_age_seconds">%1$ds</string>
+    <string name="atlas_capture_age_minutes">%1$dm</string>
+
+    <string name="atlas_capture_state_ready">Ready</string>
+    <string name="atlas_capture_state_waiting">Waiting</string>
+    <string name="atlas_capture_state_active">Recording</string>
+    <string name="atlas_capture_state_paused">Paused</string>
+    <string name="atlas_capture_state_limited">Limited</string>
+    <string name="atlas_capture_state_throttled">Rate-limited</string>
+    <string name="atlas_capture_state_unavailable">Unavailable</string>
+    <string name="atlas_capture_state_excluded">Excluded</string>
+
+    <string name="atlas_capture_detail_permission">permission missing</string>
+    <string name="atlas_capture_detail_hardware_off">hardware off</string>
+    <string name="atlas_capture_detail_gps_off">GPS off</string>
+    <string name="atlas_capture_detail_location_services_off">location services off</string>
+    <string name="atlas_capture_detail_no_telephony">no telephony</string>
+    <string name="atlas_capture_detail_no_sim">no SIM</string>
+    <string name="atlas_capture_detail_no_bluetooth">Bluetooth unavailable</string>
+    <string name="atlas_capture_detail_no_data">no data yet</string>
+    <string name="atlas_capture_detail_rate_limited">system rate limit</string>
+    <string name="atlas_capture_detail_stale">cached data</string>
+    <string name="atlas_capture_detail_weak_signal">weak GPS signal</string>
+    <string name="atlas_capture_detail_error">error</string>
+    <string name="atlas_capture_detail_confirmed_partial">confirmed partial</string>
+
+    <string name="atlas_capture_action_pause">Pause</string>
+    <string name="atlas_capture_action_resume">Resume</string>
+    <string name="atlas_capture_action_finish">Finish</string>
+    <string name="atlas_capture_open_settings">Open settings</string>
+
+    <string name="atlas_capture_waiting_title">Waiting for a true GPS fix</string>
+    <string name="atlas_capture_waiting_body">Points are written only after a real, non-mock location arrives.</string>
+    <string name="atlas_capture_paused_title">Capture paused</string>
+    <string name="atlas_capture_paused_background">The app moved to the background. Location and scanners were released.</string>
+    <string name="atlas_capture_paused_manual">Paused by you. Location and scanners are released.</string>
+    <string name="atlas_capture_paused_gps_off">GPS was turned off. Location and scanners are released.</string>
+    <string name="atlas_capture_resume_blocked_runtime">Cannot resume: simulation is active or not confirmed off.</string>
+    <string name="atlas_capture_resume_blocked_permission">Cannot resume: location permission is missing.</string>
+    <string name="atlas_capture_resume_blocked_gps">Cannot resume: turn GPS back on.</string>
+
+    <!-- 开始前的设置 -->
+    <string name="atlas_capture_setup_title">True field capture</string>
+    <string name="atlas_capture_setup_subtitle">Foreground only · true device signals</string>
+    <string name="atlas_capture_name_label">Session name</string>
+    <string name="atlas_capture_setup_runtime">SIMULATION STATE</string>
+    <string name="atlas_capture_setup_sources">SIGNAL SOURCES</string>
+    <string name="atlas_capture_setup_body">GPS must be a true, non-mock fix. Wi-Fi, Bluetooth and cell are recorded only when the system reports observations. Nothing runs in the background and nothing is uploaded.</string>
+    <string name="atlas_capture_permission_note">Location, phone state and, on Android 12+, Bluetooth permissions are requested when you start. Optional denials make the session partial.</string>
+    <string name="atlas_capture_grant_permissions">Grant permissions</string>
+    <string name="atlas_capture_start">Start capture</string>
+    <string name="atlas_capture_cancel">Cancel</string>
+    <string name="atlas_capture_close">Close</string>
+    <string name="atlas_capture_back">Back</string>
+    <string name="atlas_capture_runtime_ready">Not simulating. Capture is allowed.</string>
+    <string name="atlas_capture_runtime_blocked">A simulation is active. Stop it before capturing.</string>
+    <string name="atlas_capture_runtime_checking">Checking the simulation state…</string>
+    <string name="atlas_capture_runtime_unknown">The simulation state cannot be confirmed. Start is blocked.</string>
+    <string name="atlas_capture_start_blocked">Start is available only after the app confirms simulation is off.</string>
+
+    <string name="atlas_capture_issue_runtime_not_inactive">Simulation is active. Stop it before capturing.</string>
+    <string name="atlas_capture_issue_runtime_checking">The simulation state is still being checked.</string>
+    <string name="atlas_capture_issue_runtime_unknown">The simulation state cannot be confirmed.</string>
+    <string name="atlas_capture_issue_permission">Location permission is required.</string>
+    <string name="atlas_capture_issue_gps_off">GPS is off.</string>
+    <string name="atlas_capture_issue_location_services_off">Location services are off.</string>
+    <string name="atlas_capture_issue_name_invalid">Use 1–40 characters without line breaks.</string>
+    <string name="atlas_capture_issue_no_gps">No true GPS point has been recorded yet.</string>
+    <string name="atlas_capture_issue_no_points">There are no points to save.</string>
+    <string name="atlas_capture_issue_save_failed">The capture could not be saved.</string>
+    <string name="atlas_capture_issue_storage_failed">The capture file could not be written.</string>
+
+    <!-- 部分采集确认 -->
+    <string name="atlas_capture_partial_title">Some sources are unavailable</string>
+    <string name="atlas_capture_partial_body">These sources cannot be captured right now: %1$s.</string>
+    <string name="atlas_capture_partial_warning">The session will be marked partial. GPS must still be a true, non-mock fix. You can continue with the remaining sources.</string>
+    <string name="atlas_capture_partial_confirm">Start partial capture</string>
+
+    <!-- 结束与保存 -->
+    <string name="atlas_capture_finish_title">Finish capture?</string>
+    <string name="atlas_capture_finish_body">The file is written only after you confirm. Nothing is uploaded.</string>
+    <string name="atlas_capture_finish_name">Session</string>
+    <string name="atlas_capture_finish_points">True GPS points</string>
+    <string name="atlas_capture_finish_sources">Included sources</string>
+    <string name="atlas_capture_finish_no_points">No true GPS point was recorded, so there is nothing to save.</string>
+    <string name="atlas_capture_finish_runtime_warning">Simulation is no longer confirmed off. Only the already recorded true points can be saved.</string>
+    <string name="atlas_capture_save">Save to device</string>
+    <string name="atlas_capture_keep_recording">Keep recording</string>
+    <string name="atlas_capture_discard">Discard</string>
+    <string name="atlas_capture_discard_capture">Discard capture</string>
+    <string name="atlas_capture_discard_confirm_body">The staged capture will be deleted. This cannot be undone.</string>
+    <string name="atlas_capture_saving_title">Saving capture…</string>
+    <string name="atlas_capture_saving_body">Validating the JSONL and publishing it to app storage.</string>
+    <string name="atlas_capture_saved_title">Capture saved</string>
+    <string name="atlas_capture_saved_body">The JSONL file is stored in the app’s private capture folder and stays there after capture closes.</string>
+    <string name="atlas_capture_saved_file">File: %1$s</string>
+    <string name="atlas_capture_done">Done</string>
+
+    <!-- 中断 -->
+    <string name="atlas_capture_interrupted_title">Capture interrupted</string>
+    <string name="atlas_capture_interrupted_mock">A mock location was reported. This session has no official data.</string>
+    <string name="atlas_capture_interrupted_runtime">Simulation is active or unconfirmed. This session has no official data.</string>
+    <string name="atlas_capture_interrupted_permission">Location permission was lost. This session has no official data.</string>
+    <string name="atlas_capture_interrupted_storage">The capture file could not be written. This session has no official data.</string>
+    <string name="atlas_capture_interrupted_body">The staged file was discarded. Turn off simulation or mock providers, then start again.</string>
+    <string name="atlas_capture_understood">Understood</string>
+</resources>

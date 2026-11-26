@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 固定四栏底栏：第三栏（资料库） -->
+    <string name="atlas_shell_nav_library">Library</string>
+
+    <!-- 设置：启动主屏偏好（只影响下次冷启动） -->
+    <string name="atlas_shell_home_title">Start screen</string>
+    <string name="atlas_shell_home_dialog_title">Open on launch</string>
+    <string name="atlas_shell_home_hint">Applies on the next launch.</string>
+
+    <!-- 非地图主屏底栏上方的采集中/模拟状态条 -->
+    <string name="atlas_shell_capture_status">Capturing · %1$d points</string>
+    <string name="atlas_shell_spoofing_status">Simulation running</string>
+    <string name="atlas_shell_return_to_map">Back to map</string>
+</resources>

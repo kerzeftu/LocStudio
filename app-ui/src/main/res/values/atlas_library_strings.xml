@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A4 资料页：收藏点/已存路线浏览、新版采集 JSONL 读写、旧版 GPS 只读历史与旧数据工具。
+  所有键只在本文件与对应翻译文件中定义，避免与既有 Features/环境数据字符串冲突。
+-->
+<resources>
+    <string name="atlas_library_title">Library</string>
+    <string name="atlas_library_subtitle">Saved places, routes and real field captures</string>
+
+    <string name="atlas_library_section_places">Places and routes</string>
+    <string name="atlas_library_favorites_title">Saved places</string>
+    <string name="atlas_library_favorites_desc">Browse your favorite locations</string>
+    <string name="atlas_library_favorites_count">%1$d places</string>
+    <string name="atlas_library_favorites_empty">No saved places yet</string>
+    <string name="atlas_library_favorites_empty_desc">Save a place from the map to find it here.</string>
+    <string name="atlas_library_favorite_environment">%1$d environment groups recorded</string>
+
+    <string name="atlas_library_routes_title">Saved routes</string>
+    <string name="atlas_library_routes_desc">Browse planned and saved routes</string>
+    <string name="atlas_library_routes_count">%1$d routes</string>
+    <string name="atlas_library_routes_empty">No saved routes yet</string>
+    <string name="atlas_library_routes_empty_desc">Save a route from the map to browse it here.</string>
+    <string name="atlas_library_route_points">%1$d points</string>
+    <string name="atlas_library_route_unnamed">Unnamed route</string>
+    <string name="atlas_library_route_wait">wait %1$.0f s</string>
+    <string name="atlas_library_route_detail_title">Route details</string>
+    <string name="atlas_library_route_no_points">No route points</string>
+    <string name="atlas_library_route_no_points_desc">This saved route has no points.</string>
+    <string name="atlas_library_route_detail_note">Read-only preview. Opening a route here does not change the simulated location.</string>
+
+    <string name="atlas_library_section_capture">Field capture</string>
+    <string name="atlas_library_captures_title">Capture records</string>
+    <string name="atlas_library_captures_desc">Browse real GPS, Wi-Fi, Bluetooth and cell captures</string>
+    <string name="atlas_library_captures_empty">No capture records</string>
+    <string name="atlas_library_captures_empty_desc">Start a real capture from the map to create a JSONL record.</string>
+    <string name="atlas_library_captures_skipped">%1$d files were skipped because their format is invalid or unsupported.</string>
+    <string name="atlas_library_capture_unnamed">Unnamed capture</string>
+    <string name="atlas_library_capture_version">JSONL v%1$d</string>
+    <string name="atlas_library_capture_detail_title">Capture details</string>
+    <string name="atlas_library_capture_file">File</string>
+    <string name="atlas_library_capture_format">Format</string>
+    <string name="atlas_library_capture_format_value">locstudio-field-capture v%1$d</string>
+    <string name="atlas_library_capture_session">Session</string>
+    <string name="atlas_library_capture_created">Captured</string>
+    <string name="atlas_library_capture_records">Records</string>
+    <string name="atlas_library_records">%1$d records</string>
+    <string name="atlas_library_capture_time_range">Time range</string>
+    <string name="atlas_library_capture_gps_range">GPS range</string>
+    <string name="atlas_library_capture_location">First location</string>
+    <string name="atlas_library_capture_no_gps">No GPS point</string>
+    <string name="atlas_library_capture_types">Types</string>
+    <string name="atlas_library_capture_type_gps">GPS</string>
+    <string name="atlas_library_capture_type_wifi">Wi-Fi</string>
+    <string name="atlas_library_capture_type_bluetooth">Bluetooth</string>
+    <string name="atlas_library_capture_type_cell">Cell</string>
+    <string name="atlas_library_capture_no_records">No data records</string>
+    <string name="atlas_library_capture_detail_note">JSONL is UTF-8: one header record plus one independent record per line. Export keeps the original session ID and location identifiers.</string>
+    <string name="atlas_library_capture_export">Export JSONL</string>
+    <string name="atlas_library_capture_export_success">Exported %1$s · JSONL v%2$d · session %3$s</string>
+    <string name="atlas_library_capture_export_failed">Could not export the capture file.</string>
+    <string name="atlas_library_capture_delete">Delete</string>
+    <string name="atlas_library_capture_delete_title">Delete capture record?</string>
+    <string name="atlas_library_capture_delete_message">Delete %1$s from this device? This cannot be undone.</string>
+    <string name="atlas_library_capture_deleted">Capture file deleted.</string>
+    <string name="atlas_library_capture_delete_failed">Could not delete the capture file.</string>
+    <string name="atlas_library_capture_error_size">The file or one of its lines is too large to import.</string>
+    <string name="atlas_library_capture_error_format">The capture header is incomplete or uses an unsupported format version.</string>
+    <string name="atlas_library_capture_error_session">The session ID is invalid or a record belongs to a different session.</string>
+    <string name="atlas_library_capture_error_data">A capture record is malformed or contains an invalid timestamp or coordinate.</string>
+    <string name="atlas_library_capture_error_io">The file could not be read or written.</string>
+
+    <string name="atlas_library_section_legacy">Legacy records</string>
+    <string name="atlas_library_legacy_title">Legacy GPS history</string>
+    <string name="atlas_library_legacy_desc">Versioned real-GPS tracks saved by the old recorder</string>
+    <string name="atlas_library_legacy_badge">History · GPS</string>
+    <string name="atlas_library_legacy_empty">No legacy GPS history</string>
+    <string name="atlas_library_legacy_empty_desc">Tracks saved by the old GPS recorder appear here.</string>
+    <string name="atlas_library_legacy_skipped">%1$d old files could not be read.</string>
+    <string name="atlas_library_legacy_note">Old GPS records are shown at their stored format version and open read-only.</string>
+    <string name="atlas_library_legacy_detail_title">Legacy GPS record</string>
+    <string name="atlas_library_legacy_detail_note">Read-only history. The recorder is not available from this page, so no new GPS capture can start here.</string>
+    <string name="atlas_library_legacy_version">Version</string>
+    <string name="atlas_library_legacy_saved_at">Saved</string>
+    <string name="atlas_library_legacy_started_at">Started</string>
+    <string name="atlas_library_legacy_points">Points</string>
+    <string name="atlas_library_legacy_distance">Distance</string>
+    <string name="atlas_library_legacy_source">Source</string>
+    <string name="atlas_library_legacy_datum">Datum</string>
+    <string name="atlas_library_legacy_mocked">Mocked during recording</string>
+    <string name="atlas_library_legacy_track_points">Stored track points</string>
+    <string name="atlas_library_yes">Yes</string>
+    <string name="atlas_library_no">No</string>
+
+    <string name="atlas_library_tools_title">Environment data</string>
+    <string name="atlas_library_tools_desc">Legacy data tools, filtered import/export and advanced settings</string>
+    <string name="atlas_library_tools_page_desc">Existing backup import/export. New JSONL captures are detected by content.</string>
+    <string name="atlas_library_import_capture_success">Imported %1$s · %2$d records · session %3$s</string>
+    <string name="atlas_library_import_capture_failed">Capture import failed: %1$s</string>
+    <string name="atlas_library_import_capture_corrupt">This new-format capture is damaged or incomplete (%1$s). Import stopped; it was not passed to the old backup importer.</string>
+    <string name="atlas_library_sensitive_note">Environment data can reveal your location and device details. Captures stay in app storage until you export them.</string>
+    <string name="atlas_library_loading">Loading…</string>
+    <string name="atlas_library_retry">Retry</string>
+    <string name="atlas_library_distance_m">%1$.1f m</string>
+    <string name="atlas_library_distance_km">%1$.2f km</string>
+</resources>

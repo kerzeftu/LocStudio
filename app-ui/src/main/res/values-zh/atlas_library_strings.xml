@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A4 资料页字符串（简体中文）。键与 values/atlas_library_strings.xml 一一对应。 -->
+<resources>
+    <string name="atlas_library_title">资料</string>
+    <string name="atlas_library_subtitle">收藏点、已存路线与真实实地采集</string>
+
+    <string name="atlas_library_section_places">地点与路线</string>
+    <string name="atlas_library_favorites_title">收藏点</string>
+    <string name="atlas_library_favorites_desc">浏览已收藏的位置</string>
+    <string name="atlas_library_favorites_count">%1$d 个地点</string>
+    <string name="atlas_library_favorites_empty">还没有收藏点</string>
+    <string name="atlas_library_favorites_empty_desc">在地图上收藏一个地点后会显示在这里。</string>
+    <string name="atlas_library_favorite_environment">已记录 %1$d 组环境数据</string>
+
+    <string name="atlas_library_routes_title">已存路线</string>
+    <string name="atlas_library_routes_desc">浏览已规划与已保存的路线</string>
+    <string name="atlas_library_routes_count">%1$d 条路线</string>
+    <string name="atlas_library_routes_empty">还没有已存路线</string>
+    <string name="atlas_library_routes_empty_desc">在地图上保存一条路线后会显示在这里。</string>
+    <string name="atlas_library_route_points">%1$d 个点</string>
+    <string name="atlas_library_route_unnamed">未命名路线</string>
+    <string name="atlas_library_route_wait">等待 %1$.0f 秒</string>
+    <string name="atlas_library_route_detail_title">路线详情</string>
+    <string name="atlas_library_route_no_points">路线没有点</string>
+    <string name="atlas_library_route_no_points_desc">这条已存路线不包含任何点。</string>
+    <string name="atlas_library_route_detail_note">只读预览。在此打开路线不会改变模拟位置。</string>
+
+    <string name="atlas_library_section_capture">实地采集</string>
+    <string name="atlas_library_captures_title">采集记录</string>
+    <string name="atlas_library_captures_desc">浏览真实 GPS、Wi-Fi、蓝牙与基站采集</string>
+    <string name="atlas_library_captures_empty">还没有采集记录</string>
+    <string name="atlas_library_captures_empty_desc">从地图开始一次真实采集，即可生成 JSONL 记录。</string>
+    <string name="atlas_library_captures_skipped">有 %1$d 个文件格式无效或暂不支持，已跳过。</string>
+    <string name="atlas_library_capture_unnamed">未命名采集</string>
+    <string name="atlas_library_capture_version">JSONL v%1$d</string>
+    <string name="atlas_library_capture_detail_title">采集详情</string>
+    <string name="atlas_library_capture_file">文件</string>
+    <string name="atlas_library_capture_format">格式</string>
+    <string name="atlas_library_capture_format_value">locstudio-field-capture v%1$d</string>
+    <string name="atlas_library_capture_session">会话</string>
+    <string name="atlas_library_capture_created">采集时间</string>
+    <string name="atlas_library_capture_records">记录数</string>
+    <string name="atlas_library_records">%1$d 条记录</string>
+    <string name="atlas_library_capture_time_range">时间范围</string>
+    <string name="atlas_library_capture_gps_range">GPS 范围</string>
+    <string name="atlas_library_capture_location">首个位置</string>
+    <string name="atlas_library_capture_no_gps">没有 GPS 点</string>
+    <string name="atlas_library_capture_types">类型</string>
+    <string name="atlas_library_capture_type_gps">GPS</string>
+    <string name="atlas_library_capture_type_wifi">Wi-Fi</string>
+    <string name="atlas_library_capture_type_bluetooth">蓝牙</string>
+    <string name="atlas_library_capture_type_cell">基站</string>
+    <string name="atlas_library_capture_no_records">没有数据记录</string>
+    <string name="atlas_library_capture_detail_note">JSONL 使用 UTF-8：一行会话头，之后每行一条独立记录。导出会保留原会话 ID 与位置标识。</string>
+    <string name="atlas_library_capture_export">导出 JSONL</string>
+    <string name="atlas_library_capture_export_success">已导出 %1$s · JSONL v%2$d · 会话 %3$s</string>
+    <string name="atlas_library_capture_export_failed">采集文件导出失败。</string>
+    <string name="atlas_library_capture_delete">删除</string>
+    <string name="atlas_library_capture_delete_title">删除采集记录？</string>
+    <string name="atlas_library_capture_delete_message">要从本机删除 %1$s 吗？此操作无法撤销。</string>
+    <string name="atlas_library_capture_deleted">采集文件已删除。</string>
+    <string name="atlas_library_capture_delete_failed">采集文件删除失败。</string>
+    <string name="atlas_library_capture_error_size">文件或其中一行过大，无法导入。</string>
+    <string name="atlas_library_capture_error_format">采集文件头不完整，或格式版本不受支持。</string>
+    <string name="atlas_library_capture_error_session">会话 ID 无效，或某条记录属于其他会话。</string>
+    <string name="atlas_library_capture_error_data">采集记录格式错误，或时间戳、坐标无效。</string>
+    <string name="atlas_library_capture_error_io">文件读取或写入失败。</string>
+
+    <string name="atlas_library_section_legacy">旧版记录</string>
+    <string name="atlas_library_legacy_title">旧版 GPS 历史</string>
+    <string name="atlas_library_legacy_desc">旧版记录器保存的带版本真实 GPS 轨迹</string>
+    <string name="atlas_library_legacy_badge">历史 · GPS</string>
+    <string name="atlas_library_legacy_empty">没有旧版 GPS 历史</string>
+    <string name="atlas_library_legacy_empty_desc">旧版 GPS 记录器保存的轨迹会显示在这里。</string>
+    <string name="atlas_library_legacy_skipped">有 %1$d 个旧文件无法读取。</string>
+    <string name="atlas_library_legacy_note">旧版 GPS 记录按保存时的格式版本显示，只读浏览。</string>
+    <string name="atlas_library_legacy_detail_title">旧版 GPS 记录</string>
+    <string name="atlas_library_legacy_detail_note">只读历史。此页不提供记录器，不能从这里开始新的 GPS 采集。</string>
+    <string name="atlas_library_legacy_version">版本</string>
+    <string name="atlas_library_legacy_saved_at">保存时间</string>
+    <string name="atlas_library_legacy_started_at">开始时间</string>
+    <string name="atlas_library_legacy_points">点数</string>
+    <string name="atlas_library_legacy_distance">距离</string>
+    <string name="atlas_library_legacy_source">来源</string>
+    <string name="atlas_library_legacy_datum">基准</string>
+    <string name="atlas_library_legacy_mocked">录制期间模拟</string>
+    <string name="atlas_library_legacy_track_points">已存轨迹点</string>
+    <string name="atlas_library_yes">是</string>
+    <string name="atlas_library_no">否</string>
+
+    <string name="atlas_library_tools_title">环境数据</string>
+    <string name="atlas_library_tools_desc">旧数据工具、筛选导入导出与高级设置</string>
+    <string name="atlas_library_tools_page_desc">沿用现有备份导入导出；新版 JSONL 采集按内容识别。</string>
+    <string name="atlas_library_import_capture_success">已导入 %1$s · %2$d 条记录 · 会话 %3$s</string>
+    <string name="atlas_library_import_capture_failed">采集导入失败：%1$s</string>
+    <string name="atlas_library_import_capture_corrupt">该新版采集文件已损坏或不完整（%1$s）。已停止导入，没有交给旧备份解析器。</string>
+    <string name="atlas_library_sensitive_note">环境数据可能暴露位置与设备信息。采集文件保存在应用内，只有导出时才会离开本机。</string>
+    <string name="atlas_library_loading">加载中…</string>
+    <string name="atlas_library_retry">重试</string>
+    <string name="atlas_library_distance_m">%1$.1f 米</string>
+    <string name="atlas_library_distance_km">%1$.2f 公里</string>
+</resources>

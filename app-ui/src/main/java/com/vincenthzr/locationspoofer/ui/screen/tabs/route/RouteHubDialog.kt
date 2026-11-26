@@ -8,7 +8,6 @@ import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -26,11 +25,9 @@ import androidx.compose.ui.window.DialogProperties
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
-import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 
 /**
- * 路线与轨迹集中入口：把三类互不相同的数据分开展示，并各自进入原有流程。
- * 规划路线 -> 既有路线库；环境路线 -> 路线页内选择；真实 GPS 记录 -> 既有录制页。
+ * 路线工作区入口：规划路线进入路线库，环境路线在路线页内选择。
  */
 @Composable
 fun RouteHubDialog(
@@ -39,7 +36,6 @@ fun RouteHubDialog(
     environmentRouteInUse: Boolean,
     onOpenSavedRoutes: () -> Unit,
     onOpenEnvironmentRoutes: () -> Unit,
-    onOpenGpsRecording: () -> Unit,
     onDismiss: () -> Unit
 ) {
     Dialog(
@@ -86,12 +82,6 @@ fun RouteHubDialog(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            stringResource(R.string.route_hub_subtitle),
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                        )
                     }
                     IconButton(
                         onClick = onDismiss,
@@ -132,13 +122,6 @@ fun RouteHubDialog(
                         },
                         badge = if (environmentRouteInUse) stringResource(R.string.route_hub_env_active) else null,
                         onClick = onOpenEnvironmentRoutes
-                    )
-                    RouteHubRow(
-                        icon = Icons.Rounded.FiberManualRecord,
-                        tint = AccentOrange,
-                        title = stringResource(R.string.route_hub_gps_title),
-                        subtitle = stringResource(R.string.route_hub_gps_desc),
-                        onClick = onOpenGpsRecording
                     )
                 }
 

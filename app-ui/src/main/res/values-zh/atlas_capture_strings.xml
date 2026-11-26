@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atlas_capture_default_name">现场采集 %1$s</string>
+
+    <!-- 地图内紧凑进度卡 -->
+    <string name="atlas_capture_controls_title">现场采集</string>
+    <string name="atlas_capture_points_label">GPS 点数</string>
+    <string name="atlas_capture_elapsed_label">已用时</string>
+    <string name="atlas_capture_partial_badge">部分采集</string>
+    <string name="atlas_capture_partial_note">部分采集：有来源被排除。</string>
+    <string name="atlas_capture_source_gps">GPS</string>
+    <string name="atlas_capture_source_wifi">Wi-Fi</string>
+    <string name="atlas_capture_source_bluetooth">蓝牙</string>
+    <string name="atlas_capture_source_cell">基站</string>
+    <string name="atlas_capture_source_count">%1$d</string>
+    <string name="atlas_capture_age_seconds">%1$d 秒</string>
+    <string name="atlas_capture_age_minutes">%1$d 分</string>
+
+    <string name="atlas_capture_state_ready">就绪</string>
+    <string name="atlas_capture_state_waiting">等待中</string>
+    <string name="atlas_capture_state_active">采集中</string>
+    <string name="atlas_capture_state_paused">已暂停</string>
+    <string name="atlas_capture_state_limited">受限</string>
+    <string name="atlas_capture_state_throttled">被限频</string>
+    <string name="atlas_capture_state_unavailable">不可用</string>
+    <string name="atlas_capture_state_excluded">已排除</string>
+
+    <string name="atlas_capture_detail_permission">缺少权限</string>
+    <string name="atlas_capture_detail_hardware_off">硬件已关闭</string>
+    <string name="atlas_capture_detail_gps_off">GPS 已关闭</string>
+    <string name="atlas_capture_detail_location_services_off">定位服务已关闭</string>
+    <string name="atlas_capture_detail_no_telephony">无蜂窝通信</string>
+    <string name="atlas_capture_detail_no_sim">无 SIM 卡</string>
+    <string name="atlas_capture_detail_no_bluetooth">蓝牙不可用</string>
+    <string name="atlas_capture_detail_no_data">暂无数据</string>
+    <string name="atlas_capture_detail_rate_limited">系统限频</string>
+    <string name="atlas_capture_detail_stale">缓存数据</string>
+    <string name="atlas_capture_detail_weak_signal">GPS 信号弱</string>
+    <string name="atlas_capture_detail_error">错误</string>
+    <string name="atlas_capture_detail_confirmed_partial">已确认部分采集</string>
+
+    <string name="atlas_capture_action_pause">暂停</string>
+    <string name="atlas_capture_action_resume">继续</string>
+    <string name="atlas_capture_action_finish">结束</string>
+    <string name="atlas_capture_open_settings">打开设置</string>
+
+    <string name="atlas_capture_waiting_title">等待真实 GPS 定位</string>
+    <string name="atlas_capture_waiting_body">只有收到真实、非模拟的定位后才会写入点位。</string>
+    <string name="atlas_capture_paused_title">采集已暂停</string>
+    <string name="atlas_capture_paused_background">应用已进入后台，定位和扫描均已释放。</string>
+    <string name="atlas_capture_paused_manual">已由你暂停，定位和扫描均已释放。</string>
+    <string name="atlas_capture_paused_gps_off">GPS 已关闭，定位和扫描均已释放。</string>
+    <string name="atlas_capture_resume_blocked_runtime">无法继续：模拟正在运行或无法确认已关闭。</string>
+    <string name="atlas_capture_resume_blocked_permission">无法继续：缺少定位权限。</string>
+    <string name="atlas_capture_resume_blocked_gps">无法继续：请重新打开 GPS。</string>
+
+    <!-- 开始前的设置 -->
+    <string name="atlas_capture_setup_title">真实现场采集</string>
+    <string name="atlas_capture_setup_subtitle">仅前台 · 真实设备信号</string>
+    <string name="atlas_capture_name_label">会话名称</string>
+    <string name="atlas_capture_setup_runtime">模拟状态</string>
+    <string name="atlas_capture_setup_sources">信号来源</string>
+    <string name="atlas_capture_setup_body">GPS 必须是真实且非模拟的定位。Wi-Fi、蓝牙和基站只在系统给出观测时记录。不后台运行，也不上传。</string>
+    <string name="atlas_capture_permission_note">开始时才会申请定位、电话状态，以及 Android 12 以上的蓝牙权限。拒绝可选项会让本次会话成为部分采集。</string>
+    <string name="atlas_capture_grant_permissions">授予权限</string>
+    <string name="atlas_capture_start">开始采集</string>
+    <string name="atlas_capture_cancel">取消</string>
+    <string name="atlas_capture_close">关闭</string>
+    <string name="atlas_capture_back">返回</string>
+    <string name="atlas_capture_runtime_ready">未模拟，可以采集。</string>
+    <string name="atlas_capture_runtime_blocked">模拟正在运行，请先停止再采集。</string>
+    <string name="atlas_capture_runtime_checking">正在检查模拟状态…</string>
+    <string name="atlas_capture_runtime_unknown">无法确认模拟状态，暂不能开始。</string>
+    <string name="atlas_capture_start_blocked">只有在确认模拟已关闭后才能开始。</string>
+
+    <string name="atlas_capture_issue_runtime_not_inactive">模拟正在运行，请先停止。</string>
+    <string name="atlas_capture_issue_runtime_checking">仍在检查模拟状态。</string>
+    <string name="atlas_capture_issue_runtime_unknown">无法确认模拟状态。</string>
+    <string name="atlas_capture_issue_permission">需要定位权限。</string>
+    <string name="atlas_capture_issue_gps_off">GPS 已关闭。</string>
+    <string name="atlas_capture_issue_location_services_off">定位服务已关闭。</string>
+    <string name="atlas_capture_issue_name_invalid">名称需为 1–40 个字符，且不能包含换行。</string>
+    <string name="atlas_capture_issue_no_gps">尚未记录到真实 GPS 点。</string>
+    <string name="atlas_capture_issue_no_points">没有可保存的点位。</string>
+    <string name="atlas_capture_issue_save_failed">无法保存本次采集。</string>
+    <string name="atlas_capture_issue_storage_failed">无法写入采集文件。</string>
+
+    <!-- 部分采集确认 -->
+    <string name="atlas_capture_partial_title">部分来源不可用</string>
+    <string name="atlas_capture_partial_body">当前无法采集这些来源：%1$s。</string>
+    <string name="atlas_capture_partial_warning">本次会话会标记为部分采集。GPS 仍必须是真实且非模拟的定位。你可以用其余来源继续。</string>
+    <string name="atlas_capture_partial_confirm">开始部分采集</string>
+
+    <!-- 结束与保存 -->
+    <string name="atlas_capture_finish_title">结束采集？</string>
+    <string name="atlas_capture_finish_body">只有确认后才会写入文件。不会上传任何内容。</string>
+    <string name="atlas_capture_finish_name">会话</string>
+    <string name="atlas_capture_finish_points">真实 GPS 点数</string>
+    <string name="atlas_capture_finish_sources">已包含来源</string>
+    <string name="atlas_capture_finish_no_points">没有记录到真实 GPS 点，因此没有可保存的内容。</string>
+    <string name="atlas_capture_finish_runtime_warning">模拟状态已无法确认为关闭。只能保存已经记录的真实点位。</string>
+    <string name="atlas_capture_save">保存到设备</string>
+    <string name="atlas_capture_keep_recording">继续采集</string>
+    <string name="atlas_capture_discard">丢弃</string>
+    <string name="atlas_capture_discard_capture">丢弃本次采集</string>
+    <string name="atlas_capture_discard_confirm_body">暂存的采集内容将被删除，且无法恢复。</string>
+    <string name="atlas_capture_saving_title">正在保存…</string>
+    <string name="atlas_capture_saving_body">正在校验 JSONL 并发布到应用存储。</string>
+    <string name="atlas_capture_saved_title">采集已保存</string>
+    <string name="atlas_capture_saved_body">JSONL 文件保存在应用私有采集目录，关闭采集后仍会保留。</string>
+    <string name="atlas_capture_saved_file">文件：%1$s</string>
+    <string name="atlas_capture_done">完成</string>
+
+    <!-- 中断 -->
+    <string name="atlas_capture_interrupted_title">采集中断</string>
+    <string name="atlas_capture_interrupted_mock">检测到模拟定位，本次会话没有正式数据。</string>
+    <string name="atlas_capture_interrupted_runtime">模拟正在运行或无法确认，本次会话没有正式数据。</string>
+    <string name="atlas_capture_interrupted_permission">定位权限已丢失，本次会话没有正式数据。</string>
+    <string name="atlas_capture_interrupted_storage">无法写入采集文件，本次会话没有正式数据。</string>
+    <string name="atlas_capture_interrupted_body">临时文件已丢弃。请关闭模拟或 mock 提供方后重新开始。</string>
+    <string name="atlas_capture_understood">知道了</string>
+</resources>

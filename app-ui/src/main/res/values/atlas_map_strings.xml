@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared Atlas map console labels (location + route share the same task dock). -->
+    <string name="atlas_map_wordmark">LOCSTUDIO ATLAS</string>
+    <string name="atlas_map_start_capture">Start capture</string>
+    <string name="atlas_map_start_location">Start virtual location</string>
+    <string name="atlas_map_stop_location">Stop virtual location</string>
+    <string name="atlas_map_start_route">Start route simulation</string>
+    <string name="atlas_map_stop_route">Stop route simulation</string>
+    <string name="atlas_map_route_not_ready">Finish route first</string>
+    <string name="atlas_map_capture_conflict_title">Simulation is running</string>
+    <string name="atlas_map_capture_conflict_message">End the current simulation before starting a real capture. Capture will not start automatically.</string>
+    <string name="atlas_map_end_simulation">End simulation</string>
+    <string name="atlas_map_capture_start_point">Capture start</string>
+    <string name="atlas_map_capture_unavailable">Status unknown; capture unavailable</string>
+    <string name="atlas_map_route_badge">Route &amp; tracks</string>
+    <string name="atlas_map_capture_active">Real capture running</string>
+</resources>

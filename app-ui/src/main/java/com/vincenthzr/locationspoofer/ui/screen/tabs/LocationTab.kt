@@ -17,7 +17,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -40,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,6 +62,8 @@ import com.vincenthzr.locationspoofer.data.model.SearchMode
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
 import com.vincenthzr.locationspoofer.ui.components.LocalEnvironmentDataDialog
 import com.vincenthzr.locationspoofer.ui.screen.*
+import com.vincenthzr.locationspoofer.ui.screen.atlasworkspace.AtlasMapActions
+import com.vincenthzr.locationspoofer.ui.screen.fieldcapture.AtlasCapture
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
@@ -86,6 +88,7 @@ import com.vincenthzr.locationspoofer.viewmodel.setSatelliteCount
 import com.vincenthzr.locationspoofer.viewmodel.setSearchMode
 import com.vincenthzr.locationspoofer.viewmodel.startSpoofing
 import com.vincenthzr.locationspoofer.viewmodel.stopSpoofing
+import com.vincenthzr.locationspoofer.viewmodel.stopRoutePlanning
 import com.vincenthzr.locationspoofer.viewmodel.toggleCollectedLocationFavorite
 import com.vincenthzr.locationspoofer.viewmodel.toggleContinuousScanning
 import com.vincenthzr.locationspoofer.viewmodel.toggleEnableJitter
@@ -106,8 +109,11 @@ fun LocationTab(
     viewModel: MainViewModel,
     uiState: AppState,
     mapController: AppMapController?,
+    capture: AtlasCapture,
     tabBarHeight: Dp = 90.dp,
-    manageDataViewModel: ManageDataViewModel = koinViewModel()
+    manageDataViewModel: ManageDataViewModel = koinViewModel(),
+    expandDrawerSignal: Int = 0,
+    onSearchActiveChange: (Boolean) -> Unit = {}
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -123,7 +129,7 @@ fun LocationTab(
     var searchResultBounds by remember { mutableStateOf(Rect.Zero) }
     var showLocalDataDialog by remember { mutableStateOf(false) }
 
-    var panelState by remember {
+    var panelState by rememberSaveable {
         mutableStateOf(
             if (uiState.isSpoofingActive) LocationPanelState.COLLAPSED else LocationPanelState.DEFAULT
         )
@@ -132,6 +138,23 @@ fun LocationTab(
     LaunchedEffect(uiState.isSpoofingActive) {
         if (uiState.isSpoofingActive) {
             panelState = LocationPanelState.COLLAPSED
+        }
+    }
+
+    // 共享工作区的顶栏状态胶囊可展开本页抽屉；搜索态变化用于收起顶栏。
+    LaunchedEffect(expandDrawerSignal) {
+        if (expandDrawerSignal > 0) {
+            panelState = LocationPanelState.EXPANDED
+        }
+    }
+    LaunchedEffect(isSearching) {
+        onSearchActiveChange(isSearching)
+    }
+
+    // 采集会话开始后不再保留全屏搜索，避免搜索层盖住真实轨迹与采集控制。
+    LaunchedEffect(capture.isEngaged) {
+        if (capture.isEngaged && isSearching) {
+            onIntent(SpoofingIntent.SetSearchActive(false))
         }
     }
 
@@ -233,54 +256,9 @@ fun LocationTab(
                 .onGloballyPositioned { searchBounds = it.boundsInRoot() }
 
             Box(modifier = Modifier.fillMaxSize()) {
-                // A1 地图工作台顶部：品牌 + 运行状态（文字/形状/颜色三重编码）
-                AnimatedVisibility(
-                    visible = !searchActive,
-                    modifier = Modifier.align(Alignment.TopStart)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .statusBarsPadding()
-                            .padding(start = 14.dp, end = 14.dp, top = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                            border = BorderStroke(1.dp, AppColors.line(isDark)),
-                            shadowElevation = 6.dp
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.atlas_brand_eyebrow),
-                                    fontSize = 9.sp,
-                                    letterSpacing = 1.8.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = AppColors.accent(isDark)
-                                )
-                                Text(
-                                    text = stringResource(R.string.atlas_workbench_title),
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                        Spacer(Modifier.weight(1f))
-                        AtlasStatusPill(
-                            status = uiState.spoofRuntimeStatus,
-                            isDark = isDark,
-                            onClick = { panelState = LocationPanelState.EXPANDED }
-                        )
-                    }
-                }
-
                 // 地图悬浮按钮：顶部右侧竖排，不再与底部抽屉高度互相牵制
                 AnimatedVisibility(
-                    visible = !searchActive,
+                    visible = !searchActive && !capture.isEngaged,
                     modifier = Modifier.align(Alignment.TopEnd)
                 ) {
                     Column(
@@ -319,6 +297,7 @@ fun LocationTab(
                     }
                 }
 
+                if (!capture.isEngaged) {
                 AtlasLocationDrawer(
                     modifier = Modifier.align(Alignment.BottomCenter),
                     uiState = uiState,
@@ -370,6 +349,33 @@ fun LocationTab(
                         }
                     }
                 )
+                }
+
+                // 定位主屏的两个任务入口覆盖抽屉原有的单按钮行：左采集、右虚拟定位启停。
+                if (!searchActive && !capture.isEngaged) {
+                    Surface(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(start = 30.dp, end = 30.dp, bottom = tabBarHeight + 18.dp)
+                            .fillMaxWidth()
+                            .height(50.dp)
+                            // 覆盖抽屉旧按钮行时吞掉空隙点击，避免误触底层单按钮
+                            .noRippleClickable { },
+                        color = MaterialTheme.colorScheme.surface
+                    ) {
+                        AtlasMapActions(
+                            uiState = uiState,
+                            isRoute = false,
+                            capture = capture,
+                            onStartLocationSpoofing = {
+                                onIntent(SpoofingIntent.SetStartSpoofingDialogVisible(true))
+                            },
+                            onStopSpoofing = { viewModel.stopSpoofing() },
+                            onStartRouteSimulation = {},
+                            onStopRoute = { viewModel.stopRoutePlanning() }
+                        )
+                    }
+                }
 
                 if (searchActive && spoofingUiState.showSearchResults) {
                     Box(

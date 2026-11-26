@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="atlas_capture_default_name">التقاط ميداني %1$s</string>
+
+    <!-- بطاقة التقدم المدمجة داخل الخريطة -->
+    <string name="atlas_capture_controls_title">التقاط ميداني</string>
+    <string name="atlas_capture_points_label">نقاط GPS</string>
+    <string name="atlas_capture_elapsed_label">الوقت المنقضي</string>
+    <string name="atlas_capture_partial_badge">جزئي</string>
+    <string name="atlas_capture_partial_note">جزئي: بعض المصادر مستبعدة.</string>
+    <string name="atlas_capture_source_gps">GPS</string>
+    <string name="atlas_capture_source_wifi">Wi-Fi</string>
+    <string name="atlas_capture_source_bluetooth">بلوتوث</string>
+    <string name="atlas_capture_source_cell">الشبكة الخلوية</string>
+    <string name="atlas_capture_source_count">%1$d</string>
+    <string name="atlas_capture_age_seconds">%1$d ث</string>
+    <string name="atlas_capture_age_minutes">%1$d د</string>
+
+    <string name="atlas_capture_state_ready">جاهز</string>
+    <string name="atlas_capture_state_waiting">بانتظار</string>
+    <string name="atlas_capture_state_active">يسجّل</string>
+    <string name="atlas_capture_state_paused">متوقف مؤقتًا</string>
+    <string name="atlas_capture_state_limited">محدود</string>
+    <string name="atlas_capture_state_throttled">مقيّد المعدل</string>
+    <string name="atlas_capture_state_unavailable">غير متاح</string>
+    <string name="atlas_capture_state_excluded">مستبعد</string>
+
+    <string name="atlas_capture_detail_permission">الإذن مفقود</string>
+    <string name="atlas_capture_detail_hardware_off">الأجهزة مغلقة</string>
+    <string name="atlas_capture_detail_gps_off">GPS متوقف</string>
+    <string name="atlas_capture_detail_location_services_off">خدمات الموقع متوقفة</string>
+    <string name="atlas_capture_detail_no_telephony">لا اتصال خلوي</string>
+    <string name="atlas_capture_detail_no_sim">لا شريحة SIM</string>
+    <string name="atlas_capture_detail_no_bluetooth">البلوتوث غير متاح</string>
+    <string name="atlas_capture_detail_no_data">لا بيانات بعد</string>
+    <string name="atlas_capture_detail_rate_limited">حد النظام</string>
+    <string name="atlas_capture_detail_stale">بيانات مخزّنة</string>
+    <string name="atlas_capture_detail_weak_signal">إشارة GPS ضعيفة</string>
+    <string name="atlas_capture_detail_error">خطأ</string>
+    <string name="atlas_capture_detail_confirmed_partial">جزئي مؤكّد</string>
+
+    <string name="atlas_capture_action_pause">إيقاف مؤقت</string>
+    <string name="atlas_capture_action_resume">متابعة</string>
+    <string name="atlas_capture_action_finish">إنهاء</string>
+    <string name="atlas_capture_open_settings">فتح الإعدادات</string>
+
+    <string name="atlas_capture_waiting_title">بانتظار تحديد GPS حقيقي</string>
+    <string name="atlas_capture_waiting_body">لا تُكتب النقاط إلا بعد وصول موقع حقيقي غير محاكى.</string>
+    <string name="atlas_capture_paused_title">تم إيقاف الالتقاط مؤقتًا</string>
+    <string name="atlas_capture_paused_background">انتقل التطبيق إلى الخلفية. تم تحرير الموقع والمسح.</string>
+    <string name="atlas_capture_paused_manual">أوقفته يدويًا. تم تحرير الموقع والمسح.</string>
+    <string name="atlas_capture_paused_gps_off">تم إيقاف GPS. تم تحرير الموقع والمسح.</string>
+    <string name="atlas_capture_resume_blocked_runtime">تعذّرت المتابعة: المحاكاة نشطة أو لم يتم تأكيد إيقافها.</string>
+    <string name="atlas_capture_resume_blocked_permission">تعذّرت المتابعة: إذن الموقع مفقود.</string>
+    <string name="atlas_capture_resume_blocked_gps">تعذّرت المتابعة: أعد تشغيل GPS.</string>
+
+    <!-- الإعداد قبل البدء -->
+    <string name="atlas_capture_setup_title">التقاط ميداني حقيقي</string>
+    <string name="atlas_capture_setup_subtitle">في المقدمة فقط · إشارات الجهاز الحقيقية</string>
+    <string name="atlas_capture_name_label">اسم الجلسة</string>
+    <string name="atlas_capture_setup_runtime">حالة المحاكاة</string>
+    <string name="atlas_capture_setup_sources">مصادر الإشارة</string>
+    <string name="atlas_capture_setup_body">يجب أن يكون GPS تحديدًا حقيقيًا غير محاكى. تُسجَّل Wi-Fi والبلوتوث والشبكة الخلوية فقط عندما يبلّغ النظام عن مشاهدات. لا يعمل أي شيء في الخلفية ولا يُرفع أي شيء.</string>
+    <string name="atlas_capture_permission_note">تُطلب أذونات الموقع وحالة الهاتف، وأذونات البلوتوث على Android 12+، عند البدء. رفض الأذونات الاختيارية يجعل الجلسة جزئية.</string>
+    <string name="atlas_capture_grant_permissions">منح الأذونات</string>
+    <string name="atlas_capture_start">بدء الالتقاط</string>
+    <string name="atlas_capture_cancel">إلغاء</string>
+    <string name="atlas_capture_close">إغلاق</string>
+    <string name="atlas_capture_back">رجوع</string>
+    <string name="atlas_capture_runtime_ready">لا محاكاة. الالتقاط مسموح.</string>
+    <string name="atlas_capture_runtime_blocked">المحاكاة نشطة. أوقفها قبل الالتقاط.</string>
+    <string name="atlas_capture_runtime_checking">جارٍ التحقق من حالة المحاكاة…</string>
+    <string name="atlas_capture_runtime_unknown">تعذّر تأكيد حالة المحاكاة. البدء محظور.</string>
+    <string name="atlas_capture_start_blocked">يتاح البدء فقط بعد تأكيد التطبيق أن المحاكاة متوقفة.</string>
+
+    <string name="atlas_capture_issue_runtime_not_inactive">المحاكاة نشطة. أوقفها قبل الالتقاط.</string>
+    <string name="atlas_capture_issue_runtime_checking">لا يزال التحقق من حالة المحاكاة جاريًا.</string>
+    <string name="atlas_capture_issue_runtime_unknown">تعذّر تأكيد حالة المحاكاة.</string>
+    <string name="atlas_capture_issue_permission">إذن الموقع مطلوب.</string>
+    <string name="atlas_capture_issue_gps_off">GPS متوقف.</string>
+    <string name="atlas_capture_issue_location_services_off">خدمات الموقع متوقفة.</string>
+    <string name="atlas_capture_issue_name_invalid">استخدم 1–40 حرفًا دون فواصل أسطر.</string>
+    <string name="atlas_capture_issue_no_gps">لم تُسجَّل أي نقطة GPS حقيقية بعد.</string>
+    <string name="atlas_capture_issue_no_points">لا توجد نقاط للحفظ.</string>
+    <string name="atlas_capture_issue_save_failed">تعذّر حفظ الالتقاط.</string>
+    <string name="atlas_capture_issue_storage_failed">تعذّرت كتابة ملف الالتقاط.</string>
+
+    <!-- تأكيد الالتقاط الجزئي -->
+    <string name="atlas_capture_partial_title">بعض المصادر غير متاحة</string>
+    <string name="atlas_capture_partial_body">لا يمكن التقاط هذه المصادر الآن: %1$s.</string>
+    <string name="atlas_capture_partial_warning">ستُعلَّم الجلسة كجزئية. يجب أن يظل GPS تحديدًا حقيقيًا غير محاكى. يمكنك المتابعة بالمصادر المتبقية.</string>
+    <string name="atlas_capture_partial_confirm">بدء التقاط جزئي</string>
+
+    <!-- الإنهاء والحفظ -->
+    <string name="atlas_capture_finish_title">إنهاء الالتقاط؟</string>
+    <string name="atlas_capture_finish_body">لا يُكتب الملف إلا بعد تأكيدك. لا يُرفع أي شيء.</string>
+    <string name="atlas_capture_finish_name">الجلسة</string>
+    <string name="atlas_capture_finish_points">نقاط GPS الحقيقية</string>
+    <string name="atlas_capture_finish_sources">المصادر المضمّنة</string>
+    <string name="atlas_capture_finish_no_points">لم تُسجَّل أي نقطة GPS حقيقية، لذا لا يوجد ما يُحفظ.</string>
+    <string name="atlas_capture_finish_runtime_warning">لم تعد المحاكاة مؤكدة الإيقاف. يمكن حفظ النقاط الحقيقية المسجلة فقط.</string>
+    <string name="atlas_capture_save">حفظ على الجهاز</string>
+    <string name="atlas_capture_keep_recording">متابعة التسجيل</string>
+    <string name="atlas_capture_discard">تجاهل</string>
+    <string name="atlas_capture_discard_capture">تجاهل الالتقاط</string>
+    <string name="atlas_capture_discard_confirm_body">سيُحذف الالتقاط المؤقت. لا يمكن التراجع عن ذلك.</string>
+    <string name="atlas_capture_saving_title">جارٍ حفظ الالتقاط…</string>
+    <string name="atlas_capture_saving_body">جارٍ التحقق من JSONL ونشره إلى تخزين التطبيق.</string>
+    <string name="atlas_capture_saved_title">تم حفظ الالتقاط</string>
+    <string name="atlas_capture_saved_body">يُخزَّن ملف JSONL في مجلد الالتقاط الخاص بالتطبيق ويبقى بعد إغلاق الالتقاط.</string>
+    <string name="atlas_capture_saved_file">الملف: %1$s</string>
+    <string name="atlas_capture_done">تم</string>
+
+    <!-- المقاطعة -->
+    <string name="atlas_capture_interrupted_title">توقف الالتقاط</string>
+    <string name="atlas_capture_interrupted_mock">تم الإبلاغ عن موقع محاكى. لا توجد بيانات رسمية لهذه الجلسة.</string>
+    <string name="atlas_capture_interrupted_runtime">المحاكاة نشطة أو غير مؤكدة. لا توجد بيانات رسمية لهذه الجلسة.</string>
+    <string name="atlas_capture_interrupted_permission">فُقد إذن الموقع. لا توجد بيانات رسمية لهذه الجلسة.</string>
+    <string name="atlas_capture_interrupted_storage">تعذّرت كتابة ملف الالتقاط. لا توجد بيانات رسمية لهذه الجلسة.</string>
+    <string name="atlas_capture_interrupted_body">تم تجاهل الملف المؤقت. أوقف المحاكاة أو موفري المواقع الوهمية ثم ابدأ من جديد.</string>
+    <string name="atlas_capture_understood">فهمت</string>
+</resources>

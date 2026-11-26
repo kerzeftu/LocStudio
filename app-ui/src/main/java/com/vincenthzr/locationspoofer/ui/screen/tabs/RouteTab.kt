@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,22 +46,20 @@ import androidx.compose.ui.unit.sp
 import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.*
 import com.vincenthzr.locationspoofer.ui.components.AppMapController
-import com.vincenthzr.locationspoofer.ui.components.AppMapMarker
 import com.vincenthzr.locationspoofer.ui.components.MapTypeDialog
-import com.vincenthzr.locationspoofer.ui.components.MarkerType
 import com.vincenthzr.locationspoofer.ui.screen.AppPoiItem
 import com.vincenthzr.locationspoofer.ui.screen.HomeSearchBar
+import com.vincenthzr.locationspoofer.ui.screen.atlasworkspace.AtlasRouteTaskPanel
+import com.vincenthzr.locationspoofer.ui.screen.fieldcapture.AtlasCapture
 import com.vincenthzr.locationspoofer.ui.screen.performPoiSearch
 import com.vincenthzr.locationspoofer.ui.screen.tabs.route.*
 import com.vincenthzr.locationspoofer.ui.theme.AccentBlue
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
 import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
-import com.vincenthzr.locationspoofer.ui.components.MapCoverageHelper
 import com.vincenthzr.locationspoofer.viewmodel.prepareRouteSimulationOptions
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.setAltitude
 import com.vincenthzr.locationspoofer.viewmodel.setAltitudeVariation
-import com.vincenthzr.locationspoofer.viewmodel.ManageDataViewModel
 import com.vincenthzr.locationspoofer.viewmodel.addRoutePoint
 import com.vincenthzr.locationspoofer.viewmodel.fetchCurrentLocation
 import com.vincenthzr.locationspoofer.viewmodel.finishSelectingPoints
@@ -82,13 +81,13 @@ import com.vincenthzr.locationspoofer.viewmodel.setStopAtDestination
 import com.vincenthzr.locationspoofer.viewmodel.setUseRealRoute
 import com.vincenthzr.locationspoofer.viewmodel.startRoutePlanning
 import com.vincenthzr.locationspoofer.viewmodel.stopRoutePlanning
+import com.vincenthzr.locationspoofer.viewmodel.stopSpoofing
 import com.vincenthzr.locationspoofer.viewmodel.toggleEnableJitter
 import com.vincenthzr.locationspoofer.viewmodel.toggleMockBluetooth
 import com.vincenthzr.locationspoofer.viewmodel.toggleMockCell
 import com.vincenthzr.locationspoofer.viewmodel.toggleMockWifi
 import com.vincenthzr.locationspoofer.viewmodel.undoLastRoutePoint
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @SuppressLint("LocalContextGetResourceValueCall")
@@ -97,12 +96,11 @@ fun RouteTab(
     viewModel: MainViewModel,
     uiState: AppState,
     mapController: AppMapController?,
+    capture: AtlasCapture,
     isActive: Boolean = true,
     bottomBarHeight: Dp = 90.dp,
-    manageDataViewModel: ManageDataViewModel = koinViewModel(),
-    onOpenGpsRecording: () -> Unit = {}
+    onSearchActiveChange: (Boolean) -> Unit = {}
 ) {
-    val collectionRoutes by viewModel.collectionRoutes.collectAsState()
     val context = LocalContext.current
     var showMapTypeDialog by remember { mutableStateOf(false) }
     var showConfigDialog by remember { mutableStateOf(false) }
@@ -111,7 +109,8 @@ fun RouteTab(
     var showRouteHubDialog by remember { mutableStateOf(false) }
     var showEnvironmentRoutesDialog by remember { mutableStateOf(false) }
     val isDomestic = viewModel.isDomesticEnvironment()
-    var searchQuery by remember { mutableStateOf("") }
+    // 搜索关键词可跨模式切换保留；搜索展开/结果仍是本页瞬时状态。
+    var searchQuery by rememberSaveable { mutableStateOf("") }
     var searchResults by remember { mutableStateOf<List<AppPoiItem>>(emptyList()) }
     var showSearchResults by remember { mutableStateOf(false) }
     var isSearchActive by remember { mutableStateOf(false) }
@@ -127,6 +126,8 @@ fun RouteTab(
     val isRunning = stage == RoutePlanStage.RUNNING
     val isManual = uiState.routeRunMode == RouteRunMode.MANUAL
     val routePoints = uiState.routePoints
+    // 图层由共享工作区绘制，但路线中心/环境路线弹窗仍需列表本身
+    val collectionRoutes by viewModel.collectionRoutes.collectAsState()
 
     val submitSearch: () -> Unit = {
         focusManager.clearFocus()
@@ -162,6 +163,19 @@ fun RouteTab(
             keyboardController?.show()
         }
     }
+    LaunchedEffect(isSearchActive) {
+        onSearchActiveChange(isSearchActive)
+    }
+
+    // 采集会话开始后收起路线搜索，让同一张地图完整显示真实轨迹。
+    LaunchedEffect(capture.isEngaged) {
+        if (capture.isEngaged && isSearchActive) {
+            isSearchActive = false
+            showSearchResults = false
+            focusManager.clearFocus()
+            keyboardController?.hide()
+        }
+    }
 
     BackHandler(enabled = isSearchActive || showSearchResults) {
         isSearchActive = false
@@ -178,88 +192,29 @@ fun RouteTab(
         mapController?.setMapType(uiState.mapType)
     }
 
-    val manageDataList = manageDataViewModel.uiState.collectAsState().value.dataList
-    var liveMarker by remember { mutableStateOf<AppMapMarker?>(null) }
-    LaunchedEffect(routePoints, mapController, manageDataList, isActive, collectionRoutes, uiState.selectedCollectionRouteId) {
-        if (!isActive) return@LaunchedEffect
-        val map = mapController ?: return@LaunchedEffect
-        map.clear()
-        collectionRoutes.firstOrNull { it.route.id == uiState.selectedCollectionRouteId }?.let {
-            com.vincenthzr.locationspoofer.ui.components.CollectionRouteMapHelper.draw(map, it.route)
-        }
-        liveMarker = null
-        val locations = manageDataList.map { it.location }
-        MapCoverageHelper.drawCoverage(map, locations)
-
-        if (routePoints.size >= 2) {
-            map.addPolyline(
-                routePoints.map { Pair(it.lat, it.lng) },
-                android.graphics.Color.parseColor("#FF388BFD"),
-                8f
-            )
-        }
-        routePoints.forEachIndexed { idx, p ->
-            val type = when {
-                idx == 0 -> MarkerType.GREEN
-                idx == routePoints.lastIndex && routePoints.size > 1 -> MarkerType.RED
-                else -> MarkerType.DEFAULT
-            }
-            if (uiState.useRealRoute && uiState.routePlanStage == RoutePlanStage.RUNNING && type == MarkerType.DEFAULT) {
-                return@forEachIndexed
-            }
-            val startBadge = context.getString(R.string.route_start_badge)
-            val endBadge = context.getString(R.string.route_end_badge)
-            val label = when (type) {
-                MarkerType.GREEN -> startBadge
-                MarkerType.RED -> endBadge
-                else -> "${idx + 1}"
-            }
-            map.addMarker(
-                p.lat,
-                p.lng,
-                if (type == MarkerType.RED && uiState.useRealRoute && uiState.routePlanStage == RoutePlanStage.RUNNING) endBadge else label,
-                type
-            )
-        }
-
-        if (uiState.isSpoofingActive) {
-            val currentLat = uiState.latitudeInput.toDoubleOrNull()
-            val currentLng = uiState.longitudeInput.toDoubleOrNull()
-            if (currentLat != null && currentLng != null) {
-                liveMarker = map.addMarker(
-                    currentLat, currentLng,
-                    context.getString(R.string.current_location),
-                    MarkerType.ORANGE
-                )
-            }
-        }
-    }
-
-    val lat = uiState.latitudeInput.toDoubleOrNull()
-    val lng = uiState.longitudeInput.toDoubleOrNull()
-    LaunchedEffect(lat, lng, uiState.isSpoofingActive, uiState.routePlanStage) {
-        if (uiState.isSpoofingActive && lat != null && lng != null) {
-            if (uiState.routePlanStage != RoutePlanStage.RUNNING) {
-                mapController?.animateCamera(lat, lng)
-            }
-            if (liveMarker != null) {
-                liveMarker?.setPosition(lat, lng)
-            } else {
-                liveMarker = mapController?.addMarker(
-                    lat, lng,
-                    context.getString(R.string.current_location),
-                    MarkerType.ORANGE
-                )
-            }
+    // 运行中的相机跟随仍由本页处理；地图图层统一交给共享工作区
+    // （AtlasMapWorkspace），避免同一控制器被两处 clear/重画互相覆盖。
+    LaunchedEffect(
+        uiState.latitudeInput,
+        uiState.longitudeInput,
+        uiState.isSpoofingActive,
+        uiState.routePlanStage,
+        capture.isEngaged
+    ) {
+        if (capture.isEngaged) return@LaunchedEffect
+        val lat = uiState.latitudeInput.toDoubleOrNull() ?: return@LaunchedEffect
+        val lng = uiState.longitudeInput.toDoubleOrNull() ?: return@LaunchedEffect
+        if (uiState.isSpoofingActive && uiState.routePlanStage != RoutePlanStage.RUNNING) {
+            mapController?.animateCamera(lat, lng)
         }
     }
 
     LaunchedEffect(uiState.routePlanStage, routePoints, isActive, mapController, uiState.selectedCollectionRouteId) {
-        if (!isActive) return@LaunchedEffect
+        if (!isActive || capture.isEngaged) return@LaunchedEffect
         if ((uiState.routePlanStage == RoutePlanStage.RUNNING ||
                 (uiState.routePlanStage == RoutePlanStage.READY && uiState.selectedCollectionRouteId != null)) && routePoints.size >= 2) {
             val padLeft = with(density) { 36.dp.roundToPx() }
-            val padTop = with(density) { 80.dp.roundToPx() }
+            val padTop = with(density) { 104.dp.roundToPx() }
             val padRight = with(density) { 36.dp.roundToPx() }
             val effectiveBottomDp =
                 if (bottomActionHeightDp > 0.dp) bottomActionHeightDp + bottomBarHeight + 24.dp else bottomBarHeight + 160.dp
@@ -326,7 +281,7 @@ fun RouteTab(
                 }
 
                 // 中心瞄准十字准心（选点阶段显示，搜索激活时隐藏）
-                if ((stage == RoutePlanStage.SELECTING || stage == RoutePlanStage.IDLE) && !searchActive) {
+                if ((stage == RoutePlanStage.SELECTING || stage == RoutePlanStage.IDLE) && !searchActive && !capture.isEngaged) {
                     Icon(
                         Icons.Rounded.AddLocationAlt,
                         contentDescription = null,
@@ -338,7 +293,7 @@ fun RouteTab(
                     )
                 }
 
-                if (isRunning && isManual) {
+                if (isRunning && isManual && !capture.isEngaged) {
                     Icon(
                         Icons.Rounded.PersonPin,
                         contentDescription = null,
@@ -351,12 +306,12 @@ fun RouteTab(
                 }
 
                 // 顶部操作卡片：包含路径点统计与撤销操作（搜索激活时隐藏，避免与顶部搜索栏发生遮挡）
-                if (routePoints.isNotEmpty() && (stage == RoutePlanStage.IDLE || stage == RoutePlanStage.SELECTING) && !searchActive) {
+                if (routePoints.isNotEmpty() && (stage == RoutePlanStage.IDLE || stage == RoutePlanStage.SELECTING) && !searchActive && !capture.isEngaged) {
                     Surface(
                         modifier = Modifier
                             .align(Alignment.TopCenter)
                             .statusBarsPadding()
-                            .padding(top = 12.dp)
+                            .padding(top = 100.dp)
                             .animateContentSize(),
                         shape = RoundedCornerShape(20.dp),
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
@@ -424,7 +379,7 @@ fun RouteTab(
                 }
 
                 // A4：路线与轨迹集中入口（已保存路线 / 环境路线 / 真实 GPS 记录）
-                if (!searchActive) {
+                if (!searchActive && !capture.isEngaged) {
                     Surface(
                         modifier = Modifier
                             .align(Alignment.TopStart)
@@ -472,79 +427,89 @@ fun RouteTab(
                         .align(Alignment.BottomEnd)
                         .padding(end = 16.dp, bottom = animatedBottomPadding)
                 ) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        RouteControlButton(
-                            icon = Icons.Rounded.Layers,
-                            onClick = { showMapTypeDialog = true }
-                        )
-                        RouteControlButton(
-                            icon = Icons.Rounded.MyLocation,
-                            onClick = {
-                                viewModel.fetchCurrentLocation(context) { lat, lng ->
-                                    mapController?.animateCamera(lat, lng, 16f)
+                    if (!capture.isEngaged) {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            RouteControlButton(
+                                icon = Icons.Rounded.Layers,
+                                onClick = { showMapTypeDialog = true }
+                            )
+                            RouteControlButton(
+                                icon = Icons.Rounded.MyLocation,
+                                onClick = {
+                                    viewModel.fetchCurrentLocation(context) { lat, lng ->
+                                        mapController?.animateCamera(lat, lng, 16f)
+                                    }
                                 }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
 
-                // 底部多状态操作面板
-                RouteBottomPanel(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = bottomBarHeight + 6.dp, start = 14.dp, end = 14.dp)
-                        .onGloballyPositioned { coordinates ->
-                            bottomActionHeightPx = coordinates.size.height
-                        },
-                    stage = stage,
-                    routePoints = routePoints,
-                    uiState = uiState,
-                    onConfirmPoint = {
-                        val tLat = mapController?.cameraTargetLat
-                        val tLng = mapController?.cameraTargetLng
-                        if (tLat != null && tLng != null) {
-                            viewModel.addRoutePoint(tLat, tLng)
-                        } else {
-                            val fallbackLat = uiState.latitudeInput.toDoubleOrNull()
-                            val fallbackLng = uiState.longitudeInput.toDoubleOrNull()
-                            if (fallbackLat != null && fallbackLng != null) {
-                                viewModel.addRoutePoint(fallbackLat, fallbackLng)
-                            }
-                        }
-                    },
-                    onFinishSelecting = {
-                        viewModel.finishSelectingPoints()
-                    },
-                    onRestartSelecting = {
-                        viewModel.restartSelectingPoints()
-                    },
-                    onSaveRoute = { showSaveRouteDialog = true },
-                    onStartPlanning = { viewModel.prepareRouteSimulationOptions { showConfigDialog = true } },
-                    onStopRoute = {
-                        viewModel.stopRoutePlanning()
-                    },
-                    searchBar = if (stage == RoutePlanStage.IDLE || stage == RoutePlanStage.SELECTING) {
-                        { barModifier ->
-                            if (!searchActive) {
-                                HomeSearchBar(
-                                    query = searchQuery,
-                                    searchMode = uiState.searchMode,
-                                    onSearchModeChange = viewModel::setSearchMode,
-                                    onQueryChange = { searchQuery = it },
-                                    onSearch = submitSearch,
-                                    onFocus = { isSearchActive = true },
-                                    modifier = searchModifier.then(barModifier),
-                                    focusRequester = searchFocusRequester
-                                )
+                // 底部任务面板：选点/重选/运行信息 + 采集/启停两个入口。
+                if (!capture.isEngaged) {
+                    AtlasRouteTaskPanel(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(bottom = bottomBarHeight + 6.dp, start = 14.dp, end = 14.dp)
+                            .onGloballyPositioned { coordinates ->
+                                bottomActionHeightPx = coordinates.size.height
+                            },
+                        stage = stage,
+                        routePoints = routePoints,
+                        uiState = uiState,
+                        capture = capture,
+                        onConfirmPoint = {
+                            val tLat = mapController?.cameraTargetLat
+                            val tLng = mapController?.cameraTargetLng
+                            if (tLat != null && tLng != null) {
+                                viewModel.addRoutePoint(tLat, tLng)
                             } else {
-                                Spacer(modifier = barModifier.height(52.dp))
+                                val fallbackLat = uiState.latitudeInput.toDoubleOrNull()
+                                val fallbackLng = uiState.longitudeInput.toDoubleOrNull()
+                                if (fallbackLat != null && fallbackLng != null) {
+                                    viewModel.addRoutePoint(fallbackLat, fallbackLng)
+                                }
                             }
-                        }
-                    } else null
-                )
+                        },
+                        onFinishSelecting = {
+                            viewModel.finishSelectingPoints()
+                        },
+                        onRestartSelecting = {
+                            viewModel.restartSelectingPoints()
+                        },
+                        onSaveRoute = { showSaveRouteDialog = true },
+                        onStartPlanning = {
+                            viewModel.prepareRouteSimulationOptions { showConfigDialog = true }
+                        },
+                        onStopRoute = {
+                            viewModel.stopRoutePlanning()
+                        },
+                        onStopSpoofing = {
+                            viewModel.stopSpoofing()
+                        },
+                        searchBar = if (stage == RoutePlanStage.IDLE || stage == RoutePlanStage.SELECTING) {
+                            { barModifier ->
+                                if (!searchActive) {
+                                    HomeSearchBar(
+                                        query = searchQuery,
+                                        searchMode = uiState.searchMode,
+                                        onSearchModeChange = viewModel::setSearchMode,
+                                        onQueryChange = { searchQuery = it },
+                                        onSearch = submitSearch,
+                                        onFocus = { isSearchActive = true },
+                                        modifier = searchModifier.then(barModifier),
+                                        focusRequester = searchFocusRequester
+                                    )
+                                } else {
+                                    Spacer(modifier = barModifier.height(52.dp))
+                                }
+                            }
+                        } else null
+                    )
+                }
 
                 // 搜索激活时：顶部搜索栏与联想结果卡片
                 if (searchActive) {
@@ -760,10 +725,6 @@ fun RouteTab(
             onOpenEnvironmentRoutes = {
                 showRouteHubDialog = false
                 showEnvironmentRoutesDialog = true
-            },
-            onOpenGpsRecording = {
-                showRouteHubDialog = false
-                onOpenGpsRecording()
             },
             onDismiss = { showRouteHubDialog = false }
         )
