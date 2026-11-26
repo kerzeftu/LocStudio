@@ -10,6 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.FolderShared
+import androidx.compose.material.icons.rounded.Radar
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,10 +33,10 @@ import com.vincenthzr.locationspoofer.ui.R
 import com.vincenthzr.locationspoofer.data.model.AppState
 import com.vincenthzr.locationspoofer.ui.screen.AppCoordinateConfigCard
 import com.vincenthzr.locationspoofer.ui.screen.AtlasTabHeader
-import com.vincenthzr.locationspoofer.ui.screen.FooterLinks
 import com.vincenthzr.locationspoofer.ui.screen.ImportExportDataCard
 import com.vincenthzr.locationspoofer.ui.screen.ManageDataCard
 import com.vincenthzr.locationspoofer.ui.screen.ScannerMapCard
+import com.vincenthzr.locationspoofer.ui.screen.SectionHeader
 import com.vincenthzr.locationspoofer.ui.screen.SystemHookAppsConfigCard
 import com.vincenthzr.locationspoofer.ui.components.ImportExportSelectionDialog
 import com.vincenthzr.locationspoofer.data.model.ImportExportCounts
@@ -158,7 +161,17 @@ fun FeaturesTab(
                 contentPadding = PaddingValues(bottom = tabBarHeight + 24.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                // 1. 采集本地数据
+                // A5 工具分层：环境扫描 → 跨类型数据管理 → 应用级高级配置。
+                // 只保留原工具入口，不复制定位、路线与真实 GPS 的主操作。
+
+                // 一、环境扫描
+                item {
+                    SectionHeader(
+                        icon = Icons.Rounded.Radar,
+                        title = stringResource(R.string.workspace_tools_section_scan),
+                        isDark = isDark
+                    )
+                }
                 item {
                     ScannerMapCard(
                         uiState = uiState,
@@ -167,34 +180,20 @@ fun FeaturesTab(
                     )
                 }
 
-                // 2. 管理本地数据
+                // 二、跨类型数据：统一管理、备份与恢复
+                item {
+                    SectionHeader(
+                        icon = Icons.Rounded.FolderShared,
+                        title = stringResource(R.string.workspace_tools_section_data),
+                        isDark = isDark
+                    )
+                }
                 item {
                     ManageDataCard(
                         isDark = isDark,
                         onClick = onNavigateToManageData
                     )
                 }
-
-                // 3. 配置应用坐标系
-                item {
-                    AppCoordinateConfigCard(
-                        isDark = isDark,
-                        onClick = onNavigateToCoordinate
-                    )
-                }
-
-                // 4. 系统级模拟（全局 / 指定应用），仅全局方案
-                if (BuildConfig.GLOBAL_SCHEME) {
-                    item {
-                        SystemHookAppsConfigCard(
-                            uiState = uiState,
-                            isDark = isDark,
-                            onClick = onNavigateToSystemHookApps
-                        )
-                    }
-                }
-
-                // 5. 导入与导出数据
                 item {
                     ImportExportDataCard(
                         isDark = isDark,
@@ -210,6 +209,32 @@ fun FeaturesTab(
                             viewModel.collectExportCounts { counts -> exportCounts = counts }
                         }
                     )
+                }
+
+                // 三、应用级高级配置（保留原入口与全局方案版本门控）
+                item {
+                    SectionHeader(
+                        icon = Icons.Rounded.Settings,
+                        title = stringResource(R.string.workspace_tools_section_advanced),
+                        isDark = isDark
+                    )
+                }
+                item {
+                    AppCoordinateConfigCard(
+                        isDark = isDark,
+                        onClick = onNavigateToCoordinate
+                    )
+                }
+
+                // 系统级模拟（全局 / 指定应用），仅全局方案
+                if (BuildConfig.GLOBAL_SCHEME) {
+                    item {
+                        SystemHookAppsConfigCard(
+                            uiState = uiState,
+                            isDark = isDark,
+                            onClick = onNavigateToSystemHookApps
+                        )
+                    }
                 }
             }
         }

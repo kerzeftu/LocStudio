@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A4 路线工作台：路线与轨迹集中入口、环境路线承接 -->
+    <string name="route_hub_entry">路线与轨迹</string>
+    <string name="route_hub_title">路线与轨迹</string>
+    <string name="route_hub_subtitle">规划路线、环境路线与真实 GPS 记录分开管理</string>
+
+    <string name="route_hub_saved_title">已保存路线</string>
+    <string name="route_hub_saved_count">规划并保存 · 共 %1$d 条</string>
+    <string name="route_hub_saved_empty">暂无保存路线</string>
+
+    <string name="route_hub_env_title">环境路线</string>
+    <string name="route_hub_env_count">本地采集 · 共 %1$d 条</string>
+    <string name="route_hub_env_empty">暂无环境路线</string>
+    <string name="route_hub_env_active">使用中</string>
+
+    <string name="route_hub_gps_title">真实 GPS 记录</string>
+    <string name="route_hub_gps_desc">真实设备轨迹 · 不作为模拟路线</string>
+
+    <string name="route_env_title">环境路线</string>
+    <string name="route_env_count">共 %1$d 条 · 选择一条作为当前路线</string>
+    <string name="route_env_empty">暂无环境路线</string>
+    <string name="route_env_empty_hint">在本地数据采集中绘制并采集路线后，会显示在这里。</string>
+    <string name="route_env_manage_note">环境路线的重命名与删除请在「本地数据管理」中完成。</string>
+    <string name="route_env_in_use">已选用</string>
+    <string name="route_env_selected_toast">已选用环境路线「%1$s」</string>
+</resources>

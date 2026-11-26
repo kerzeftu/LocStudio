@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A5 工具/设置四区组织新增的分组与行文案；T05 独占，避免与其他任务在 strings.xml 冲突。 -->
+<resources>
+    <string name="workspace_tools_section_scan">Environment scanning</string>
+    <string name="workspace_tools_section_data">Data management</string>
+    <string name="workspace_tools_section_advanced">Advanced tools</string>
+
+    <string name="workspace_settings_section_preferences">Preferences</string>
+    <string name="workspace_settings_section_diagnostics">Diagnostics &amp; advanced</string>
+    <string name="workspace_settings_section_about">About &amp; updates</string>
+
+    <string name="workspace_github_repo">GitHub repository</string>
+    <string name="workspace_opens_in_browser">Opens in browser</string>
+</resources>

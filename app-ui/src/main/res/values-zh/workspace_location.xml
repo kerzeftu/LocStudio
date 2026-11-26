@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<resources>
+    <string name="workspace_location_collect_title">采集当前环境点</string>
+    <string name="workspace_location_collect_desc">在真实位置扫描 Wi-Fi、基站与蓝牙，保存为一个采集点。</string>
+    <string name="workspace_location_collect_spoofing_hint">停止模拟后才能采集环境数据。</string>
+    <string name="workspace_location_collect_progress">Wi-Fi %1$d · 基站 %2$d · 蓝牙 %3$d</string>
+    <string name="workspace_location_collected_points_title">已采集环境点</string>
+    <string name="workspace_location_collected_points_count">%1$d 个采集点</string>
+    <string name="workspace_location_collected_points_empty">暂无已采集环境点</string>
+    <string name="workspace_location_collected_points_hint">可在定位页使用「采集当前环境点」，或直接导入环境数据文件。</string>
+</resources>

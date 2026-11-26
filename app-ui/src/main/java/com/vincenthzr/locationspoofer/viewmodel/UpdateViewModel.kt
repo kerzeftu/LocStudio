@@ -41,7 +41,8 @@ class UpdateViewModel(private val context: Context) : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val request = Request.Builder()
-                    .url("https://api.github.com/repos/TaoCultivator/LocationSpoofer/releases")
+                    // fork 仓库的发布页；不再回退上游（上游最新版本是旧包，会把用户引回旧应用）。
+                    .url("https://api.github.com/repos/kerzeftu/LocStudio/releases")
                     .header("Accept", "application/vnd.github.v3+json")
                     .build()
 
@@ -112,7 +113,8 @@ class UpdateViewModel(private val context: Context) : ViewModel() {
     }
 
     fun startDownload(url: String, versionName: String) {
-        val fileName = "LocationSpoofer_$versionName.apk"
+        // 下载落盘名用 fork 的产品名；仓库内发布资产的命名由 CI 决定，不在此处改。
+        val fileName = "LocStudio_$versionName.apk"
         val downloadId = updateManager.downloadApk(url, fileName)
         _uiState.update {
             it.copy(

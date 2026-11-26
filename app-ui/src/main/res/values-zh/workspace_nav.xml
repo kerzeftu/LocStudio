@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<resources>
+    <!-- 一级工作区导航：定位 / 路线 / 工具 / 设置 -->
+    <string name="workspace_nav_location">定位</string>
+    <string name="workspace_nav_route">路线</string>
+    <string name="workspace_nav_tools">工具</string>
+    <string name="workspace_nav_settings">设置</string>
+</resources>

@@ -67,6 +67,7 @@ import com.vincenthzr.locationspoofer.viewmodel.finishSelectingPoints
 import com.vincenthzr.locationspoofer.viewmodel.isDomesticEnvironment
 import com.vincenthzr.locationspoofer.viewmodel.performLocalSearch
 import com.vincenthzr.locationspoofer.viewmodel.restartSelectingPoints
+import com.vincenthzr.locationspoofer.viewmodel.selectCollectedRoute
 import com.vincenthzr.locationspoofer.viewmodel.setCustomSpeedMs
 import com.vincenthzr.locationspoofer.viewmodel.setEnableStepSimulation
 import com.vincenthzr.locationspoofer.viewmodel.setIsAutoCadence
@@ -107,6 +108,8 @@ fun RouteTab(
     var showConfigDialog by remember { mutableStateOf(false) }
     var showSaveRouteDialog by remember { mutableStateOf(false) }
     var showSavedRoutesDialog by remember { mutableStateOf(false) }
+    var showRouteHubDialog by remember { mutableStateOf(false) }
+    var showEnvironmentRoutesDialog by remember { mutableStateOf(false) }
     val isDomestic = viewModel.isDomesticEnvironment()
     var searchQuery by remember { mutableStateOf("") }
     var searchResults by remember { mutableStateOf<List<AppPoiItem>>(emptyList()) }
@@ -420,14 +423,14 @@ fun RouteTab(
                     }
                 }
 
-                // A1：真实 GPS 录制入口在路线页同样可发现（固定接口 GpsRecordingScreen）
+                // A4：路线与轨迹集中入口（已保存路线 / 环境路线 / 真实 GPS 记录）
                 if (!searchActive) {
                     Surface(
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .statusBarsPadding()
                             .padding(start = 14.dp, top = 58.dp)
-                            .noRippleClickable { onOpenGpsRecording() },
+                            .noRippleClickable { showRouteHubDialog = true },
                         shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                         border = BorderStroke(
@@ -441,14 +444,14 @@ fun RouteTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                Icons.Rounded.FiberManualRecord,
+                                Icons.Rounded.Route,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = AccentBlue,
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(Modifier.width(6.dp))
                             Text(
-                                text = stringResource(R.string.atlas_record_entry_title),
+                                text = stringResource(R.string.route_hub_entry),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -476,10 +479,6 @@ fun RouteTab(
                         RouteControlButton(
                             icon = Icons.Rounded.Layers,
                             onClick = { showMapTypeDialog = true }
-                        )
-                        RouteControlButton(
-                            icon = Icons.Rounded.Bookmarks,
-                            onClick = { showSavedRoutesDialog = true }
                         )
                         RouteControlButton(
                             icon = Icons.Rounded.MyLocation,
@@ -724,6 +723,49 @@ fun RouteTab(
             bottomActionHeightDp = bottomActionHeightDp,
             bottomBarHeight = bottomBarHeight,
             onDismiss = { showSavedRoutesDialog = false }
+        )
+    }
+
+    if (showEnvironmentRoutesDialog) {
+        EnvironmentRoutesDialog(
+            routes = collectionRoutes,
+            selectedRouteId = uiState.selectedCollectionRouteId,
+            onSelect = { route ->
+                viewModel.selectCollectedRoute(route.route.id)
+                showEnvironmentRoutesDialog = false
+                val routeLabel = route.route.name.ifBlank {
+                    context.getString(R.string.collection_route_unnamed)
+                }
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.route_env_selected_toast, routeLabel),
+                    Toast.LENGTH_SHORT
+                ).show()
+            },
+            onDismiss = { showEnvironmentRoutesDialog = false }
+        )
+    }
+
+    if (showRouteHubDialog) {
+        RouteHubDialog(
+            savedRouteCount = uiState.savedRoutes.size,
+            environmentRouteCount = collectionRoutes.size,
+            environmentRouteInUse = collectionRoutes.any {
+                it.route.id == uiState.selectedCollectionRouteId
+            },
+            onOpenSavedRoutes = {
+                showRouteHubDialog = false
+                showSavedRoutesDialog = true
+            },
+            onOpenEnvironmentRoutes = {
+                showRouteHubDialog = false
+                showEnvironmentRoutesDialog = true
+            },
+            onOpenGpsRecording = {
+                showRouteHubDialog = false
+                onOpenGpsRecording()
+            },
+            onDismiss = { showRouteHubDialog = false }
         )
     }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A4 路线工作台：路线与轨迹集中入口、环境路线承接 -->
+    <string name="route_hub_entry">المسارات والسجلات</string>
+    <string name="route_hub_title">المسارات والسجلات</string>
+    <string name="route_hub_subtitle">مسارات مخطَّطة ومسارات بيئية وتسجيلات GPS حقيقية، كلٌّ منها على حدة</string>
+
+    <string name="route_hub_saved_title">المسارات المحفوظة</string>
+    <string name="route_hub_saved_count">مخطط عليها ومحفوظة · المتاح %1$d</string>
+    <string name="route_hub_saved_empty">لا توجد مسارات محفوظة بعد</string>
+
+    <string name="route_hub_env_title">المسارات البيئية</string>
+    <string name="route_hub_env_count">مجمَّعة محليًا · المتاح %1$d</string>
+    <string name="route_hub_env_empty">لا توجد مسارات بيئية بعد</string>
+    <string name="route_hub_env_active">قيد الاستخدام</string>
+
+    <string name="route_hub_gps_title">تسجيلات GPS الحقيقية</string>
+    <string name="route_hub_gps_desc">تسجيلات الجهاز · لا تُستخدم كمسارات محاكاة</string>
+
+    <string name="route_env_title">المسارات البيئية</string>
+    <string name="route_env_count">المتاح %1$d · اختر مسارًا كمسار حالي</string>
+    <string name="route_env_empty">لا توجد مسارات بيئية</string>
+    <string name="route_env_empty_hint">تظهر هنا المسارات المرسومة أثناء جمع البيانات المحلية.</string>
+    <string name="route_env_manage_note">يمكن إعادة تسمية المسارات البيئية أو حذفها من «إدارة البيانات المجمَّعة».</string>
+    <string name="route_env_in_use">محدَّد</string>
+    <string name="route_env_selected_toast">تم اختيار المسار البيئي «%1$s»</string>
+</resources>

@@ -44,9 +44,7 @@ fun LocalEnvironmentDataDialog(
     onSelectPoint: (item: CompleteLocation) -> Unit,
     onFavorite: (item: CompleteLocation) -> Unit,
     onImportClick: () -> Unit,
-    onDismiss: () -> Unit,
-    collectionRoutes: List<com.vincenthzr.locationspoofer.data.db.CompleteCollectionRoute> = emptyList(),
-    onSelectRoute: (com.vincenthzr.locationspoofer.data.db.CompleteCollectionRoute) -> Unit = {}
+    onDismiss: () -> Unit
 ) {
     var searchQuery by remember { mutableStateOf("") }
     val timeFormat = remember { SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()) }
@@ -74,11 +72,6 @@ fun LocalEnvironmentDataDialog(
                         "${item.location.lat},${item.location.lng}".contains(query)
             }
         }
-    }
-
-    val filteredRoutes = remember(collectionRoutes, searchQuery) {
-        val query = searchQuery.trim()
-        collectionRoutes.filter { query.isBlank() || it.route.name.contains(query, true) || it.route.remark.contains(query, true) }
     }
 
     Dialog(
@@ -122,13 +115,13 @@ fun LocalEnvironmentDataDialog(
                         Spacer(Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = stringResource(R.string.local_collected_datasource),
+                                text = stringResource(R.string.workspace_location_collected_points_title),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
-                                text = if (dataList.isEmpty() && collectionRoutes.isEmpty()) stringResource(R.string.no_local_env_data) else stringResource(R.string.local_collection_records_count, dataList.size, collectionRoutes.size),
+                                text = if (dataList.isEmpty()) stringResource(R.string.workspace_location_collected_points_empty) else stringResource(R.string.workspace_location_collected_points_count, dataList.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
                             )
@@ -151,7 +144,7 @@ fun LocalEnvironmentDataDialog(
                 Spacer(Modifier.height(14.dp))
 
                 // 搜索过滤框
-                if (dataList.isNotEmpty() || collectionRoutes.isNotEmpty()) {
+                if (dataList.isNotEmpty()) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -225,7 +218,7 @@ fun LocalEnvironmentDataDialog(
                             modifier = Modifier.size(32.dp)
                         )
                     }
-                } else if (dataList.isEmpty() && collectionRoutes.isEmpty()) {
+                } else if (dataList.isEmpty()) {
                     // 空数据状态
                     Column(
                         modifier = Modifier
@@ -242,14 +235,14 @@ fun LocalEnvironmentDataDialog(
                         )
                         Spacer(Modifier.height(10.dp))
                         Text(
-                            text = stringResource(R.string.no_local_env_data),
+                            text = stringResource(R.string.workspace_location_collected_points_empty),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = stringResource(R.string.scan_or_import_hint),
+                            text = stringResource(R.string.workspace_location_collected_points_hint),
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -266,7 +259,7 @@ fun LocalEnvironmentDataDialog(
                             Text(stringResource(R.string.import_external_data_json), fontSize = 13.sp)
                         }
                     }
-                } else if (filteredList.isEmpty() && filteredRoutes.isEmpty()) {
+                } else if (filteredList.isEmpty()) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -286,9 +279,6 @@ fun LocalEnvironmentDataDialog(
                             .heightIn(max = 340.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(filteredRoutes, key = { "collection-route-${it.route.id}" }) { route ->
-                            CollectionRouteListItem(route, onClick = { onSelectRoute(route) })
-                        }
                         items(filteredList, key = { it.location.id }) { item ->
                             LocalDataItem(
                                 item = item,
@@ -305,7 +295,7 @@ fun LocalEnvironmentDataDialog(
                     }
                 }
 
-                if (dataList.isNotEmpty() || collectionRoutes.isNotEmpty()) {
+                if (dataList.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),

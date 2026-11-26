@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LocStudio adaptive foreground: selected C "map fold" mark scaled 0.9 around the
+     108dp layer centre so every part stays inside the 66dp circular safe zone
+     (max glyph radius 31.25dp; route stroke 4.68dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Folded paper: light face (paper white). -->
+    <path
+        android:fillColor="#E7F3F6"
+        android:pathData="M30.6,39.6 L46.8,33.3 L62.1,39.6 L77.4,33.3 L77.4,67.5 L62.1,74.7 L46.8,67.5 L30.6,74.7 Z" />
+    <!-- Folded paper: shaded middle-right panel (mist blue-grey). -->
+    <path
+        android:fillColor="#8CA6B0"
+        android:pathData="M46.8,33.3 L62.1,39.6 L62.1,74.7 L46.8,67.5 Z" />
+    <!-- Recorded route drawn on the folded map (same deep teal as the field). -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M37.8,59.4 L46.8,51.3 L58.5,57.6 L69.3,47.7"
+        android:strokeColor="#0B3540"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.68" />
+    <!-- Route end point. -->
+    <path
+        android:fillColor="#0B3540"
+        android:pathData="M69.3,44.37 a3.33,3.33 0 1,0 0,6.66 a3.33,3.33 0 1,0 0,-6.66 Z" />
+</vector>

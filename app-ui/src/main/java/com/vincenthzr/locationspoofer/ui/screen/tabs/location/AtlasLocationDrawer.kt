@@ -24,11 +24,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -77,7 +76,7 @@ import java.util.Locale
  * A1 地图工作台的底部可展开操作抽屉。
  *
  * 折叠时保留：搜索、运行状态（文字 + 形状 + 颜色）、目标坐标、主操作（停止/定点模拟）。
- * 展开后追加：状态依据面板、真实 GPS 录制入口、坐标编辑、收藏地点。
+ * 展开后追加：状态依据面板、环境点采集、坐标编辑、收藏地点。
  * 停止动作在 ACTIVE / UNKNOWN / 本地正在模拟时始终可见，绝不因折叠或状态不明而被隐藏。
  */
 @Composable
@@ -96,8 +95,7 @@ fun AtlasLocationDrawer(
     onStopSpoofing: () -> Unit,
     onSelectSavedLocation: (SavedLocation) -> Unit,
     onDeleteSavedLocation: (SavedLocation) -> Unit,
-    onOpenManageSavedLocations: () -> Unit,
-    onOpenGpsRecording: () -> Unit,
+    onToggleEnvironmentCollection: () -> Unit,
     searchBar: @Composable (Modifier) -> Unit
 ) {
     val expanded = panelState == LocationPanelState.EXPANDED
@@ -289,44 +287,11 @@ fun AtlasLocationDrawer(
 
                         Spacer(Modifier.height(12.dp))
 
-                        // 真实 GPS 录制入口（进入固定接口 GpsRecordingScreen；是否可采由目标页裁决）
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(AppColors.accentContainer(isDark))
-                                .noRippleClickable(onClick = onOpenGpsRecording)
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                Icons.Rounded.FiberManualRecord,
-                                contentDescription = null,
-                                tint = AppColors.accent(isDark),
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(Modifier.width(10.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.atlas_record_entry_title),
-                                    fontSize = 13.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = stringResource(R.string.atlas_record_entry_desc),
-                                    fontSize = 10.5.sp,
-                                    color = AppColors.textSecondary(isDark),
-                                    maxLines = 2
-                                )
-                            }
-                            Icon(
-                                Icons.Rounded.ChevronRight,
-                                contentDescription = null,
-                                tint = AppColors.textSecondary(isDark),
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
+                        EnvironmentCollectionRow(
+                            uiState = uiState,
+                            isDark = isDark,
+                            onToggleCollection = onToggleEnvironmentCollection
+                        )
 
                         Spacer(Modifier.height(12.dp))
                         HorizontalDivider(color = AppColors.line(isDark))
@@ -349,7 +314,6 @@ fun AtlasLocationDrawer(
                             onSelect = onSelectSavedLocation,
                             onDelete = onDeleteSavedLocation,
                             onToggleExpand = toggle,
-                            onOpenManageDialog = onOpenManageSavedLocations,
                             dragGestureModifier = Modifier
                         )
                     }
@@ -482,6 +446,104 @@ fun AtlasLocationDrawer(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * 定位页的环境点采集入口：与收藏、浏览已存点位明确分开。
+ * 复用现有的连续扫描动作与状态，不新增定位或采集接口。
+ */
+@Composable
+private fun EnvironmentCollectionRow(
+    uiState: AppState,
+    isDark: Boolean,
+    onToggleCollection: () -> Unit
+) {
+    val scanning = uiState.isContinuousScanning
+    val stopping = uiState.isStoppingCollection
+    val blocked = uiState.isSpoofingActive && !scanning
+    val accent = if (scanning) MaterialTheme.colorScheme.error else AppColors.accent(isDark)
+    val container = if (scanning) {
+        MaterialTheme.colorScheme.error.copy(alpha = 0.08f)
+    } else {
+        AppColors.accentContainer(isDark)
+    }
+    val actionColor = when {
+        blocked -> AppColors.textSecondary(isDark).copy(alpha = 0.6f)
+        scanning -> MaterialTheme.colorScheme.error
+        else -> AppColors.accent(isDark)
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(container)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            Icons.Rounded.Radar,
+            contentDescription = null,
+            tint = accent,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(Modifier.width(10.dp))
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.workspace_location_collect_title),
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = when {
+                    stopping -> stringResource(R.string.collection_stopping)
+                    scanning -> stringResource(
+                        R.string.workspace_location_collect_progress,
+                        uiState.scannedWifiCount,
+                        uiState.scannedCellCount,
+                        uiState.scannedBluetoothCount
+                    )
+
+                    blocked -> stringResource(R.string.workspace_location_collect_spoofing_hint)
+                    else -> stringResource(R.string.workspace_location_collect_desc)
+                },
+                fontSize = 10.5.sp,
+                lineHeight = 14.sp,
+                color = AppColors.textSecondary(isDark),
+                maxLines = 2
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        if (stopping) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(16.dp),
+                strokeWidth = 2.dp,
+                color = AppColors.textSecondary(isDark)
+            )
+        } else {
+            TextButton(
+                onClick = onToggleCollection,
+                enabled = !blocked,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                    horizontal = 10.dp,
+                    vertical = 2.dp
+                )
+            ) {
+                Text(
+                    text = stringResource(
+                        if (scanning) R.string.stop_collection else R.string.start_collection
+                    ),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = actionColor
+                )
             }
         }
     }

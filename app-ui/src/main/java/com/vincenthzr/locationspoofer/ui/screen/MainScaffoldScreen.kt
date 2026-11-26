@@ -1,13 +1,13 @@
 package com.vincenthzr.locationspoofer.ui.screen
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddLocationAlt
@@ -15,10 +15,10 @@ import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,7 +39,6 @@ import com.vincenthzr.locationspoofer.ui.components.AppMapView
 import com.vincenthzr.locationspoofer.ui.screen.gps.GpsRecordingScreen
 import com.vincenthzr.locationspoofer.ui.screen.spoofing.SpoofingIntent
 import com.vincenthzr.locationspoofer.ui.theme.AppColors
-import com.vincenthzr.locationspoofer.ui.theme.noRippleClickable
 import com.vincenthzr.locationspoofer.viewmodel.MainViewModel
 import com.vincenthzr.locationspoofer.viewmodel.UpdateViewModel
 import com.vincenthzr.locationspoofer.viewmodel.getIgnoredVersion
@@ -56,10 +56,10 @@ enum class BottomTab(val icon: ImageVector) {
     @Composable
     fun getLabel(): String {
         return when (this) {
-            Location -> stringResource(R.string.tab_location)
-            Route -> stringResource(R.string.tab_route)
-            Features -> stringResource(R.string.tab_features)
-            Info -> stringResource(R.string.tab_info)
+            Location -> stringResource(R.string.workspace_nav_location)
+            Route -> stringResource(R.string.workspace_nav_route)
+            Features -> stringResource(R.string.workspace_nav_tools)
+            Info -> stringResource(R.string.workspace_nav_settings)
         }
     }
 }
@@ -79,6 +79,95 @@ enum class MainSubScreen {
     BackgroundKeepAlive,
     EnvTokens,
     SystemHookApps
+}
+
+/**
+ * 固定贴底的四栏工作区导航。
+ *
+ * 不悬浮、不圆角、不投影：底栏铺满宽度，顶部一条 Atlas 细线作为分隔，系统手势/三键区
+ * 与横屏侧边导航（含屏幕开孔）由底栏自身的背景兜住，内容只在安全区内排布。
+ * 选中项用强调色容器与图标/文字着色，并通过 selectable(Role.Tab) 暴露选中语义。
+ */
+@Composable
+private fun WorkspaceBottomBar(
+    selectedIndex: Int,
+    isDark: Boolean,
+    onTabSelected: (Int) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surface)
+    ) {
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = AppColors.line(isDark)
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(
+                    WindowInsets.systemBars
+                        .union(WindowInsets.displayCutout)
+                        .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+                )
+                .height(64.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BottomTab.values().forEachIndexed { index, tab ->
+                val selected = selectedIndex == index
+                val label = tab.getLabel()
+                val contentColor = if (selected) {
+                    AppColors.accent(isDark)
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = if (isDark) 0.62f else 0.66f
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .selectable(
+                            selected = selected,
+                            role = Role.Tab,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = { onTabSelected(index) }
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(44.dp)
+                            .height(26.dp)
+                            .clip(RoundedCornerShape(13.dp))
+                            .background(
+                                if (selected) AppColors.accentContainer(isDark)
+                                else Color.Transparent
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = tab.icon,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(21.dp)
+                        )
+                    }
+                    Spacer(Modifier.height(3.dp))
+                    Text(
+                        text = label,
+                        fontSize = 10.sp,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        color = contentColor,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -134,13 +223,10 @@ fun MainScaffoldScreen(
         }
     }
 
-    // 针对非首页 Tab（路线/功能/信息）的系统返回拦截：返回到定位首页
-    BackHandler(enabled = currentSubScreen == MainSubScreen.None && selectedTab != BottomTab.Location.ordinal) {
-        selectedTab = BottomTab.Location.ordinal
-    }
-
+    // 一级页之间不再用系统返回互相切换：返回只处理弹层与详情，停留在当前工作区。
     LaunchedEffect(selectedTab, mapController, uiState.mapType) {
         if (selectedTab == 0) {
+            // 共享地图切回定位时只清理路线/覆盖层标注，选点与路线草稿仍保存在 ViewModel。
             mapController?.clear()
             mapController?.setMapType(uiState.mapType)
         }
@@ -159,78 +245,11 @@ fun MainScaffoldScreen(
                     enter = fadeIn(tween(180)) + expandVertically(tween(180)),
                     exit = fadeOut(tween(140)) + shrinkVertically(tween(140))
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = 14.dp)
-                            .padding(bottom = 10.dp),
-                        contentAlignment = Alignment.BottomCenter
-                    ) {
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(66.dp),
-                            shape = RoundedCornerShape(24.dp),
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.97f),
-                            border = BorderStroke(1.dp, AppColors.line(isDark)),
-                            shadowElevation = 12.dp
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(horizontal = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                BottomTab.values().forEachIndexed { index, tab ->
-                                    val isSelected = selectedTab == index
-                                    val label = tab.getLabel()
-                                    Column(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight()
-                                            .clip(RoundedCornerShape(18.dp))
-                                            .noRippleClickable { selectPage(index) },
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.Center
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .width(18.dp)
-                                                .height(2.dp)
-                                                .clip(RoundedCornerShape(1.dp))
-                                                .background(
-                                                    if (isSelected) AppColors.accent(isDark)
-                                                    else Color.Transparent
-                                                )
-                                        )
-                                        Spacer(Modifier.height(6.dp))
-                                        Icon(
-                                            imageVector = tab.icon,
-                                            contentDescription = label,
-                                            tint = if (isSelected) AppColors.accent(isDark)
-                                            else MaterialTheme.colorScheme.onSurface.copy(
-                                                alpha = if (isDark) 0.62f else 0.66f
-                                            ),
-                                            modifier = Modifier.size(21.dp)
-                                        )
-                                        Spacer(Modifier.height(2.dp))
-                                        Text(
-                                            text = label,
-                                            fontSize = 10.sp,
-                                            fontWeight = if (isSelected) FontWeight.SemiBold
-                                            else FontWeight.Normal,
-                                            color = if (isSelected) AppColors.accent(isDark)
-                                            else MaterialTheme.colorScheme.onSurface.copy(
-                                                alpha = if (isDark) 0.62f else 0.66f
-                                            ),
-                                            maxLines = 1
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    WorkspaceBottomBar(
+                        selectedIndex = selectedTab,
+                        isDark = isDark,
+                        onTabSelected = selectPage
+                    )
                 }
             }
         ) { paddingValues ->
@@ -333,9 +352,7 @@ fun MainScaffoldScreen(
                             viewModel = viewModel,
                             uiState = uiState,
                             mapController = mapController,
-                            onCollectionRouteSelected = { selectedTab = BottomTab.Route.ordinal },
-                            tabBarHeight = paddingValues.calculateBottomPadding(),
-                            onOpenGpsRecording = { showGpsRecording = true }
+                            tabBarHeight = paddingValues.calculateBottomPadding()
                         )
 
                         BottomTab.Route.ordinal -> com.vincenthzr.locationspoofer.ui.screen.tabs.RouteTab(
@@ -379,9 +396,8 @@ fun MainScaffoldScreen(
             }
         }
 
-        BackHandler(enabled = showGpsRecording) {
-            showGpsRecording = false
-        }
+        // 真实 GPS 录制页由 GpsRecordingScreen 内部的 BackHandler 处理弹层 → 列表 → 录制页，
+        // 外层不再注册同优先级的返回拦截，避免抢占页面内的局部返回。
 
         // 全屏子页面覆盖层（纯左右完整滑入与退出，无内部冲突动画）
         AnimatedVisibility(

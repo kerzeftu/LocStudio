@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <resources>
-    <string name="app_name">LocationSpoofer</string>
+    <string name="app_name">LocStudio</string>
     <string name="map_type_label">地图类型</string>
     <string name="map_type_standard">标准地图</string>
     <string name="map_type_satellite">卫星地图</string>
@@ -300,7 +300,6 @@
     <string name="others_header">其他更新</string>
     <string name="merged_updates_badge">包含 %1$d 个版本的更新</string>
     <string name="brand_github">GitHub</string>
-    <string name="brand_telegram">Telegram</string>
     <string name="wigle_config">WiGLE API 配置</string>
     <string name="custom_wigle_token">WiGLE API 密钥 (Basic Auth Base64)</string>
     <string name="custom_wigle_token_hint">输入您的 WiGLE 密钥...</string>

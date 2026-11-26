@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FiberManualRecord
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Place
@@ -77,17 +76,18 @@ import com.vincenthzr.locationspoofer.viewmodel.loadSavedLocation
 import com.vincenthzr.locationspoofer.viewmodel.performLocalSearch
 import com.vincenthzr.locationspoofer.viewmodel.removeSavedLocation
 import com.vincenthzr.locationspoofer.viewmodel.saveCurrentLocation
-import com.vincenthzr.locationspoofer.viewmodel.selectCollectedRoute
 import com.vincenthzr.locationspoofer.viewmodel.selectCollectedLocation
 import com.vincenthzr.locationspoofer.viewmodel.setAltitude
 import com.vincenthzr.locationspoofer.viewmodel.setAltitudeVariation
 import com.vincenthzr.locationspoofer.viewmodel.setMapEngine
 import com.vincenthzr.locationspoofer.viewmodel.setMapType
+import com.vincenthzr.locationspoofer.viewmodel.setRouteCollection
 import com.vincenthzr.locationspoofer.viewmodel.setSatelliteCount
 import com.vincenthzr.locationspoofer.viewmodel.setSearchMode
 import com.vincenthzr.locationspoofer.viewmodel.startSpoofing
 import com.vincenthzr.locationspoofer.viewmodel.stopSpoofing
 import com.vincenthzr.locationspoofer.viewmodel.toggleCollectedLocationFavorite
+import com.vincenthzr.locationspoofer.viewmodel.toggleContinuousScanning
 import com.vincenthzr.locationspoofer.viewmodel.toggleEnableJitter
 import com.vincenthzr.locationspoofer.viewmodel.toggleMockBluetooth
 import com.vincenthzr.locationspoofer.viewmodel.toggleMockCell
@@ -107,9 +107,7 @@ fun LocationTab(
     uiState: AppState,
     mapController: AppMapController?,
     tabBarHeight: Dp = 90.dp,
-    manageDataViewModel: ManageDataViewModel = koinViewModel(),
-    onCollectionRouteSelected: () -> Unit = {},
-    onOpenGpsRecording: () -> Unit = {}
+    manageDataViewModel: ManageDataViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -293,10 +291,6 @@ fun LocationTab(
                         horizontalAlignment = Alignment.End
                     ) {
                         MapControlButton(
-                            icon = Icons.Rounded.FiberManualRecord,
-                            onClick = onOpenGpsRecording
-                        )
-                        MapControlButton(
                             icon = Icons.Rounded.MyLocation,
                             onClick = {
                                 viewModel.fetchCurrentLocation(context) { lat, lng ->
@@ -352,10 +346,12 @@ fun LocationTab(
                     onDeleteSavedLocation = { location ->
                         viewModel.removeSavedLocation(location)
                     },
-                    onOpenManageSavedLocations = {
-                        onIntent(SpoofingIntent.SetSavedLocationsVisible(true))
+                    onToggleEnvironmentCollection = {
+                        if (!uiState.isContinuousScanning) {
+                            viewModel.setRouteCollection(false)
+                        }
+                        viewModel.toggleContinuousScanning()
                     },
-                    onOpenGpsRecording = onOpenGpsRecording,
                     searchBar = { barModifier ->
                         if (!searchActive) {
                             HomeSearchBar(
@@ -493,12 +489,6 @@ fun LocationTab(
         val manageDataUiState by manageDataViewModel.uiState.collectAsState()
         LocalEnvironmentDataDialog(
             dataList = manageDataUiState.dataList,
-            collectionRoutes = manageDataUiState.collectionRoutes,
-            onSelectRoute = { route ->
-                viewModel.selectCollectedRoute(route.route.id)
-                onCollectionRouteSelected()
-                showLocalDataDialog = false
-            },
             isLoading = manageDataUiState.isLoading,
             savedLocations = uiState.savedLocations,
             onSelectPoint = { item ->

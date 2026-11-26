@@ -42,7 +42,6 @@ fun SavedLocationsCard(
     onSelect: (SavedLocation) -> Unit,
     onDelete: (SavedLocation) -> Unit,
     onToggleExpand: () -> Unit,
-    onOpenManageDialog: () -> Unit,
     dragGestureModifier: Modifier = Modifier
 ) {
     val textSecondary = AppColors.textSecondary(isDark)
@@ -102,20 +101,6 @@ fun SavedLocationsCard(
                 }
 
                 Spacer(Modifier.weight(1f))
-
-                if (savedLocations.isNotEmpty()) {
-                    TextButton(
-                        onClick = onOpenManageDialog,
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.saved_locations),
-                            fontSize = 12.sp,
-                            color = AccentBlue,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                }
 
                 IconButton(
                     onClick = onToggleExpand,

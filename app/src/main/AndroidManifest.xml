@@ -32,9 +32,9 @@
     <application
         android:name=".LocationApp"
         android:allowBackup="true"
-        android:icon="@android:drawable/ic_menu_mylocation"
-        android:label="LocationSpoofer"
-        android:roundIcon="@android:drawable/ic_menu_mylocation"
+        android:icon="@mipmap/ic_locstudio"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_locstudio_round"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
         android:description="@string/app_description"

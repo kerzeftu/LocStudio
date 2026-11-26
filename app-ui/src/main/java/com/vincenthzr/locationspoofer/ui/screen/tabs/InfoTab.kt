@@ -12,10 +12,14 @@ import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SystemUpdateAlt
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,8 +31,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,9 +51,8 @@ import com.vincenthzr.locationspoofer.progress.AdaptationProgress
 import com.vincenthzr.locationspoofer.progress.AdaptationProgressSource
 import com.vincenthzr.locationspoofer.vendor.VendorProfile
 import com.vincenthzr.locationspoofer.ui.screen.AtlasCard
-import com.vincenthzr.locationspoofer.ui.screen.FooterLinks
 import com.vincenthzr.locationspoofer.ui.screen.LANGUAGES
-import com.vincenthzr.locationspoofer.ui.screen.UpdateCheckCard
+import com.vincenthzr.locationspoofer.ui.screen.SectionHeader
 import com.vincenthzr.locationspoofer.ui.screen.isNewerVersion
 import com.vincenthzr.locationspoofer.ui.theme.AccentGreen
 import com.vincenthzr.locationspoofer.ui.theme.AccentOrange
@@ -83,6 +89,13 @@ fun InfoTab(
     val hasNewVersion = remember(targetReleases) {
         latestRelease != null && isNewerVersion(latestRelease.versionName, currentVersion)
     }
+    // 关于区更新行只展示简短的可用版本号，版本门控仍沿用上面的 Beta 过滤。
+    val newVersionChip = if (hasNewVersion) {
+        latestRelease?.versionName?.trim()?.removePrefix("v")?.removePrefix("V")?.let { "v$it" }
+    } else {
+        null
+    }
+    val uriHandler = LocalUriHandler.current
 
     // 获取当前生效的语言名称
     val defaultLangText = stringResource(R.string.default_language)
@@ -214,18 +227,17 @@ fun InfoTab(
                 }
             }
 
-            // 1. 软件更新卡片
+            // A5 设置分层：常用偏好 → 诊断与高级 → 关于与更新。
+            // 每个分组沿用 Atlas 卡片与设置条目，避免把业务二级页再铺回一级页。
+
+            // 一、常用偏好
             item {
-                UpdateCheckCard(
-                    isDark = isDark,
-                    hasNewVersion = hasNewVersion,
-                    newVersionName = if (hasNewVersion) latestRelease?.versionName else null,
-                    onCheckClick = onNavigateToUpdate
+                SectionHeader(
+                    icon = Icons.Rounded.Tune,
+                    title = stringResource(R.string.workspace_settings_section_preferences),
+                    isDark = isDark
                 )
             }
-
-            // 2. 设置聚合卡片：原来的 6 个"软件配置"区块拆开后，各自独立成页，
-            // 这里收进一个紧凑列表，避免变成 6 个各自占一屏高度的大卡片。
             item {
                 AtlasCard(horizontalPadding = 12.dp, verticalPadding = 4.dp) {
                     Column {
@@ -252,7 +264,21 @@ fun InfoTab(
                             previewChip = currentRealismLevelName,
                             onClick = onNavigateToMotionRealism
                         )
-                        SettingsEntryDivider()
+                    }
+                }
+            }
+
+            // 二、诊断与高级配置
+            item {
+                SectionHeader(
+                    icon = Icons.Rounded.Security,
+                    title = stringResource(R.string.workspace_settings_section_diagnostics),
+                    isDark = isDark
+                )
+            }
+            item {
+                AtlasCard(horizontalPadding = 12.dp, verticalPadding = 4.dp) {
+                    Column {
                         SettingsEntryRow(
                             icon = Icons.Rounded.Security,
                             tint = AccentOrange,
@@ -267,7 +293,7 @@ fun InfoTab(
                             onClick = onNavigateToRootDiagnostics
                         )
                         SettingsEntryDivider()
-                        // 本机适配状态 + 厂商适配方案（仅全局方案可选），完整进度在它的二级页面
+                        // 本机适配状态 + 厂商适配方案（仅全局方案有适配进度），完整进度在它的二级页面
                         SettingsEntryRow(
                             icon = Icons.Rounded.Devices,
                             tint = AccentGreen,
@@ -293,23 +319,53 @@ fun InfoTab(
                 }
             }
 
-            // 3. 底部开源协议与项目链接
+            // 三、关于与更新：更新入口与 GitHub 仓库同属一张关于卡片，
+            // 不再使用旧的两枚社交胶囊或底部孤立按钮。
             item {
-                Spacer(Modifier.height(6.dp))
-                FooterLinks(isDark = isDark)
+                SectionHeader(
+                    icon = Icons.Rounded.Info,
+                    title = stringResource(R.string.workspace_settings_section_about),
+                    isDark = isDark
+                )
+            }
+            item {
+                AtlasCard(horizontalPadding = 12.dp, verticalPadding = 4.dp) {
+                    Column {
+                        SettingsEntryRow(
+                            icon = Icons.Rounded.SystemUpdateAlt,
+                            tint = if (hasNewVersion) MaterialTheme.colorScheme.error else AppColors.accent(isDark),
+                            title = stringResource(R.string.check_updates),
+                            previewChip = newVersionChip,
+                            onClick = onNavigateToUpdate
+                        )
+                        SettingsEntryDivider()
+                        SettingsEntryRow(
+                            painter = painterResource(R.drawable.ic_github),
+                            tint = AppColors.accent(isDark),
+                            title = stringResource(R.string.workspace_github_repo),
+                            // 唯一仓库地址；设备没有可用浏览器时静默忽略，不打断设置页。
+                            onClick = {
+                                runCatching { uriHandler.openUri("https://github.com/kerzeftu/LocStudio") }
+                            },
+                            external = true
+                        )
+                    }
+                }
             }
         }
     }
 }
 
-/** 设置聚合卡片里的单行入口：图标 + 标题 + 可选状态预览 chip + 箭头。 */
+/** 设置聚合卡片里的单行入口：图标 + 标题 + 可选状态预览 chip + 尾随指示（箭头/外链）。 */
 @Composable
 private fun SettingsEntryRow(
-    icon: ImageVector,
+    icon: ImageVector? = null,
+    painter: Painter? = null,
     tint: Color,
     title: String,
     onClick: () -> Unit,
-    previewChip: String? = null
+    previewChip: String? = null,
+    external: Boolean = false
 ) {
     Row(
         modifier = Modifier
@@ -325,7 +381,21 @@ private fun SettingsEntryRow(
                 .background(tint.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
+            if (painter != null) {
+                Icon(
+                    painter = painter,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(18.dp)
+                )
+            } else if (icon != null) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
         }
         Spacer(Modifier.width(12.dp))
         Text(
@@ -346,12 +416,21 @@ private fun SettingsEntryRow(
             }
             Spacer(Modifier.width(8.dp))
         }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
-            modifier = Modifier.size(18.dp)
-        )
+        if (external) {
+            Icon(
+                imageVector = Icons.Rounded.OpenInNew,
+                contentDescription = stringResource(R.string.workspace_opens_in_browser),
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                modifier = Modifier.size(16.dp)
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f),
+                modifier = Modifier.size(18.dp)
+            )
+        }
     }
 }
 

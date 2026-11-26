@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<resources>
+    <string name="workspace_location_collect_title">جمع بيانات البيئة عند هذه النقطة</string>
+    <string name="workspace_location_collect_desc">امسح شبكات Wi-Fi والأبراج والبلوتوث في موقعك الحقيقي واحفظ نقطة مجمعة.</string>
+    <string name="workspace_location_collect_spoofing_hint">أوقف المحاكاة لجمع بيانات البيئة.</string>
+    <string name="workspace_location_collect_progress">Wi-Fi %1$d · الأبراج %2$d · البلوتوث %3$d</string>
+    <string name="workspace_location_collected_points_title">نقاط البيئة المجمعة</string>
+    <string name="workspace_location_collected_points_count">%1$d نقطة مجمعة</string>
+    <string name="workspace_location_collected_points_empty">لا توجد نقاط بيئة مجمعة</string>
+    <string name="workspace_location_collected_points_hint">استخدم «جمع بيانات البيئة عند هذه النقطة» في تبويب الموقع، أو استورد ملف بيانات بيئية.</string>
+</resources>

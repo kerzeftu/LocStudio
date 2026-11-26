@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<resources>
+    <!-- 一级工作区导航：定位 / 路线 / 工具 / 设置 -->
+    <string name="workspace_nav_location">الموقع</string>
+    <string name="workspace_nav_route">المسار</string>
+    <string name="workspace_nav_tools">الأدوات</string>
+    <string name="workspace_nav_settings">الإعدادات</string>
+</resources>

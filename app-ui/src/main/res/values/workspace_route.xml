@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A4 路线工作台：路线与轨迹集中入口、环境路线承接 -->
+    <string name="route_hub_entry">Routes &amp; tracks</string>
+    <string name="route_hub_title">Routes &amp; tracks</string>
+    <string name="route_hub_subtitle">Planned routes, environment routes and real GPS tracks, kept apart</string>
+
+    <string name="route_hub_saved_title">Saved routes</string>
+    <string name="route_hub_saved_count">Planned and saved · %1$d available</string>
+    <string name="route_hub_saved_empty">No saved routes yet</string>
+
+    <string name="route_hub_env_title">Environment routes</string>
+    <string name="route_hub_env_count">Collected locally · %1$d available</string>
+    <string name="route_hub_env_empty">No environment routes yet</string>
+    <string name="route_hub_env_active">In use</string>
+
+    <string name="route_hub_gps_title">Real GPS tracks</string>
+    <string name="route_hub_gps_desc">Device recordings · never used as simulated routes</string>
+
+    <string name="route_env_title">Environment routes</string>
+    <string name="route_env_count">%1$d routes · choose one as the current route</string>
+    <string name="route_env_empty">No environment routes</string>
+    <string name="route_env_empty_hint">Routes drawn while collecting local data appear here.</string>
+    <string name="route_env_manage_note">Rename or delete environment routes from Manage collected data.</string>
+    <string name="route_env_in_use">Selected</string>
+    <string name="route_env_selected_toast">Environment route “%1$s” selected</string>
+</resources>

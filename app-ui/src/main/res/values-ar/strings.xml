@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <resources>
-    <string name="app_name">LocationSpoofer</string>
+    <string name="app_name">LocStudio</string>
     <string name="map_type_label">نوع الخريطة</string>
     <string name="map_type_standard">خريطة قياسية</string>
     <string name="map_type_satellite">خريطة القمر الصناعي</string>
@@ -165,7 +165,6 @@
     <string name="others_header">تغييرات أخرى</string>
     <string name="merged_updates_badge">يتضمن %1$d إصدارات من التحديثات</string>
     <string name="brand_github">GitHub</string>
-    <string name="brand_telegram">Telegram</string>
     <string name="wigle_config">WiGLE API Configuration</string>
     <string name="custom_wigle_token">WiGLE API Token (Basic Auth Base64)</string>
     <string name="custom_wigle_token_hint">Enter your WiGLE token...</string>

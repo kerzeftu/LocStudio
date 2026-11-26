@@ -62,7 +62,6 @@ fun LocationControlPanel(
     onStopSpoofing: () -> Unit,
     onSelectSavedLocation: (SavedLocation) -> Unit,
     onDeleteSavedLocation: (SavedLocation) -> Unit,
-    onOpenManageSavedLocations: () -> Unit,
     searchBar: @Composable (Modifier) -> Unit
 ) {
     var dragAccumulator by remember { mutableFloatStateOf(0f) }
@@ -332,7 +331,6 @@ fun LocationControlPanel(
                     }
                     onPanelStateChange(next)
                 },
-                onOpenManageDialog = onOpenManageSavedLocations,
                 dragGestureModifier = dragGestureModifier
             )
         }

@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<resources>
+    <string name="workspace_location_collect_title">Collect environment at this point</string>
+    <string name="workspace_location_collect_desc">Scan Wi-Fi, cell and Bluetooth at your real location and save a collected point.</string>
+    <string name="workspace_location_collect_spoofing_hint">Stop simulation to collect environment data.</string>
+    <string name="workspace_location_collect_progress">Wi-Fi %1$d · cells %2$d · Bluetooth %3$d</string>
+    <string name="workspace_location_collected_points_title">Collected Environment Points</string>
+    <string name="workspace_location_collected_points_count">%1$d collected points</string>
+    <string name="workspace_location_collected_points_empty">No collected environment points</string>
+    <string name="workspace_location_collected_points_hint">Use “Collect environment at this point” on the Location tab, or import an environment data file.</string>
+</resources>
