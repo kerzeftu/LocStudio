@@ -87,6 +87,12 @@ cd LocStudio
 
 On Windows PowerShell, use `./tools/gradle.ps1` in place of `./gradlew`. Debug builds do not require release signing keys.
 
+### Maintaining Atlas Documentation and Compatibility
+
+* Keep the [Chinese guide](README.md#使用指南) and [English guide](README_EN.md#quick-start) in sync when navigation, settings, or capture entry points change.
+* The shared map, foreground capture, and library exchange live in [`atlasworkspace`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/atlasworkspace), [`fieldcapture`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/fieldcapture), and [`atlaslibrary`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/atlaslibrary). For JSONL changes, check writing, reading, and import together. Keep Atlas capture and legacy JSON backup formats separate.
+* On a device, check map capture, background pause, saving, a JSONL export/import round trip, and import from a legacy backup sample. Capture reports can include Android version, source status, and permission state; do not post files containing real tracks or radio identifiers.
+
 ### Maintaining the Application ID
 
 * The APK application ID is `com.kerzeftu.locstudio`; the Kotlin/Java namespace and component class names remain under `com.vincenthzr.locationspoofer`. The instrumentation APK uses `com.kerzeftu.locstudio.test`.
@@ -97,7 +103,7 @@ On Windows PowerShell, use `./tools/gradle.ps1` in place of `./gradlew`. Debug b
 
 ## Architecture & Guidelines
 
-LocationSpoofer is structured using **MVVM + Clean Architecture**, split into 6 Gradle modules by responsibility:
+LocStudio uses **MVVM + Clean Architecture**, split into six Gradle modules by responsibility:
 
 | Module | Type | Responsibility |
 |---|---|---|
@@ -111,7 +117,7 @@ LocationSpoofer is structured using **MVVM + Clean Architecture**, split into 6 
 Before adding new code, decide which module it belongs in: pure business logic/persistence goes in `core-data`; anything Compose-UI-only goes in `app-ui`; hook implementations only go in `xposed` (and `xposed` may only depend on `core-geo` — never depend back on `app-ui`/`core-data`, or you'll drag Room/Compose and other heavyweight dependencies into the target app's process).
 
 * **Language**: 100% Kotlin with Coroutines and StateFlow.
-* **UI**: Jetpack Compose, Material Design 3, layered with the third-party [Miuix](https://github.com/miuix-kmp/miuix) library (`top.yukonga.miuix.kmp`) for its blur/frosted-glass primitives; `app-ui/ui/liquid` builds the "Liquid Glass" floating bottom bar, lens, and damped-drag effects on top of it. Prefer Miuix's existing widgets for new basic components instead of reinventing them.
+* **UI**: Jetpack Compose, Material Design 3, layered with the third-party [Miuix](https://github.com/miuix-kmp/miuix) library (`top.yukonga.miuix.kmp`) for its blur/frosted-glass primitives; `app-ui/ui/liquid` provides lens and drag effects; the Atlas primary navigation uses a fixed bottom bar. Prefer Miuix's existing widgets for new basic components instead of reinventing them.
 * **Dependency Injection**: Koin, split per module into `coreDataModule` (`core-data`), `serviceModule` (`service`), and `viewModelModule` (`app-ui`), aggregated by `appModules` (a `List<Module>`) in the `app` module and started via `startKoin` in `LocationApp.onCreate()`. Add new injectable types to the matching module's `di/XxxModule.kt` — don't bypass DI with a manual `new`.
 * **Database**: Room Database (in `core-data`) with spatial index optimizations.
 * **Xposed Hook Layer**:

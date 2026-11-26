@@ -27,7 +27,7 @@
 
 ## 项目简介
 
-LocStudio 基于上游 LocationSpoofer 开发，新增地图工作台和独立的前台 GPS 录制。
+LocStudio 基于上游 LocationSpoofer 开发。Atlas 工作台让定位和路线共用地图，在图上开始模拟或前台实地采集，并在资料页查看记录、交换数据。
 
 在现代 Android 系统的风控与反作弊环境中，传统的“模拟位置（Mock Location）”开发者选项已被商业 SDK（如高德风控、腾讯安全、百度定位、网易易盾、各类考勤及打卡风控系统）列为高风险特征。这类检测机制不仅验证 `isFromMockProvider` / `isMock` 标志位，还会主动采集并交叉比对设备所处的周围物理环境：
 
@@ -223,7 +223,7 @@ cd LocStudio
 
 APK 输出到 `app/build/outputs/apk/scoped/debug/` 和 `app/build/outputs/apk/global/debug/`，每档各有 `arm64-v8a` 和 `armeabi-v7a`。任选一种方案及符合设备架构的 APK 安装；两档使用同一个安装包名，不可并存。构建环境见[贡献指南](CONTRIBUTING.md)。
 
-**从旧版迁移：** LocStudio 的安装包名是 `com.kerzeftu.locstudio`，不能覆盖 `com.vincenthzr.locationspoofer` 或 `com.suseoaa.locationspoofer`。先停止旧版运行、停用旧模块，再用旧版内置功能导出可备份的数据。安装新版后重新授权、配置模块，并导入支持的备份。私有数据不会自动迁移；当前导出不包含真实 GPS 录制轨迹，需查看旧轨迹时请保留旧应用。同包名的后续更新仍须使用匹配的签名。
+**从旧版迁移：** LocStudio 的安装包名是 `com.kerzeftu.locstudio`，不能覆盖 `com.vincenthzr.locationspoofer` 或 `com.suseoaa.locationspoofer`。先停止旧版运行、停用旧模块，再用旧版内置功能导出可备份的数据。安装新版后重新授权、配置模块，并导入支持的备份。私有数据不会自动迁移；旧版独立 GPS 轨迹不在旧 JSON 备份中，跨包名查看旧轨迹时请保留旧应用。同包名的后续更新仍须使用匹配的签名。
 
 ### 2. 权限与激活
 1. 如需启用虚拟定位，在 **KernelSU / APatch / Magisk** 中为新安装的应用重新授予 Root 权限。
@@ -231,9 +231,11 @@ APK 输出到 `app/build/outputs/apk/scoped/debug/` 和 `app/build/outputs/apk/g
 3. 在模块的作用域（Scope）中，**勾选需要进行定位伪装的目标应用**（如微信、企业微信、钉钉、超星学习通、百度地图、高德地图等）。
 4. **强行停止**勾选的目标 App（或重启手机）以使其加载 Hook 逻辑。
 
-### 3. 录制真实 GPS 路线
+### 3. Atlas 主地图与实地采集
 
-在地图工作台或路线页打开 **GPS 录制**，先停止虚拟定位，然后授予前台精确位置权限并开启设备定位。录制仅在页面处于前台时采集；切到后台会暂停。保存后可在录制页查看或删除轨迹。轨迹保存在本机，不会自动加入模拟路线或环境采集路线。
+- 底栏分为 **定位、路线、资料、设置**。在定位页选点、在路线页选路线，两页共用地图。地图左侧是 **开始采集**，右侧是模拟控制。可在 **设置 → 启动主屏** 选择下次冷启动进入定位还是路线。
+- 停止虚拟定位并确认状态为未模拟后，开启设备定位、授予前台精确位置权限，再点 **开始采集**。地图显示真实 GPS 轨迹和各来源状态；Wi‑Fi、蓝牙和基站观测取决于设备、授权及系统扫描限制，不保证每次都有数据。
+- 采集不在后台运行；离开应用会暂停，回到前台后可手动继续。录到有效 GPS 点后，可结束并保存到本机，在 **资料 → 采集记录** 查看或删除。采集不会自动加入模拟路线，也不会自动上传。
 
 ### 4. 常见场景
 
@@ -249,10 +251,11 @@ APK 输出到 `app/build/outputs/apk/scoped/debug/` 和 `app/build/outputs/apk/g
 3. 开启 **“使用真实路线规划”**（系统将自动拉取真实道路轮廓并标记红绿灯等待节点）。
 4. 点击“开始模拟”。可随时开启“悬浮窗摇杆”在前台微调坐标与速度。
 
-#### 实地采集与数据自定义
-1. 开启“设置” -> **“环境图谱与扫街”** 模式，手机将在后台记录沿途的真实 Wi-Fi、基站与蓝牙信标。
-2. 进入“管理采集数据”页面，可查看列表、编辑备注，或**手动指定/修改**某条 Wi-Fi（如 SSID、BSSID、RSSI 等）或基站小区数据。
-3. 支持将采集到的无线电指纹一键**导出为 JSON 文件**，用于备份或共享导入。
+#### 导入与导出
+
+- **Atlas 采集**：在 **资料 → 采集记录 → 采集详情** 导出 UTF‑8 JSONL。第一行是带格式版本的会话头，其后每行是一条 GPS 点或无线观测。通过 **资料 → 环境数据** 的文件导入入口重新读入。
+- **旧 LocationSpoofer 备份**：同一导入入口仍能读入支持的旧 JSON；旧备份导出仍是 JSON，不会将新采集合并进去。原 LocStudio 独立录制器的轨迹可在 **资料 → 旧版 GPS 历史** 只读查看，不会自动转换为 JSONL，也不能跨包名读取旧应用私有文件。
+- **隐私**：导出的采集可能包含精确轨迹和无线标识；只在明确知情的情况下分享。
 
 #### 独立应用坐标系配置
 * 若遇到特定 App 存在固定坐标偏移：
@@ -266,7 +269,7 @@ APK 输出到 `app/build/outputs/apk/scoped/debug/` 和 `app/build/outputs/apk/g
 
 * **编程语言**：100% Kotlin
 * **模块划分**：`app` / `app-ui` / `service` / `xposed` / `core-data` / `core-geo` 六个 Gradle 模块（详见[系统架构](#系统架构)）
-* **UI 框架**：Jetpack Compose & Material Design 3，叠加第三方 [Miuix](https://github.com/miuix-kmp/miuix)（`top.yukonga.miuix.kmp`）提供的毛玻璃模糊底层能力，并在此之上自研 `ui/liquid` 组件包（改编自开源项目 AndroidLiquidGlass / ILoveWork，Apache-2.0）实现悬浮底栏、透镜折射与阻尼拖拽等 Liquid Glass 交互效果
+* **UI 框架**：Jetpack Compose & Material Design 3，叠加第三方 [Miuix](https://github.com/miuix-kmp/miuix)（`top.yukonga.miuix.kmp`）提供的毛玻璃模糊底层能力，并在此之上自研 `ui/liquid` 组件包（改编自开源项目 AndroidLiquidGlass / ILoveWork，Apache-2.0）提供透镜折射等视觉效果；Atlas 主导航使用固定底栏
 * **依赖注入**：Koin，按模块拆分为 `coreDataModule` / `serviceModule` / `viewModelModule` 三个子模块，由 `app` 模块的 `appModules` 统一聚合注册
 * **持久化存储**：Room Database (SQLite) + 空间索引（`core-data` 模块）
 * **网络与序列化**：OkHttp 3 + Kotlinx Serialization

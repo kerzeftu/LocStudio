@@ -91,6 +91,12 @@ cd LocStudio
 
 Windows PowerShell 请使用 `./tools/gradle.ps1` 替代 `./gradlew`，入口会设置本次构建所需的 Java、SDK 和本地缓存路径。Debug 构建无需配置发布签名密钥。
 
+### Atlas 文档与兼容性维护
+
+* 导航、设置或采集入口变动时，同步维护[中文使用指南](README.md#使用指南)和[英文使用指南](README_EN.md#quick-start)。
+* 共享地图、前台采集和资料交换分别位于 [`atlasworkspace`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/atlasworkspace)、[`fieldcapture`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/fieldcapture) 和 [`atlaslibrary`](app-ui/src/main/java/com/vincenthzr/locationspoofer/ui/screen/atlaslibrary)。修改 JSONL 时请同时核对写入、读取和导入，并保持 Atlas 采集与旧备份 JSON 的格式边界。
+* 真机验收至少覆盖地图采集、切后台暂停、结束保存、JSONL 导出再导入，以及使用旧备份样例导入。报告采集问题时可提供 Android 版本、来源状态和权限状态；不要公开包含真实轨迹或无线标识的文件。
+
 ### 安装标识维护
 
 * `applicationId` 为 `com.kerzeftu.locstudio`；Kotlin/Java 命名空间及组件类名仍为 `com.vincenthzr.locationspoofer`，仪器测试 APK ID 为 `com.kerzeftu.locstudio.test`。
@@ -101,7 +107,7 @@ Windows PowerShell 请使用 `./tools/gradle.ps1` 替代 `./gradlew`，入口会
 
 ## 项目架构与开发规范
 
-LocationSpoofer 基于 **MVVM + Clean Architecture** 构建，代码按职责拆分为 6 个 Gradle 模块：
+LocStudio 基于 **MVVM + Clean Architecture** 构建，代码按职责拆分为 6 个 Gradle 模块：
 
 | 模块 | 类型 | 职责 |
 |---|---|---|
@@ -115,7 +121,7 @@ LocationSpoofer 基于 **MVVM + Clean Architecture** 构建，代码按职责拆
 新增代码前请先想清楚该放进哪个模块：**纯业务逻辑/持久化**放 `core-data`；**只和 Compose UI 相关**放 `app-ui`；**Hook 实现**只放 `xposed`（且只能依赖 `core-geo`，不能反向依赖 `app-ui`/`core-data`，否则会把 Room/Compose 等重量级依赖一起打进目标 App 进程）。
 
 * **语言**：100% Kotlin，使用 Coroutines 与 StateFlow 处理异步流。
-* **UI 交互**：Jetpack Compose、Material Design 3，叠加第三方 [Miuix](https://github.com/miuix-kmp/miuix)（`top.yukonga.miuix.kmp`）提供的模糊/毛玻璃底层能力；`app-ui/ui/liquid` 包在此基础上实现了"液态玻璃"悬浮底栏、透镜与阻尼拖拽效果。新增基础组件优先复用 Miuix 提供的控件，而不是重新造轮子。
+* **UI 交互**：Jetpack Compose、Material Design 3，叠加第三方 [Miuix](https://github.com/miuix-kmp/miuix)（`top.yukonga.miuix.kmp`）提供的模糊/毛玻璃底层能力；`app-ui/ui/liquid` 包在此基础上提供折射与拖拽等视觉组件；Atlas 主导航使用固定底栏。新增基础组件优先复用 Miuix 提供的控件，而不是重新造轮子。
 * **依赖注入**：Koin。按模块拆分为 `coreDataModule`（`core-data`）、`serviceModule`（`service`）、`viewModelModule`（`app-ui`），由 `app` 模块的 `appModules`（`List<Module>`）统一聚合并在 `LocationApp.onCreate()` 中 `startKoin`。新增可注入类型时，在对应模块的 `di/XxxModule.kt` 里补充绑定，不要绕开 DI 手动 `new`。
 * **本地存储**：Room Database（SQLite，位于 `core-data`），涉及空间查询的部分需配备空间索引优化。
 * **Xposed Hook 核心层**：

@@ -129,7 +129,7 @@ jobs:
           - 各系统的适配进度见 [ADAPTATION_PROGRESS.md](${{ github.server_url }}/${{ github.repository }}/blob/main/ADAPTATION_PROGRESS.md)
 
           ## LocStudio 包名与迁移
-          安装包名为 `com.kerzeftu.locstudio`，不能覆盖旧包 `com.vincenthzr.locationspoofer`、`com.suseoaa.locationspoofer`，应用私有数据和授权也不会自动迁移。请在旧版停止运行、停用旧模块，并用旧版内置功能导出可备份数据。安装 LocStudio 后重新授予所需权限、配置模块，再导入支持的备份。真实 GPS 录制轨迹不在当前导出范围，请保留旧应用以便查看。
+          安装包名为 `com.kerzeftu.locstudio`，不能覆盖旧包 `com.vincenthzr.locationspoofer`、`com.suseoaa.locationspoofer`，应用私有数据和授权也不会自动迁移。请在旧版停止运行、停用旧模块，并用旧版内置功能导出可备份数据。安装 LocStudio 后重新授予所需权限、配置模块，再导入支持的备份。旧版独立 GPS 录制历史不包含在旧 JSON 备份中，跨包名迁移时请保留旧应用查看；新版 Atlas 实地采集使用独立的 JSONL 导入导出。
 
           同包名后续更新还需要匹配签名；发布版与使用不同签名的 Debug 包不能相互覆盖。
           NOTES

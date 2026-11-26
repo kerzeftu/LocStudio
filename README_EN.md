@@ -26,7 +26,7 @@
 
 ## Introduction
 
-LocStudio is a fork of LocationSpoofer with a redesigned map workspace and a separate foreground GPS recorder.
+LocStudio is a fork of LocationSpoofer. The Atlas workspace shares one map across Location and Routes for simulation and foreground field capture, with a Library for browsing and exchanging data.
 
 In modern Android risk control and anti-cheating environments, standard developer options ("Mock Location") have long been classified as a critical risk factor by commercial positioning and fraud detection SDKs (such as AMap Security, Tencent Positioning, Baidu Maps SDK, NetEase EasyShield, and enterprise attendance verification systems). These detection frameworks do not merely check the `isFromMockProvider` / `isMock` API flags; they actively collect and cross-verify ambient physical signals:
 
@@ -218,7 +218,7 @@ cd LocStudio
 
 The APKs are under `app/build/outputs/apk/scoped/debug/` and `app/build/outputs/apk/global/debug/`. Each variant has builds for `arm64-v8a` and `armeabi-v7a`. Install one variant for your device ABI; the variants share one application ID and cannot coexist. See the [contribution guide](CONTRIBUTING_EN.md) for toolchain setup.
 
-**Migrating from an older installation:** The new application ID is `com.kerzeftu.locstudio`. It cannot replace `com.vincenthzr.locationspoofer` or `com.suseoaa.locationspoofer` in place. Stop the old app's active session, disable its module, and export data supported by its backup tools. After installing LocStudio, grant permissions again, configure the new module, and import the supported backups. Private data does not migrate automatically. The current export does not include real GPS recordings, so keep the old app if you need to view them. Future updates to the same ID still require matching signing keys.
+**Migrating from an older installation:** The new application ID is `com.kerzeftu.locstudio`. It cannot replace `com.vincenthzr.locationspoofer` or `com.suseoaa.locationspoofer` in place. Stop the old app's active session, disable its module, and export data supported by its backup tools. After installing LocStudio, grant permissions again, configure the new module, and import the supported backups. Private data does not migrate automatically. Legacy JSON backups do not include tracks from the former GPS recorder. Keep the old app if you need to view those tracks after moving to a different application ID. Future updates to the same ID still require matching signing keys.
 
 ### 2. Activation
 1. To use virtual positioning, grant root access to the new installation in **KernelSU / APatch / Magisk**.
@@ -226,9 +226,11 @@ The APKs are under `app/build/outputs/apk/scoped/debug/` and `app/build/outputs/
 3. Under the module's scope, **check the target apps** you wish to spoof (e.g. WeChat, DingTalk, XuexiTong, Baidu Maps).
 4. **Force stop** target apps or reboot your phone to apply the hooks.
 
-### 3. Record a Real GPS Route
+### 3. Atlas Map and Field Capture
 
-Open **GPS Recording** from the map workspace or Routes. Stop virtual positioning, allow precise foreground location, and turn on device location. Recording pauses when the screen goes into the background. Save the route to view or delete it from the recording screen. Recordings stay on the device and are separate from simulated routes and environment surveys.
+- The bottom bar has **Location, Routes, Library, and Settings**. Pick a point in Location or a route in Routes; both use the same map. The left map action starts capture, and the right controls simulation. Use the startup screen option in **Settings** to choose which workspace opens on the next cold start.
+- Stop virtual positioning and wait until it is confirmed off. Turn on device location, grant precise foreground location access, and start capture. The map shows the real GPS track and source status. Wi-Fi, Bluetooth, and cell observations depend on device support, permission, and Android scan limits and may be unavailable.
+- Capture pauses when the app goes into the background. Return to the app to resume manually. Once a valid GPS point has been recorded, you can end and save the session, then view or delete it in **Library → Capture records**. Captures are not automatically uploaded or added to simulated routes.
 
 ### 4. Usage Scenarios
 
@@ -244,10 +246,11 @@ Open **GPS Recording** from the map workspace or Routes. Stop virtual positionin
 3. Turn on **"Use Real Route Planning"** (snaps to physical streets and inserts traffic light stops).
 4. Tap "Start Simulation". You can toggle the floating joystick to fine-tune coordinates on-the-fly.
 
-#### 🕵️‍♂️ Street Scanning & Custom Radio Fingerprints
-1. Toggle **"Environment Map & Street Scan"** in Settings. Walk outdoors while the app silently records Wi-Fi, cell towers, and BLE signals.
-2. Open "Manage Collected Data" to review, edit, or **manually customize** Wi-Fi (SSID, BSSID, RSSI) or cell records.
-3. Export collected fingerprints as **JSON files** for backup or sharing.
+#### Import and Export
+
+- **Atlas captures:** Open **Library → Capture records**, select a session, and export UTF‑8 JSONL. The first line is a versioned session header; each subsequent line is a GPS point or radio observation. To read the file back, use the file import under **Library → Environment data**.
+- **Legacy LocationSpoofer backups:** The same import entry accepts supported legacy JSON files. Legacy backup export still uses JSON and does not include Atlas captures. Tracks from the former LocStudio recorder are read-only under **Library → Legacy GPS history**. They are not converted automatically to JSONL, and the app cannot read private history from a different package ID.
+- **Privacy:** Exports may contain precise tracks and radio identifiers. Check what you are sharing before sending a capture to anyone.
 
 #### 📍 Per-App Coordinate System Adaptation
 * If an app experiences coordinate offsets:
@@ -261,7 +264,7 @@ Open **GPS Recording** from the map workspace or Routes. Stop virtual positionin
 
 * **Language**: 100% Kotlin
 * **Module layout**: 6 Gradle modules — `app` / `app-ui` / `service` / `xposed` / `core-data` / `core-geo` (see [System Architecture](#system-architecture))
-* **UI**: Jetpack Compose & Material Design 3, layered with the third-party [Miuix](https://github.com/miuix-kmp/miuix) library (`top.yukonga.miuix.kmp`) for its backdrop-blur primitives, on top of which a custom `ui/liquid` package (adapted from the open-source AndroidLiquidGlass / ILoveWork projects, Apache-2.0) implements the Liquid Glass floating bottom bar, lens/vibrancy effects, and damped-drag interactions
+* **UI**: Jetpack Compose & Material Design 3, layered with the third-party [Miuix](https://github.com/miuix-kmp/miuix) library (`top.yukonga.miuix.kmp`) for its backdrop-blur primitives, on top of which a custom `ui/liquid` package (adapted from the open-source AndroidLiquidGlass / ILoveWork projects, Apache-2.0) provides lens and drag effects; Atlas uses a fixed bottom bar
 * **Dependency Injection**: Koin, split per module into `coreDataModule` / `serviceModule` / `viewModelModule`, aggregated by `appModules` in the `app` module
 * **Local Storage**: Room Database (SQLite) + Spatial Indexing (in `core-data`)
 * **Networking & Serialization**: OkHttp 3 + Kotlinx Serialization
